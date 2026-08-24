@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics="">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@300..700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#000;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#4D9DFF;text-decoration:none}
+a:hover{color:#FFE039}
+::selection{background:#FFE039;color:#000}
+.nb::-webkit-scrollbar{display:none}
+.nb{scrollbar-width:none;-ms-overflow-style:none}
+@keyframes mq{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
+@keyframes blink{0%,45%{opacity:1}55%,100%{opacity:.25}}
+@keyframes chat{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
+</style>
+</helmet>
+
+<div ref="{{ setRoot }}" style="background:#000;display:flex;justify-content:center;font-family:'Switzer',system-ui,sans-serif">
+<div style="width:100%;max-width:430px;background:#000;position:relative;overflow:hidden">
+
+<!-- ══ 1 · HERO ══ -->
+<section style="position:relative;background:#000;overflow:hidden">
+
+  <div ref="{{ setScene }}" style="position:absolute;inset:0;z-index:1;overflow:hidden">
+    <img src="assets/hero-full.jpg" alt="Genuine surplus products floating above a yellow light pool" fetchpriority="high" decoding="async" style="position:absolute;left:50%;top:50%;width:100%;height:100%;object-fit:cover;object-position:50% 46%;transform:translate(-50%,-50%) scale(var(--sc,1.06));transform-origin:50% 50%;will-change:transform;display:block">
+  </div>
+
+  <div style="position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(125% 80% at 50% 50%,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 76%,#000 100%)"></div>
+  <div style="position:absolute;left:0;right:0;top:0;height:170px;z-index:2;pointer-events:none;background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.62) 58%,rgba(0,0,0,0) 100%)"></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:190px;z-index:2;pointer-events:none;background:linear-gradient(0deg,#000 0%,rgba(0,0,0,.9) 46%,rgba(0,0,0,.45) 76%,rgba(0,0,0,0) 100%)"></div>
+
+  <div style="position:relative;z-index:4;background:#000;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #1C1C1C">
+    
+    
+  <img src="assets/zoop-logo.png" alt="Zoop" style="height:21px;width:auto;display:block"></div>
+
+  <div style="position:relative;z-index:3;min-height:calc(100vh - 132px);display:flex;align-items:center;padding:0 14px">
+    <div style="position:relative;width:100%;overflow:hidden;backdrop-filter:blur(7px) saturate(1.2);-webkit-backdrop-filter:blur(7px) saturate(1.2);border:1px solid #FFE03938;padding:30px 18px 30px;text-align:center">
+      <div style="position:absolute;inset:0;background:#0B0B07;opacity:.26"></div>
+      <div style="position: absolute; inset: 0; background: #FFE039; opacity: .045; left: -36px; top: -7px"></div>
+      <h1 style="position:relative;margin:0;font-family:'Switzer',sans-serif;font-weight:900;font-size:44px;line-height:.96;letter-spacing:-.028em;color:#fff;text-wrap:balance">Real brands.<br>Surplus prices.<br><span style="color:#FFE039">Live only.</span></h1>
+      <p style="position:relative;margin:18px auto 0;max-width:290px;font-size:16.5px;line-height:1.5;color:#CFCFCF;text-wrap:pretty">Genuine factory surplus from verified vendors. Past seasons, limited sizes, sold live.</p>
+    </div>
+  </div>
+
+  <div style="position:relative;z-index:3;margin-top:30px;padding:0 14px">
+    <div style="position:relative;overflow:hidden;backdrop-filter:blur(22px) saturate(1.1);-webkit-backdrop-filter:blur(22px) saturate(1.1);border:1px solid #4D9DFF3D;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));padding:18px 16px 20px">
+      <div style="position:absolute;inset:0;background:#05101C;opacity:.88"></div>
+      <div style="position:absolute;inset:0;background:#006EE5;opacity:.09"></div>
+      <div style="position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <span style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,224,57,0.04);border:1px solid rgba(255,224,57,0.18);border-radius:6px;padding:7px 9px">
+          <span style="width:5px;height:5px;border-radius:50%;background:#FFE039;opacity:.8"></span>
+          <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:10px;letter-spacing:.035em;text-transform:uppercase;color:#D8D2AA;white-space:nowrap">50,000+ downloads</span>
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,224,57,0.04);border:1px solid rgba(255,224,57,0.18);border-radius:6px;padding:7px 9px">
+          <span style="width:5px;height:5px;border-radius:50%;background:#FFE039;opacity:.8"></span>
+          <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:10px;letter-spacing:.035em;text-transform:uppercase;color:#D8D2AA;white-space:nowrap">hundreds of sellers</span>
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,224,57,0.04);border:1px solid rgba(255,224,57,0.18);border-radius:6px;padding:7px 9px">
+          <span style="width:5px;height:5px;border-radius:50%;background:#FFE039;opacity:.8"></span>
+          <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:10px;letter-spacing:.035em;text-transform:uppercase;color:#D8D2AA;white-space:nowrap">ships pan-india</span>
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,224,57,0.04);border:1px solid rgba(255,224,57,0.18);border-radius:6px;padding:7px 9px">
+          <span style="width:5px;height:5px;border-radius:50%;background:#FFE039;opacity:.8"></span>
+          <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:10px;letter-spacing:.035em;text-transform:uppercase;color:#D8D2AA;white-space:nowrap">quality controlled</span>
+        </span>
+      </div>
+      <div style="position:relative;display:flex;flex-direction:column;gap:14px;margin-top:20px">
+        <a ref="{{ setCtaPrimary }}" href="#access" style="position:relative;display:flex;align-items:center;justify-content:center;gap:9px;height:58px;background:#FFE039;color:#000;font-family:'Switzer',sans-serif;font-weight:900;font-size:16.5px;letter-spacing:-.01em;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,13px 100%,0 calc(100% - 13px))" style-hover="background:#FFEA6E" style-active="transform:translateY(1px) rotate(-.5deg)">Download the Zoop app <span style="font-family:'Azeret Mono',monospace;font-weight:400;font-size:14px">→</span></a>
+        <a ref="{{ setCtaSecondary }}" href="#access" style="align-self:center;font-family:'Switzer',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.01em;color:#C8D8EE;border-bottom:1px solid rgba(200,216,238,.3);padding-bottom:3px" style-hover="color:#FFE039;border-bottom-color:#FFE039">or join the WhatsApp drop list →</a>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:relative;z-index:3;margin-top:26px;padding-bottom:10px">
+    <div style="padding:0 14px;font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:#5E5E5E;text-transform:uppercase">brands that have come through zoop</div>
+    <div class="nb" style="margin-top:12px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)">
+      <div style="display:flex;width:max-content;align-items:center;animation:mq 32s linear infinite">
+        <div style="display:flex;align-items:center;gap:34px;padding-right:34px"><img src="assets/logo-nike.png" alt="" style="height:22px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/logo-adidas.png" alt="" style="height:30px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/logo-ck.png" alt="" style="height:30px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/logo-lacoste.png" alt="" style="height:24px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/logo-polo.png" alt="" style="height:34px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/logo-coach.png" alt="" style="height:22px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/logo-hm.png" alt="" style="height:26px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/logo-levis.png" alt="" style="height:26px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/logo-zara.png" alt="" style="height:22px;width:auto;flex:0 0 auto;display:block;opacity:.46"></div>
+        <div style="display:flex;align-items:center;gap:34px;padding-right:34px"><img src="assets/logo-nike.png" alt="" style="height:22px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/logo-adidas.png" alt="" style="height:30px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/logo-ck.png" alt="" style="height:30px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/logo-lacoste.png" alt="" style="height:24px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/logo-polo.png" alt="" style="height:34px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/logo-coach.png" alt="" style="height:22px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/logo-hm.png" alt="" style="height:26px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/logo-levis.png" alt="" style="height:26px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/logo-zara.png" alt="" style="height:22px;width:auto;flex:0 0 auto;display:block;opacity:.46"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- seam -->
+<div data-seam="1" style="position:relative;height:38px;background:#000">
+  <div style="position:absolute;left:0;right:0;top:50%;border-top:1px dashed #242424"></div>
+  <div style="position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
+  <div style="position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
+  <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#000;padding:0 12px;font-family:'Azeret Mono',monospace;font-size:9px;letter-spacing:.2em;color:#4A4A4A">02</div>
+</div>
+
+<!-- ══ 2 · WHY IT'S THIS CHEAP ══ -->
+<section style="background:#000;padding:14px 0 0">
+  <div style="padding:0 22px">
+    <div style="display:inline-block;transform:rotate(1.4deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))" style-active="transform:rotate(0deg) translateY(-2px)">
+      <div style="position:relative;display:flex;align-items:center;background:#E9E3D5;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:8px 15px 8px 30px">
+        <span style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px rgba(0,0,0,.22)"></span>
+        <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:11px;letter-spacing:.055em;text-transform:uppercase;color:#15150F;white-space:nowrap">why it's this cheap</span>
+      </div>
+    </div>
+    <h2 style="margin:16px 0 0;font-family:'Switzer',sans-serif;font-weight:900;font-size:34px;line-height:1;letter-spacing:-.026em;color:#fff">Nobody dropped the price. The price never got set.</h2>
+    <div style="margin-top:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(255,224,57,0.12);border:1px solid rgba(255,224,57,0.3);padding:4px 10px;border-radius:100px"><span style="width:5px;height:5px;border-radius:50%;background:#FFE039;animation:blink 1.4s infinite"></span><span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:10px;letter-spacing:.04em;color:#FFE039;text-transform:uppercase">drag to scrub →</span></div>
+  </div>
+
+  <div ref="{{ setStoryBar }}" style="display:flex;gap:5px;padding:18px 22px 12px">
+    <div style="flex:1;height:2px;background:#FFE039"></div>
+    <div style="flex:1;height:2px;background:#262626"></div>
+    <div style="flex:1;height:2px;background:#262626"></div>
+  </div>
+
+  <div ref="{{ setStory }}" class="nb" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain">
+
+    <article style="flex:0 0 100%;scroll-snap-align:start;position:relative;height:520px;background:#000">
+      <img src="assets/story-01.jpg" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block">
+      <div style="position:absolute;inset:0;background:linear-gradient(0deg,#000 4%,rgba(0,0,0,.82) 40%,rgba(0,0,0,.1) 100%)"></div>
+      <div style="position:absolute;left:22px;right:22px;bottom:34px">
+        <div style="font-family:'Azeret Mono',monospace;font-size:44px;line-height:1;color:#FFE039">01</div>
+        <p style="margin:12px 0 0;font-family:'Switzer',sans-serif;font-weight:800;font-size:24px;line-height:1.14;letter-spacing:-.02em;color:#fff;text-wrap:pretty">A brand orders 100,000 units from a factory in Tirupur or Vietnam.</p>
+      </div>
+    </article>
+
+    <article style="flex:0 0 100%;scroll-snap-align:start;position:relative;height:520px;background:#000">
+      <img src="assets/story-02.jpg" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block">
+      <div style="position:absolute;inset:0;background:linear-gradient(0deg,#000 4%,rgba(0,0,0,.82) 40%,rgba(0,0,0,.1) 100%)"></div>
+      <div style="position:absolute;left:22px;right:22px;bottom:34px">
+        <div style="font-family:'Azeret Mono',monospace;font-size:44px;line-height:1;color:#FFE039">02</div>
+        <p style="margin:12px 0 0;font-family:'Switzer',sans-serif;font-weight:800;font-size:24px;line-height:1.14;letter-spacing:-.02em;color:#fff;text-wrap:pretty">The brand takes what it needs. Overruns, cancelled orders and last season's stock stay behind.</p>
+      </div>
+    </article>
+
+    <article style="flex:0 0 100%;scroll-snap-align:start;position:relative;height:520px;background:#000">
+      <img src="assets/story-03.jpg" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block">
+      <div style="position:absolute;inset:0;background:linear-gradient(0deg,#000 4%,rgba(0,0,0,.82) 40%,rgba(0,0,0,.1) 100%)"></div>
+      <div style="position:absolute;left:22px;right:22px;bottom:34px">
+        <div style="font-family:'Azeret Mono',monospace;font-size:44px;line-height:1;color:#FFE039">03</div>
+        <p style="margin:12px 0 0;font-family:'Switzer',sans-serif;font-weight:800;font-size:24px;line-height:1.14;letter-spacing:-.02em;color:#fff;text-wrap:pretty">That surplus is legally sold on. Same factory. Same product. No retail markup.</p>
+      </div>
+    </article>
+  </div>
+
+  <div style="background:#F2F0EA;padding:36px 22px 40px">
+    <div style="display:inline-block;transform:rotate(-1.6deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))" style-active="transform:rotate(0deg) translateY(-2px)">
+      <div style="position:relative;display:flex;align-items:center;background:#E9E3D5;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:8px 15px 8px 30px">
+        <span style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#F2F0EA;box-shadow:0 0 0 1.5px rgba(0,0,0,.22)"></span>
+        <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:11px;letter-spacing:.055em;text-transform:uppercase;color:#15150F;white-space:nowrap">the actual answer</span>
+      </div>
+    </div>
+    <p style="margin:18px 0 0;font-family:'Switzer',sans-serif;font-weight:800;font-size:23px;line-height:1.18;letter-spacing:-.02em;color:#0A0A0A;text-wrap:pretty">This isn't a discount. It's what happens to inventory that never reached a store.</p>
+    <p style="margin:14px 0 0;font-size:16.5px;line-height:1.55;color:#3A3A38;text-wrap:pretty">Same factories, same materials, same product — just made in a quantity the brand didn't end up needing, or in a season that's already passed. It never got a shelf, so it never got a retail price.</p>
+    <div style="display:flex;gap:11px;margin-top:22px;padding-top:14px;border-top:1px solid rgba(0,0,0,.16)">
+      <span style="flex:0 0 auto;font-family:'Azeret Mono',monospace;font-size:11px;color:#006EE5;line-height:1.5">*</span>
+      <p style="margin:0;font-family:'Switzer',system-ui,sans-serif;font-size:14.5px;line-height:1.5;color:#4A4A46;text-wrap:pretty">Zoop doesn't own any of this stock. The vendor who does goes live on it — we build the stage and check who's standing on it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- seam -->
+<div data-seam="2" style="position:relative;height:38px;background:#000">
+  <div style="position:absolute;left:0;right:0;top:50%;border-top:1px dashed #242424"></div>
+  <div style="position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
+  <div style="position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
+  <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#000;padding:0 12px;font-family:'Azeret Mono',monospace;font-size:9px;letter-spacing:.2em;color:#4A4A4A">03</div>
+</div>
+
+<!-- ══ 3 · LIMITED SIZES ══ -->
+<section style="background:#000;padding:14px 22px 44px">
+  <div style="display:inline-block;transform:rotate(-1.6deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))" style-active="transform:rotate(0deg) translateY(-2px)">
+      <div style="position:relative;display:flex;align-items:center;background:#E9E3D5;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:8px 15px 8px 30px">
+        <span style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px rgba(0,0,0,.22)"></span>
+        <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:11px;letter-spacing:.055em;text-transform:uppercase;color:#15150F;white-space:nowrap">limited sizes</span>
+      </div>
+    </div>
+  <h2 style="margin:16px 0 0;font-family:'Switzer',sans-serif;font-weight:900;font-size:34px;line-height:1;letter-spacing:-.026em;color:#fff;text-wrap:pretty">We don't have your size in everything. That's the proof.</h2>
+  <p style="margin:16px 0 0;font-size:16.5px;line-height:1.55;color:#A9A9A9;text-wrap:pretty">Counterfeits come in every size, always in stock. Surplus comes in whatever the factory had left. Some drops are all L and XL. Some have one pair of UK 9 and nothing else. We can't restock, because there's nothing to restock from.</p>
+
+  <div style="margin-top:26px;border:1px solid #222;background:#0A0A0A;border-radius:12px;overflow:hidden;position:relative">
+    <div style="position:relative;width:100%;aspect-ratio:4/3;overflow:hidden">
+      <img src="assets/drop-003.png" alt="Real surplus inventory drop 003 showing assorted sneakers, apparel, and fragrances" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;filter:brightness(0.68) contrast(1.08) saturate(0.9)">
+      <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,0.9) 0%,rgba(0,0,0,0.25) 50%,rgba(0,0,0,0.5) 100%)"></div>
+      
+      <div style="position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:8px">
+        <span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:#FFE039;color:#000;font-family:'Switzer',sans-serif;font-weight:800;font-size:11px;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,0.5)">DROP #003 · REAL FACTORY LOT</span>
+      </div>
+
+      <div style="position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-direction:column;gap:4px">
+        <span style="font-family:'Switzer',sans-serif;font-weight:800;font-size:16px;color:#FFF">Actual Surplus Lot Inventory</span>
+        <span style="font-family:'Switzer',sans-serif;font-weight:600;font-size:12px;color:#D0D0D0">Assorted export surplus stock — only whatever sizes the factory had left.</span>
+      </div>
+    </div>
+    <div style="border-top:1px solid #1F1F1F;padding:12px 14px;background:#0D0D0D;display:flex;align-items:center;justify-content:space-between">
+      <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:11px;letter-spacing:.02em;color:#A0A0A0">DROP #003 INVENTORY ARCHIVE</span>
+      <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:11px;color:#FFE039">ALL 73 PIECES SOLD LIVE</span>
+    </div>
+  </div>
+</section>
+
+<!-- seam -->
+<div data-seam="3" style="position:relative;height:38px;background:#000">
+  <div style="position:absolute;left:0;right:0;top:50%;border-top:1px dashed #242424"></div>
+  <div style="position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
+  <div style="position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
+  <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#000;padding:0 12px;font-family:'Azeret Mono',monospace;font-size:9px;letter-spacing:.2em;color:#4A4A4A">04</div>
+</div>
+
+<!-- ══ 4 · WHY LIVE ══ -->
+<section style="background:#141414;padding:26px 0 34px">
+  <div style="padding:0 22px">
+    <div style="display:inline-block;transform:rotate(1.4deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))" style-active="transform:rotate(0deg) translateY(-2px)">
+      <div style="position:relative;display:flex;align-items:center;background:#E9E3D5;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:8px 15px 8px 30px">
+        <span style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#141414;box-shadow:0 0 0 1.5px rgba(0,0,0,.22)"></span>
+        <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:11px;letter-spacing:.055em;text-transform:uppercase;color:#15150F;white-space:nowrap">why it has to be live</span>
+      </div>
+    </div>
+    <h2 style="margin:16px 0 0;font-family:'Switzer',sans-serif;font-weight:900;font-size:34px;line-height:1;letter-spacing:-.026em;color:#fff;text-wrap:pretty">You can't photograph your way out of this.</h2>
+  </div>
+
+  <div style="margin:22px 22px 0;position:relative;border:1px solid #262626;background:#000;aspect-ratio:9/11;overflow:hidden">
+    <img ref="{{ setBcastSlot }}" src="assets/livestream-sneakers.png" alt="Livestream vendor showing sneakers to camera" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block">
+    <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.15) 42%,rgba(0,0,0,.6) 100%)"></div>
+
+    <div style="position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:center;justify-content:space-between">
+      <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:#E5322D;color:#fff;font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase"><span style="width:5px;height:5px;border-radius:50%;background:#fff;animation:blink 1.4s ease-in-out infinite;display:block"></span>live</span>
+      <span ref="{{ setBcastViewers }}" style="padding:5px 9px;background:rgba(0,0,0,.6);border:1px solid #2A2A2A;color:#D6D6D6;font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.1em">1,284 watching</span>
+    </div>
+
+    <div style="position:absolute;left:12px;right:82px;bottom:60px;height:96px;overflow:hidden;mask-image:linear-gradient(0deg,#000 55%,transparent);-webkit-mask-image:linear-gradient(0deg,#000 55%,transparent)">
+      <div style="display:flex;flex-direction:column;gap:7px;animation:chat 14s linear infinite">
+        <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#CFCFCF"><b style="color:#4D9DFF">rohit_92</b> bhai original hai?</span>
+        <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#CFCFCF"><b style="color:#4D9DFF">aisha.k</b> tag dikhao once</span>
+        <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#CFCFCF"><b style="color:#4D9DFF">sk_1108</b> UK 9 available?</span>
+        <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#CFCFCF"><b style="color:#4D9DFF">meher</b> fabric kaisa hai</span>
+        <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#CFCFCF"><b style="color:#4D9DFF">rohit_92</b> bhai original hai?</span>
+        <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#CFCFCF"><b style="color:#4D9DFF">aisha.k</b> tag dikhao once</span>
+        <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#CFCFCF"><b style="color:#4D9DFF">sk_1108</b> UK 9 available?</span>
+        <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#CFCFCF"><b style="color:#4D9DFF">meher</b> fabric kaisa hai</span>
+      </div>
+    </div>
+
+    <div style="position:absolute;right:12px;bottom:60px;text-align:right">
+      <div style="font-family:'Azeret Mono',monospace;font-size:9px;letter-spacing:.14em;color:#8A8A8A;text-transform:uppercase">stock</div>
+      <div ref="{{ setBcastStock }}" style="font-family:'Azeret Mono',monospace;font-size:26px;line-height:1.1;color:#FFE039">02</div>
+    </div>
+
+    <div style="position:absolute;left:12px;right:12px;bottom:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px">
+      <div>
+        <div style="font-family:'Switzer',sans-serif;font-weight:800;font-size:15px;color:#fff">Export surplus vendor · verified</div>
+        <div style="font-family:'Switzer',sans-serif;font-weight:600;font-size:11px;letter-spacing:.02em;color:#A0A0A0;margin-top:3px">ref ZS-041 · MRP 8,995 → 2,499</div>
+      </div>
+    </div>
+
+    <div ref="{{ setBcastSold }}" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);opacity:0;transition:opacity .18s ease;pointer-events:none">
+      <span style="border:3px solid #E5322D;color:#E5322D;font-family:'Switzer',sans-serif;font-weight:900;font-size:38px;letter-spacing:.02em;padding:6px 16px;transform:rotate(-9deg)">SOLD</span>
+    </div>
+  </div>
+
+  <div ref="{{ setCards }}" class="nb" style="margin-top:16px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px 4px;overscroll-behavior-x:contain">
+    <div style="flex:0 0 82%;scroll-snap-align:center;border:1px solid #2A2A2A;background:#0C0C0C;padding:18px 16px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between">
+      <span style="font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:#FFE039">01</span>
+      <div><h3 style="margin:0;font-family:'Switzer',sans-serif;font-weight:800;font-size:20px;line-height:1.1;letter-spacing:-.02em;color:#fff">See it before you buy it.</h3>
+      <p style="margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#9A9A9A">The vendor holds the actual piece to camera. Tag, stitching, sole — on the stream, not in a studio photo.</p></div>
+    </div>
+    <div style="flex:0 0 82%;scroll-snap-align:center;border:1px solid #2A2A2A;background:#0C0C0C;padding:18px 16px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between">
+      <span style="font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:#FFE039">02</span>
+      <div><h3 style="margin:0;font-family:'Switzer',sans-serif;font-weight:800;font-size:20px;line-height:1.1;letter-spacing:-.02em;color:#fff">Ask anything, right now.</h3>
+      <p style="margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#9A9A9A">Fit, fabric, sourcing — answered on air, in front of everyone else watching.</p></div>
+    </div>
+    <div style="flex:0 0 82%;scroll-snap-align:center;border:1px solid #2A2A2A;background:#0C0C0C;padding:18px 16px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between">
+      <span style="font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:#FFE039">03</span>
+      <div><h3 style="margin:0;font-family:'Switzer',sans-serif;font-weight:800;font-size:20px;line-height:1.1;letter-spacing:-.02em;color:#fff">One piece, one buyer.</h3>
+      <p style="margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#9A9A9A">Most items are single-quantity. Whoever calls it first on the stream gets it.</p></div>
+    </div>
+    <div style="flex:0 0 82%;scroll-snap-align:center;border:1px solid #3A3418;background:#14120A;padding:18px 16px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between">
+      <span style="font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:#FFE039">04</span>
+      <div><h3 style="margin:0;font-family:'Switzer',sans-serif;font-weight:800;font-size:20px;line-height:1.1;letter-spacing:-.02em;color:#FFE039">When it's gone, it's gone.</h3>
+      <p style="margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#A39A6A">No restock, no waitlist, no "notify me". The lot ends when the lot ends.</p></div>
+    </div>
+  </div>
+  <div style="margin:12px 22px 0"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);padding:4px 10px;border-radius:100px;font-family:'Switzer',sans-serif;font-weight:700;font-size:10px;letter-spacing:.04em;color:#999;text-transform:uppercase">swipe — the stream above follows</span></div>
+</section>
+
+<!-- seam -->
+<div data-seam="4" style="position:relative;height:38px;background:#000">
+  <div style="position:absolute;left:0;right:0;top:50%;border-top:1px dashed #242424"></div>
+  <div style="position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
+  <div style="position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
+  <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#000;padding:0 12px;font-family:'Azeret Mono',monospace;font-size:9px;letter-spacing:.2em;color:#4A4A4A">05</div>
+</div>
+
+<!-- ══ 5 · CATEGORIES ══ -->
+<section style="background:#000;padding:14px 22px 40px">
+  <div style="display:inline-block;transform:rotate(-1.6deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))" style-active="transform:rotate(0deg) translateY(-2px)">
+      <div style="position:relative;display:flex;align-items:center;background:#E9E3D5;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:8px 15px 8px 30px">
+        <span style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px rgba(0,0,0,.22)"></span>
+        <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:11px;letter-spacing:.055em;text-transform:uppercase;color:#15150F;white-space:nowrap">what comes through</span>
+      </div>
+    </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px">
+    <a href="#access" style="position:relative;aspect-ratio:3/4;overflow:hidden;background:#0C0C0C;display:flex;flex-direction:column;border-radius:8px;border:1.5px solid #FFE039">
+      <div style="position:relative;flex:1;width:100%;overflow:hidden">
+        <img src="assets/cat-shirts-new.jpg" alt="Men's shirts &amp; tees" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.88);display:block">
+      </div>
+      <div style="background:#FFE039;color:#000;padding:8px 6px;font-family:'Switzer',sans-serif;font-weight:800;font-size:12px;letter-spacing:-.01em;text-transform:uppercase;text-align:center;white-space:nowrap">Men's shirts &amp; tees</div>
+    </a>
+    <a href="#access" style="position:relative;aspect-ratio:3/4;overflow:hidden;background:#0C0C0C;display:flex;flex-direction:column;border-radius:8px;border:1.5px solid #4D9DFF">
+      <div style="position:relative;flex:1;width:100%;overflow:hidden">
+        <img src="assets/cat-jeans-new.jpg" alt="Jeans &amp; trousers" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.88);display:block">
+      </div>
+      <div style="background:#4D9DFF;color:#000;padding:8px 6px;font-family:'Switzer',sans-serif;font-weight:800;font-size:12px;letter-spacing:-.01em;text-transform:uppercase;text-align:center;white-space:nowrap">Jeans &amp; trousers</div>
+    </a>
+    <a href="#access" style="position:relative;aspect-ratio:3/4;overflow:hidden;background:#0C0C0C;display:flex;flex-direction:column;border-radius:8px;border:1.5px solid #4D9DFF">
+      <div style="position:relative;flex:1;width:100%;overflow:hidden">
+        <img src="assets/cat-men-sneakers-new.jpg" alt="Men's sneakers" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.88);display:block">
+      </div>
+      <div style="background:#4D9DFF;color:#000;padding:8px 6px;font-family:'Switzer',sans-serif;font-weight:800;font-size:12px;letter-spacing:-.01em;text-transform:uppercase;text-align:center;white-space:nowrap">Men's sneakers</div>
+    </a>
+    <a href="#access" style="position:relative;aspect-ratio:3/4;overflow:hidden;background:#0C0C0C;display:flex;flex-direction:column;border-radius:8px;border:1.5px solid #FFE039">
+      <div style="position:relative;flex:1;width:100%;overflow:hidden">
+        <img src="assets/cat-women-sneakers-new.jpg" alt="Women's sneakers" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.88);display:block">
+      </div>
+      <div style="background:#FFE039;color:#000;padding:8px 6px;font-family:'Switzer',sans-serif;font-weight:800;font-size:12px;letter-spacing:-.01em;text-transform:uppercase;text-align:center;white-space:nowrap">Women's sneakers</div>
+    </a>
+    <a href="#access" style="position:relative;aspect-ratio:3/4;overflow:hidden;background:#0C0C0C;display:flex;flex-direction:column;border-radius:8px;border:1.5px solid #FFE039">
+      <div style="position:relative;flex:1;width:100%;overflow:hidden">
+        <img src="assets/cat-women-apparel-new.jpg" alt="Women's apparel" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.88);display:block">
+      </div>
+      <div style="background:#FFE039;color:#000;padding:8px 6px;font-family:'Switzer',sans-serif;font-weight:800;font-size:12px;letter-spacing:-.01em;text-transform:uppercase;text-align:center;white-space:nowrap">Women's apparel</div>
+    </a>
+    <a href="#access" style="position:relative;aspect-ratio:3/4;overflow:hidden;background:#0C0C0C;display:flex;flex-direction:column;border-radius:8px;border:1.5px solid #4D9DFF">
+      <div style="position:relative;flex:1;width:100%;overflow:hidden">
+        <img src="assets/cat-fragrance-new.jpg" alt="Fragrance" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.88);display:block">
+      </div>
+      <div style="background:#4D9DFF;color:#000;padding:8px 6px;font-family:'Switzer',sans-serif;font-weight:800;font-size:12px;letter-spacing:-.01em;text-transform:uppercase;text-align:center;white-space:nowrap">Fragrance</div>
+    </a>
+  </div>
+</section>
+
+<!-- seam -->
+<div data-seam="5" style="position:relative;height:38px;background:#000">
+  <div style="position:absolute;left:0;right:0;top:50%;border-top:1px dashed #242424"></div>
+  <div style="position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
+  <div style="position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
+  <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#000;padding:0 12px;font-family:'Azeret Mono',monospace;font-size:9px;letter-spacing:.2em;color:#4A4A4A">06</div>
+</div>
+
+<!-- ══ 6 · ACCESS ══ -->
+<section id="access" style="background:#FFE039;padding:34px 22px 40px;position:relative;overflow:hidden">
+  <div style="position:absolute;left:0;right:0;top:0;height:1px;background:rgba(0,0,0,.25)"></div>
+  <div style="display:inline-block;transform:rotate(-1.6deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))" style-active="transform:rotate(0deg) translateY(-2px)">
+      <div style="position:relative;display:flex;align-items:center;background:#111;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:8px 15px 8px 30px">
+        <span style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#FFE039;box-shadow:0 0 0 1.5px rgba(0,0,0,.22)"></span>
+        <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:11px;letter-spacing:.055em;text-transform:uppercase;color:#FFE039;white-space:nowrap">access</span>
+      </div>
+    </div>
+  <h2 style="margin:18px 0 0;font-family:'Switzer',sans-serif;font-weight:900;font-size:40px;line-height:.96;letter-spacing:-.03em;color:#000;text-wrap:pretty">Drops aren't announced publicly.</h2>
+  <p style="margin:16px 0 0;font-size:16.5px;line-height:1.55;color:#1A1A1A;text-wrap:pretty">Stock is limited enough that we tell the community first. Join, and you'll know what's dropping, which brands, and when the stream starts — before anyone else.</p>
+
+  <div style="display:flex;flex-direction:column;gap:0;margin-top:24px;border-top:1px solid rgba(0,0,0,.28)">
+    <div style="display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid rgba(0,0,0,.28);font-family:'Azeret Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:#000"><span style="width:6px;height:6px;background:#000;display:block"></span>drop alerts before they go live</div>
+    <div style="display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid rgba(0,0,0,.28);font-family:'Azeret Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:#000"><span style="width:6px;height:6px;background:#000;display:block"></span>early access to selected drops</div>
+    <div style="display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid rgba(0,0,0,.28);font-family:'Azeret Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:#000"><span style="width:6px;height:6px;background:#000;display:block"></span>brand line-up in advance</div>
+  </div>
+
+  <a href="#access" style="display:flex;align-items:center;justify-content:center;gap:9px;height:58px;margin-top:26px;background:#000;color:#FFE039;font-family:'Switzer',sans-serif;font-weight:900;font-size:17px;letter-spacing:-.01em" style-hover="background:#141414" style-active="transform:translateY(1px)">Download Zoop — get the drop list <span style="font-family:'Azeret Mono',monospace;font-weight:400;font-size:14px">→</span></a>
+  <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 10px;font-family:'Azeret Mono',monospace;font-size:10px;letter-spacing:.08em;color:#000;text-transform:uppercase;opacity:.72">
+    <span>50,000+ downloads</span><span>·</span><span>hundreds of partner sellers</span>
+  </div>
+  <a href="#access" style="display:inline-block;margin-top:14px;font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.06em;color:#1A1A1A;border-bottom:1px solid rgba(0,0,0,.4);padding-bottom:3px" style-hover="color:#006EE5;border-bottom-color:#006EE5">already have the app? join the WhatsApp group →</a>
+</section>
+
+<!-- seam -->
+<div data-seam="6" style="position:relative;height:38px;background:#000">
+  <div style="position:absolute;left:0;right:0;top:50%;border-top:1px dashed #242424"></div>
+  <div style="position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
+  <div style="position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
+  <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#000;padding:0 12px;font-family:'Azeret Mono',monospace;font-size:9px;letter-spacing:.2em;color:#4A4A4A">07</div>
+</div>
+
+<!-- ══ 7 · HOW ZOOP WORKS ══ -->
+<section style="background:#141414;padding:26px 22px 40px">
+  <div style="display:inline-block;transform:rotate(-1.6deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))" style-active="transform:rotate(0deg) translateY(-2px)">
+      <div style="position:relative;display:flex;align-items:center;background:#E9E3D5;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:8px 15px 8px 30px">
+        <span style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#141414;box-shadow:0 0 0 1.5px rgba(0,0,0,.22)"></span>
+        <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:11px;letter-spacing:.055em;text-transform:uppercase;color:#15150F;white-space:nowrap">how zoop works</span>
+      </div>
+    </div>
+  <h2 style="margin:16px 0 0;font-family:'Switzer',sans-serif;font-weight:900;font-size:34px;line-height:1;letter-spacing:-.026em;color:#fff">We're the stage, not the warehouse.</h2>
+
+  <div style="display:flex;flex-direction:column;gap:0;margin-top:24px">
+    <div style="display:flex;gap:14px;padding:18px 0;border-top:1px solid #242424">
+      <span style="flex:0 0 auto;font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.1em;color:#FFE039;padding-top:3px">01</span>
+      <div><h3 style="margin:0;font-family:'Switzer',sans-serif;font-weight:800;font-size:19px;line-height:1.14;letter-spacing:-.02em;color:#fff">We find the vendors.</h3>
+      <p style="margin:7px 0 0;font-size:15.5px;line-height:1.52;color:#9A9A9A">Surplus houses and export units with real stock and no way to reach buyers.</p></div>
+    </div>
+    <div style="display:flex;gap:14px;padding:18px 0;border-top:1px solid #242424">
+      <span style="flex:0 0 auto;font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.1em;color:#FFE039;padding-top:3px">02</span>
+      <div><h3 style="margin:0;font-family:'Switzer',sans-serif;font-weight:800;font-size:19px;line-height:1.14;letter-spacing:-.02em;color:#fff">We verify before they ever go live.</h3>
+      <p style="margin:7px 0 0;font-size:15.5px;line-height:1.52;color:#9A9A9A">Sourcing documentation, physical stock check, sample verification.</p></div>
+    </div>
+    <div style="display:flex;gap:14px;padding:18px 0;border-top:1px solid #242424;border-bottom:1px solid #242424">
+      <span style="flex:0 0 auto;font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.1em;color:#FFE039;padding-top:3px">03</span>
+      <div><h3 style="margin:0;font-family:'Switzer',sans-serif;font-weight:800;font-size:19px;line-height:1.14;letter-spacing:-.02em;color:#fff">We give them the audience and handle the rest.</h3>
+      <p style="margin:7px 0 0;font-size:15.5px;line-height:1.52;color:#9A9A9A">Streaming, payments, pan-India shipping, support.</p></div>
+    </div>
+  </div>
+
+  <div style="margin-top:26px;border:1px solid #2E2E2E;background:#0C0C0C;padding:20px 17px">
+    <div style="font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:#FFE039;text-transform:uppercase">process / provenance</div>
+    <p style="margin:12px 0 0;font-family:'Switzer',sans-serif;font-weight:800;font-size:21px;line-height:1.16;letter-spacing:-.02em;color:#fff">We know exactly where this comes from.</p>
+    <p style="margin:10px 0 0;font-size:15.5px;line-height:1.52;color:#9A9A9A;text-wrap:pretty">Every piece comes from one verified export surplus partner. We've been to the warehouse. We've checked the sourcing documentation. Nothing goes live until we've seen it ourselves.</p>
+  </div>
+
+  <a href="#footer" style="display:inline-block;margin-top:20px;font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8A8A8A;border-bottom:1px solid #2E2E2E;padding-bottom:3px" style-hover="color:#4D9DFF;border-bottom-color:#4D9DFF">Have surplus stock? List with Zoop →</a>
+</section>
+
+<!-- ══ 8 · REVIEWS ══ -->
+<section style="background:#000;padding:32px 0 40px">
+  <div style="padding:0 22px">
+    <div style="display:inline-block;transform:rotate(-1.6deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))" style-active="transform:rotate(0deg) translateY(-2px)">
+      <div style="position:relative;display:flex;align-items:center;background:#E9E3D5;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:8px 15px 8px 30px">
+        <span style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px rgba(0,0,0,.22)"></span>
+        <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:11px;letter-spacing:.055em;text-transform:uppercase;color:#15150F;white-space:nowrap">from buyers</span>
+      </div>
+    </div>
+    <h2 style="margin:16px 0 22px;font-family:'Switzer',sans-serif;font-weight:900;font-size:32px;line-height:1;letter-spacing:-.026em;color:#fff">People checked. Then they told us.</h2>
+  </div>
+
+  <div ref="{{ setReviews }}" class="nb" style="display:flex;align-items:stretch;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 22px 8px;overscroll-behavior-x:contain">
+
+    <!-- Slide 1: WhatsApp Image Testimonial 1 -->
+    <div style="flex:0 0 82%;scroll-snap-align:center;display:flex">
+      <div style="background:#111;border:1px solid #232323;border-radius:12px;overflow:hidden;padding:6px;width:100%">
+        <img src="assets/testi-01.png" alt="WhatsApp testimonial screenshot 1" style="width:100%;height:auto;border-radius:8px;display:block">
+      </div>
+    </div>
+
+    <!-- Slide 2: WhatsApp Image Testimonial 2 -->
+    <div style="flex:0 0 82%;scroll-snap-align:center;display:flex">
+      <div style="background:#111;border:1px solid #232323;border-radius:12px;overflow:hidden;padding:6px;width:100%">
+        <img src="assets/testi-02.png" alt="WhatsApp testimonial screenshot 2" style="width:100%;height:auto;border-radius:8px;display:block">
+      </div>
+    </div>
+
+    <!-- Slide 3: WhatsApp Image Testimonial 3 -->
+    <div style="flex:0 0 82%;scroll-snap-align:center;display:flex">
+      <div style="background:#111;border:1px solid #232323;border-radius:12px;overflow:hidden;padding:6px;width:100%">
+        <img src="assets/testi-03.png" alt="WhatsApp testimonial screenshot 3" style="width:100%;height:auto;border-radius:8px;display:block">
+      </div>
+    </div>
+
+    <!-- Slide 4: 3 Text Quotes Stacked Vertically -->
+    <div style="flex:0 0 82%;scroll-snap-align:center;display:flex">
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;width:100%">
+        
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;background:#111;border:1px solid #232323;border-radius:12px;padding:18px 16px">
+          <p style="margin:0;font-family:'Switzer',sans-serif;font-size:14.5px;line-height:1.5;color:#E0E0E0">"Bhai, mast quality shirts. Sahi fit hai. 100% original surplus stock!"</p>
+          <p style="margin:12px 0 0;font-family:'Switzer',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.04em;color:#FFE039;text-transform:uppercase">VERIFIED BUYER · SHIRTS DROP</p>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;background:#111;border:1px solid #232323;border-radius:12px;padding:18px 16px">
+          <p style="margin:0;font-family:'Switzer',sans-serif;font-size:14.5px;line-height:1.5;color:#E0E0E0">"Mil gaya CK One! Genuine product hai, thanks. Great price too."</p>
+          <p style="margin:12px 0 0;font-family:'Switzer',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.04em;color:#FFE039;text-transform:uppercase">VERIFIED BUYER · FRAGRANCE DROP</p>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;background:#111;border:1px solid #232323;border-radius:12px;padding:18px 16px">
+          <p style="margin:0;font-family:'Switzer',sans-serif;font-size:14.5px;line-height:1.5;color:#E0E0E0">"Mil gye shoes bhai. Quality mast hai ekdum, mza aa gya. Thanks!"</p>
+          <p style="margin:12px 0 0;font-family:'Switzer',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.04em;color:#FFE039;text-transform:uppercase">VERIFIED BUYER · SNEAKERS DROP</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ 9 · FOOTER ══ -->
+<footer id="footer" style="background:#000;border-top:1px solid #1C1C1C;padding:30px 22px 120px">
+  <img src="assets/zoop-logo.png" alt="Zoop" style="height:19px;width:auto;display:block">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:22px">
+    <a href="#footer" style="font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8A8A8A" style-hover="color:#FFE039">Contact</a>
+    <a href="#footer" style="font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8A8A8A" style-hover="color:#FFE039">WhatsApp</a>
+    <a href="#footer" style="font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8A8A8A" style-hover="color:#FFE039">Returns policy</a>
+    <a href="#footer" style="font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8A8A8A" style-hover="color:#FFE039">Vendor onboarding</a>
+  </div>
+  <p style="margin:26px 0 0;font-size:12.5px;line-height:1.6;color:#5E5E5E;text-wrap:pretty">All trademarks and brand names are the property of their respective owners. Zoop is a livestream commerce platform and does not own, manufacture or hold the stock sold on it; products are sold by independent verified surplus vendors. Brand names are used solely to describe genuine goods offered by those vendors.</p>
+  <p style="margin:14px 0 0;font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.1em;color:#3E3E3E;text-transform:uppercase">© 2026 zoop · surplus</p>
+</footer>
+
+<sc-if value="{{ showSticky }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;pointer-events:none">
+    <div style="width:100%;max-width:430px;padding:10px 14px 14px;background:linear-gradient(0deg,#000 40%,rgba(0,0,0,.85) 75%,rgba(0,0,0,0));display:flex;align-items:center;gap:10px;pointer-events:auto">
+      <a href="#access" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:52px;background:#FFE039;color:#000;font-family:'Switzer',sans-serif;font-weight:900;font-size:15.5px;letter-spacing:-.01em" style-hover="background:#FFEA6E">Download the Zoop app <span style="font-family:'Azeret Mono',monospace;font-weight:400;font-size:13px">→</span></a>
+      <button type="button" onClick="{{ dismissSticky }}" aria-label="Dismiss" style="flex:0 0 auto;width:44px;height:52px;background:transparent;border:1px solid #2A2A2A;color:#7A7A7A;font-family:'Azeret Mono',monospace;font-size:15px;cursor:pointer" style-hover="color:#fff;border-color:#444">×</button>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroDepth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.75,&quot;min&quot;:0,&quot;max&quot;:1.5,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Hero&quot;,&quot;label&quot;:&quot;Scroll zoom amount&quot;},&quot;seamStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;perforated&quot;,&quot;hairline&quot;,&quot;none&quot;],&quot;default&quot;:&quot;perforated&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Structure&quot;},&quot;primaryCta&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Download the Zoop app&quot;,&quot;Join the WhatsApp community&quot;],&quot;default&quot;:&quot;Download the Zoop app&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Conversion&quot;},&quot;showSticky&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Conversion&quot;}}">
+class Component extends DCLogic {
+  state = { sticky: false, dismissed: false };
+
+  componentDidMount() {
+    this._onScroll = () => {
+      if (this._raf) return;
+      this._raf = requestAnimationFrame(() => { this._raf = null; this.tick(); });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    window.addEventListener('resize', this._onScroll);
+    if (this.story) {
+      this.story.addEventListener('scroll', () => this.syncStory(), { passive: true });
+      ['pointerdown', 'touchstart', 'wheel'].forEach(ev =>
+        this.story.addEventListener(ev, () => { this._held = true; }, { passive: true }));
+      this._auto = setInterval(() => {
+        const s = this.story;
+        if (!s || this._held || document.hidden) return;
+        const r = s.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        const w = s.clientWidth || 1;
+        const next = Math.round(s.scrollLeft / w) + 1;
+        s.scrollTo({ left: (next > 2 ? 0 : next) * w, behavior: 'smooth' });
+      }, 5000);
+    }
+    if (this.cards) {
+      this.cards.addEventListener('scroll', () => this.syncCards(), { passive: true });
+      ['pointerdown', 'touchstart', 'wheel'].forEach(ev =>
+        this.cards.addEventListener(ev, () => {
+          this._cardsHeld = true;
+          clearTimeout(this._cardsTimer);
+          this._cardsTimer = setTimeout(() => { this._cardsHeld = false; }, 8000);
+        }, { passive: true }));
+      this._autoCards = setInterval(() => {
+        const c = this.cards;
+        if (!c || this._cardsHeld || document.hidden) return;
+        const r = c.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        const step = c.scrollWidth / 4;
+        const current = Math.round(c.scrollLeft / (step || 1));
+        const next = (current + 1) % 4;
+        c.scrollTo({ left: next * step, behavior: 'smooth' });
+      }, 5000);
+    }
+    if (this.reviews) {
+      ['pointerdown', 'touchstart', 'wheel'].forEach(ev =>
+        this.reviews.addEventListener(ev, () => {
+          this._revHeld = true;
+          clearTimeout(this._revTimer);
+          this._revTimer = setTimeout(() => { this._revHeld = false; }, 8000);
+        }, { passive: true }));
+      this._autoRev = setInterval(() => {
+        const r = this.reviews;
+        if (!r || this._revHeld || document.hidden) return;
+        const rect = r.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+        const step = r.scrollWidth / 4;
+        const current = Math.round(r.scrollLeft / (step || 1));
+        const next = (current + 1) % 4;
+        r.scrollTo({ left: next * step, behavior: 'smooth' });
+      }, 5000);
+    }
+    this.applyProps();
+    this.tick();
+  }
+
+  componentDidUpdate() { this.applyProps(); }
+
+  componentWillUnmount() {
+    if (this._auto) clearInterval(this._auto);
+    if (this._autoCards) clearInterval(this._autoCards);
+    if (this._autoRev) clearInterval(this._autoRev);
+    window.removeEventListener('scroll', this._onScroll);
+    window.removeEventListener('resize', this._onScroll);
+  }
+
+  applyProps() {
+    const seam = this.props.seamStyle || 'perforated';
+    if (this.root) {
+      this.root.querySelectorAll('[data-seam]').forEach(el => {
+        const line = el.children[0], l = el.children[1], r = el.children[2], num = el.children[3];
+        if (seam === 'perforated') {
+          line.style.borderTopStyle = 'dashed';
+          l.style.display = r.style.display = 'block';
+          num.style.display = 'block';
+          el.style.height = '38px';
+        } else if (seam === 'hairline') {
+          line.style.borderTopStyle = 'solid';
+          l.style.display = r.style.display = 'none';
+          num.style.display = 'none';
+          el.style.height = '30px';
+        } else {
+          line.style.borderTopStyle = 'none';
+          l.style.display = r.style.display = 'none';
+          num.style.display = 'none';
+          el.style.height = '22px';
+        }
+      });
+    }
+    const wa = (this.props.primaryCta || 'Download the Zoop app').indexOf('WhatsApp') > -1;
+    if (this.ctaPrimary) this.ctaPrimary.childNodes[0].nodeValue = wa ? 'Join the WhatsApp community ' : 'Download the Zoop app ';
+    if (this.ctaSecondary) this.ctaSecondary.textContent = wa ? 'or download the Zoop app →' : 'or join the WhatsApp drop list →';
+  }
+
+  tick() {
+    const el = this.scene;
+    const depth = this.props.heroDepth == null ? 0.75 : this.props.heroDepth;
+    if (el) {
+      const h = el.offsetHeight || 1000;
+      const y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      const p = Math.max(0, Math.min(1, y / h));
+      el.style.setProperty('--sc', (1.06 + p * 0.42 * depth).toFixed(4));
+    }
+    const doc = document.documentElement;
+    const max = (doc.scrollHeight - window.innerHeight) || 1;
+    const prog = (window.pageYOffset || doc.scrollTop || 0) / max;
+    const want = prog > 0.55 && !this.state.dismissed;
+    if (want !== this.state.sticky) this.setState({ sticky: want });
+  }
+
+  syncStory() {
+    const s = this.story, bar = this.storyBar;
+    if (!s || !bar) return;
+    const i = Math.round(s.scrollLeft / (s.clientWidth || 1));
+    for (let k = 0; k < bar.children.length; k++) {
+      bar.children[k].style.background = k <= i ? '#FFE039' : '#262626';
+    }
+  }
+
+  syncCards() {
+    const c = this.cards;
+    if (!c) return;
+    const step = c.scrollWidth / 4;
+    const i = Math.max(0, Math.min(3, Math.round(c.scrollLeft / (step || 1))));
+    if (i === this._card) return;
+    this._card = i;
+    const slots = [
+      'broadcast still — vendor turning the shoe to camera',
+      'broadcast still — vendor answering fit on air',
+      'broadcast still — single piece held up to lens',
+      'broadcast still — lot closed, buyer confirmed'
+    ];
+    const stock = ['02', '02', '01', '00'];
+    const viewers = ['1,284 watching', '1,390 watching', '1,468 watching', '1,502 watching'];
+    if (this.bcastSlot) this.bcastSlot.textContent = slots[i];
+    if (this.bcastStock) { this.bcastStock.textContent = stock[i]; this.bcastStock.style.color = i === 3 ? '#E5322D' : '#FFE039'; }
+    if (this.bcastViewers) this.bcastViewers.textContent = viewers[i];
+    if (this.bcastSold) this.bcastSold.style.opacity = i === 3 ? '1' : '0';
+  }
+
+  onSizeTap(e) {
+    const b = e.target.closest ? e.target.closest('[data-size]') : null;
+    if (!b || !this.sizeMsg) return;
+    const ok = b.getAttribute('data-ok') === '1';
+    this.sizeMsg.textContent = ok
+      ? b.getAttribute('data-size') + ' — ' + b.getAttribute('data-qty') + ' in this lot. That is the whole lot.'
+      : b.getAttribute('data-size') + ' — gone. Nothing to restock from.';
+    this.sizeMsg.style.color = ok ? '#FFE039' : '#8A8A8A';
+    b.animate(
+      [{ transform: 'translateY(0) rotate(0deg)' }, { transform: 'translateY(-4px) rotate(-2.5deg)' }, { transform: 'translateY(0) rotate(0deg)' }],
+      { duration: 190, easing: 'ease-out' }
+    );
+  }
+
+  renderVals() {
+    return {
+      setRoot: el => { this.root = el; },
+      setScene: el => { this.scene = el; },
+      setStory: el => { this.story = el; },
+      setStoryBar: el => { this.storyBar = el; },
+      setCards: el => { this.cards = el; },
+      setReviews: el => { this.reviews = el; },
+      setGrid: el => { this.grid = el; },
+      setSizeMsg: el => { this.sizeMsg = el; },
+      setBcastSlot: el => { this.bcastSlot = el; },
+      setBcastStock: el => { this.bcastStock = el; },
+      setBcastViewers: el => { this.bcastViewers = el; },
+      setBcastSold: el => { this.bcastSold = el; },
+      setCtaPrimary: el => { this.ctaPrimary = el; },
+      setCtaSecondary: el => { this.ctaSecondary = el; },
+      onSizeTap: e => this.onSizeTap(e),
+      showSticky: this.state.sticky && (this.props.showSticky !== false),
+      dismissSticky: () => this.setState({ dismissed: true, sticky: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
