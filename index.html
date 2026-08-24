@@ -532,7 +532,7 @@ class Component extends DCLogic {
         const w = s.clientWidth || 1;
         const next = Math.round(s.scrollLeft / w) + 1;
         s.scrollTo({ left: (next > 2 ? 0 : next) * w, behavior: 'smooth' });
-      }, 5000);
+      }, 4000);
     }
     if (this.cards) {
       this.cards.addEventListener('scroll', () => this.syncCards(), { passive: true });
@@ -551,7 +551,7 @@ class Component extends DCLogic {
         const current = Math.round(c.scrollLeft / (step || 1));
         const next = (current + 1) % 4;
         c.scrollTo({ left: next * step, behavior: 'smooth' });
-      }, 5000);
+      }, 4000);
     }
     if (this.reviews) {
       ['pointerdown', 'touchstart', 'wheel'].forEach(ev =>
@@ -569,7 +569,7 @@ class Component extends DCLogic {
         const current = Math.round(r.scrollLeft / (step || 1));
         const next = (current + 1) % 4;
         r.scrollTo({ left: next * step, behavior: 'smooth' });
-      }, 5000);
+      }, 4000);
     }
     this.applyProps();
     this.tick();
