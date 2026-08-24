@@ -520,55 +520,69 @@ class Component extends DCLogic {
     };
     window.addEventListener('scroll', this._onScroll, { passive: true });
     window.addEventListener('resize', this._onScroll);
+    const setupTouchPause = (container, heldProp, timerProp) => {
+      ['touchstart', 'pointerdown'].forEach(ev => {
+        container.addEventListener(ev, () => {
+          this[heldProp] = true;
+          clearTimeout(this[timerProp]);
+          this[timerProp] = setTimeout(() => { this[heldProp] = false; }, 2500);
+        }, { passive: true });
+      });
+    };
+
     if (this.story) {
       this.story.addEventListener('scroll', () => this.syncStory(), { passive: true });
-      ['pointerdown', 'touchstart', 'wheel'].forEach(ev =>
-        this.story.addEventListener(ev, () => { this._held = true; }, { passive: true }));
+      setupTouchPause(this.story, '_storyHeld', '_storyTimer');
       this._auto = setInterval(() => {
         const s = this.story;
-        if (!s || this._held || document.hidden) return;
+        if (!s || this._storyHeld || document.hidden) return;
         const r = s.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        if (r.bottom < -50 || r.top > (window.innerHeight || 800) + 50) return;
+        const kids = s.children;
+        if (!kids || !kids.length) return;
         const w = s.clientWidth || 1;
-        const next = Math.round(s.scrollLeft / w) + 1;
-        s.scrollTo({ left: (next > 2 ? 0 : next) * w, behavior: 'smooth' });
+        const curr = Math.round(s.scrollLeft / w);
+        const next = (curr + 1) % kids.length;
+        if (kids[next]) {
+          s.scrollTo({ left: kids[next].offsetLeft, behavior: 'smooth' });
+        }
       }, 4000);
     }
+
     if (this.cards) {
       this.cards.addEventListener('scroll', () => this.syncCards(), { passive: true });
-      ['pointerdown', 'touchstart', 'wheel'].forEach(ev =>
-        this.cards.addEventListener(ev, () => {
-          this._cardsHeld = true;
-          clearTimeout(this._cardsTimer);
-          this._cardsTimer = setTimeout(() => { this._cardsHeld = false; }, 8000);
-        }, { passive: true }));
+      setupTouchPause(this.cards, '_cardsHeld', '_cardsTimer');
       this._autoCards = setInterval(() => {
         const c = this.cards;
         if (!c || this._cardsHeld || document.hidden) return;
         const r = c.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > window.innerHeight) return;
-        const step = c.scrollWidth / 4;
-        const current = Math.round(c.scrollLeft / (step || 1));
-        const next = (current + 1) % 4;
-        c.scrollTo({ left: next * step, behavior: 'smooth' });
+        if (r.bottom < -50 || r.top > (window.innerHeight || 800) + 50) return;
+        const kids = c.children;
+        if (!kids || !kids.length) return;
+        const step = (c.scrollWidth - c.clientWidth) / (kids.length - 1 || 1);
+        const curr = Math.round(c.scrollLeft / (step || 1));
+        const next = (curr + 1) % kids.length;
+        if (kids[next]) {
+          c.scrollTo({ left: kids[next].offsetLeft - 14, behavior: 'smooth' });
+        }
       }, 4000);
     }
+
     if (this.reviews) {
-      ['pointerdown', 'touchstart', 'wheel'].forEach(ev =>
-        this.reviews.addEventListener(ev, () => {
-          this._revHeld = true;
-          clearTimeout(this._revTimer);
-          this._revTimer = setTimeout(() => { this._revHeld = false; }, 8000);
-        }, { passive: true }));
+      setupTouchPause(this.reviews, '_revHeld', '_revTimer');
       this._autoRev = setInterval(() => {
         const r = this.reviews;
         if (!r || this._revHeld || document.hidden) return;
         const rect = r.getBoundingClientRect();
-        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-        const step = r.scrollWidth / 4;
-        const current = Math.round(r.scrollLeft / (step || 1));
-        const next = (current + 1) % 4;
-        r.scrollTo({ left: next * step, behavior: 'smooth' });
+        if (rect.bottom < -50 || rect.top > (window.innerHeight || 800) + 50) return;
+        const kids = r.children;
+        if (!kids || !kids.length) return;
+        const step = (r.scrollWidth - r.clientWidth) / (kids.length - 1 || 1);
+        const curr = Math.round(r.scrollLeft / (step || 1));
+        const next = (curr + 1) % kids.length;
+        if (kids[next]) {
+          r.scrollTo({ left: kids[next].offsetLeft - 14, behavior: 'smooth' });
+        }
       }, 4000);
     }
     this.applyProps();
