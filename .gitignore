@@ -3,3 +3,14 @@ node_modules/
 dist/
 *.zip
 uploads/
+
+# Raw source images (compressed versions live in assets/)
+testimonial*.png
+testimonal*.png
+hero image.png
+2nd page*.png
+Drop 03.png
+livestream sneakers.png
+men*.png
+mens*.png
+hf_*.png
