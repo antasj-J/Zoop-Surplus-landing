@@ -3,6 +3,7 @@ node_modules/
 dist/
 *.zip
 uploads/
+.claude/
 
 # Raw source images (compressed versions live in assets/)
 testimonial*.png
