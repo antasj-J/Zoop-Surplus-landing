@@ -81,22 +81,54 @@ a:hover{color:#FFE039}
 .cat-card.blue .cat-label .dot{background:#4D9DFF}
 .cat-label .txt{font-family:'Azeret Mono',monospace;font-weight:500;font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;color:#F0F0F0;white-space:nowrap}
 
-/* 3D scroll price teardown */
+/* 3D scroll price teardown — tilted liquid tubes */
 .td-sec{background:#000;padding:12px 22px 24px}
-.td-track{position:relative;height:190vh;margin-top:16px}
-.td-sticky{position:sticky;top:13vh;display:flex;flex-direction:column;align-items:center}
-.td-cap{font-family:'Azeret Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#5E5E5E}
-.td-num{font-family:'Switzer',sans-serif;font-weight:900;font-size:46px;line-height:1.02;letter-spacing:-.035em;color:#fff;font-variant-numeric:tabular-nums;margin-top:2px}
-.td-num .cur{font-size:.56em;font-weight:700;vertical-align:.16em;margin-right:.06em;color:#8A8A8A}
-.td-sub{font-family:'Azeret Mono',monospace;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:#FFE039;margin-top:5px;min-height:11px;transition:color .3s}
-.td-stage{width:100%;margin-top:18px;perspective:820px;perspective-origin:50% 36%}
-.td-deck{position:relative;transform-style:preserve-3d;transform:translateY(var(--ty,0px)) rotateX(var(--rx,17deg)) rotateY(var(--ry,-15deg));display:flex;flex-direction:column;gap:7px;will-change:transform}
-.td-bar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;height:44px;border-radius:9px;transform-style:preserve-3d;will-change:transform,opacity;background:linear-gradient(138deg,var(--c1),var(--c2));border:1px solid var(--cb);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -9px 16px rgba(0,0,0,.3),0 9px 20px rgba(0,0,0,.5)}
-.td-k{font-family:'Azeret Mono',monospace;font-size:8.5px;letter-spacing:.11em;text-transform:uppercase;color:rgba(255,255,255,.82);white-space:nowrap}
-.td-v{font-family:'Switzer',sans-serif;font-weight:800;font-size:13.5px;letter-spacing:-.01em;color:#fff;white-space:nowrap}
-.td-keep{height:60px;background:linear-gradient(138deg,rgba(255,224,57,.95),rgba(232,190,20,.78));border:1px solid rgba(255,240,150,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 26px rgba(255,224,57,.22),0 4px 14px rgba(0,0,0,.5)}
-.td-keep .td-k{color:rgba(0,0,0,.62)}
-.td-keep .td-v{color:#000;font-size:19px;font-weight:900}
+.td-track{position:relative;height:200vh;margin-top:16px}
+.td-sticky{position:sticky;top:12vh;display:flex;flex-direction:column;align-items:center}
+.td-sub{font-family:'Azeret Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#7FB1FA;min-height:12px;margin-bottom:12px;transition:color .3s}
+.td-stage{width:100%;perspective:900px;perspective-origin:50% 40%}
+.td-deck{position:relative;transform-style:preserve-3d;transform:translateY(var(--ty,0px)) rotateX(var(--rx,9deg)) rotateY(var(--ry,-11deg)) rotateZ(var(--rz,-3deg));display:flex;flex-direction:column;gap:9px;will-change:transform}
+
+/* the tube */
+.td-tube{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px;height:46px;border-radius:999px;transform-style:preserve-3d;will-change:transform,opacity;
+  background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(255,255,255,.10) 14%,rgba(255,255,255,.30) 34%,rgba(255,255,255,.04) 64%,rgba(0,0,0,.44) 100%),linear-gradient(180deg,var(--hi),var(--lo));
+  border:1px solid var(--edge);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -3px 8px rgba(0,0,0,.5),0 10px 22px rgba(0,0,0,.55)}
+
+/* flowing liquid inside each tube */
+.td-water{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;opacity:.42}
+.td-water::before,.td-water::after{content:"";position:absolute;top:-40%;bottom:-40%;left:-60%;right:-60%;
+  background:repeating-linear-gradient(101deg,rgba(255,255,255,0) 0px,rgba(255,255,255,.16) 30px,rgba(255,255,255,0) 60px,rgba(255,255,255,0) 94px);
+  animation:td-flow 6.5s linear infinite}
+.td-water::after{background:repeating-linear-gradient(95deg,rgba(255,255,255,0) 0px,rgba(255,255,255,.11) 46px,rgba(255,255,255,0) 92px,rgba(255,255,255,0) 154px);animation-duration:11s;animation-direction:reverse}
+@keyframes td-flow{from{transform:translateX(0)}to{transform:translateX(94px)}}
+
+.td-k{position:relative;font-family:'Azeret Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.9);white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.td-v{position:relative;font-family:'Switzer',sans-serif;font-weight:800;font-size:15px;letter-spacing:-.01em;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+
+/* MRP tube — biggest, deepest blue, stays put */
+.td-mrp{height:64px;padding:0 20px}
+.td-mrp .td-k{font-size:10px;letter-spacing:.16em;color:rgba(255,255,255,.78)}
+.td-mrp .td-v{font-size:27px;font-weight:900;letter-spacing:-.03em}
+
+/* final tube — white, dramatic reveal */
+.td-final{height:72px;padding:0 20px;
+  background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(255,255,255,.5) 16%,rgba(255,255,255,.95) 40%,rgba(255,255,255,.6) 66%,rgba(0,0,0,.10) 100%),linear-gradient(180deg,#fff,#DCE6F5);
+  border:1px solid rgba(255,255,255,.95);
+  opacity:.26;transform:scale(.93);
+  transition:opacity .5s ease,transform .5s cubic-bezier(.2,1.5,.32,1),box-shadow .5s ease}
+.td-final .td-water{opacity:.3}
+.td-final .td-k{color:#0A2A6B;font-size:9.5px;letter-spacing:.13em;text-shadow:none;font-weight:500}
+.td-final .td-v{color:#061634;font-size:30px;font-weight:900;letter-spacing:-.035em;text-shadow:none}
+.td-final.boom{opacity:1;transform:scale(1);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 0 34px rgba(255,255,255,.55),0 0 90px rgba(110,170,255,.45),0 16px 44px rgba(0,0,0,.6)}
+.td-final::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid rgba(255,255,255,.9);opacity:0;pointer-events:none}
+.td-final.boom::after{animation:td-burst .75s ease-out}
+@keyframes td-burst{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.26)}}
+
+.td-payline{margin-top:calc(16px + var(--ty,0px));min-height:14px;font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:0;transform:translateY(6px);transition:opacity .5s ease .18s,transform .5s ease .18s;text-align:center}
+.td-payline.on{opacity:1;transform:translateY(0)}
+
 .td-line{margin:22px 0 0;font-family:'Switzer',sans-serif;font-weight:800;font-size:19px;line-height:1.24;letter-spacing:-.02em;color:#fff;text-wrap:pretty}
 .td-line em{font-family:'Playfair Display',serif;font-style:italic;font-weight:800;color:#FFE039}
 
@@ -215,32 +247,42 @@ a:hover{color:#FFE039}
 
   <div class="td-track">
     <div class="td-sticky">
-      <div class="td-cap" data-td-cap>retail price</div>
-      <div class="td-num" data-td-num><span class="cur">₹</span>7,995</div>
       <div class="td-sub" data-td-sub>&nbsp;</div>
 
       <div class="td-stage">
         <div class="td-deck" data-td-deck>
-          <div class="td-bar" data-td-cost="1340" style="--c1:rgba(139,92,246,.36);--c2:rgba(139,92,246,.07);--cb:rgba(167,139,250,.52)">
-            <span class="td-k">brand licence</span><span class="td-v">₹1,340</span>
+          <div class="td-tube td-mrp" style="--hi:#0A3A9E;--lo:#03205F;--edge:rgba(110,160,255,.55)">
+            <div class="td-water"></div>
+            <span class="td-k">mrp</span><span class="td-v">₹7,995</span>
           </div>
-          <div class="td-bar" data-td-cost="1820" style="--c1:rgba(236,72,153,.36);--c2:rgba(236,72,153,.07);--cb:rgba(244,114,182,.52)">
-            <span class="td-k">marketing &amp; ads</span><span class="td-v">₹1,820</span>
+          <div class="td-tube" data-td-cost="1340" style="--hi:#1450CE;--lo:#0A3690;--edge:rgba(130,180,255,.5)">
+            <div class="td-water"></div>
+            <span class="td-k">brand licence</span><span class="td-v">− ₹1,340</span>
           </div>
-          <div class="td-bar" data-td-cost="1150" style="--c1:rgba(59,130,246,.36);--c2:rgba(59,130,246,.07);--cb:rgba(96,165,250,.52)">
-            <span class="td-k">shop rent &amp; staff</span><span class="td-v">₹1,150</span>
+          <div class="td-tube" data-td-cost="1820" style="--hi:#2568DF;--lo:#1449AE;--edge:rgba(150,195,255,.52)">
+            <div class="td-water"></div>
+            <span class="td-k">marketing &amp; ads</span><span class="td-v">− ₹1,820</span>
           </div>
-          <div class="td-bar" data-td-cost="985" style="--c1:rgba(20,184,166,.36);--c2:rgba(20,184,166,.07);--cb:rgba(45,212,191,.52)">
-            <span class="td-k">distributor cut</span><span class="td-v">₹985</span>
+          <div class="td-tube" data-td-cost="1150" style="--hi:#3E85EE;--lo:#1F5EC7;--edge:rgba(175,210,255,.55)">
+            <div class="td-water"></div>
+            <span class="td-k">shop rent &amp; staff</span><span class="td-v">− ₹1,150</span>
           </div>
-          <div class="td-bar" data-td-cost="1265" style="--c1:rgba(249,115,22,.36);--c2:rgba(249,115,22,.07);--cb:rgba(251,146,60,.52)">
-            <span class="td-k">store markup</span><span class="td-v">₹1,265</span>
+          <div class="td-tube" data-td-cost="985" style="--hi:#5AA0F6;--lo:#3277DD;--edge:rgba(195,222,255,.58)">
+            <div class="td-water"></div>
+            <span class="td-k">distributor cut</span><span class="td-v">− ₹985</span>
           </div>
-          <div class="td-bar td-keep" data-td-keep>
-            <span class="td-k">fabric · stitch · labour</span><span class="td-v">₹1,435</span>
+          <div class="td-tube" data-td-cost="1265" style="--hi:#7CBBFC;--lo:#4B93F0;--edge:rgba(215,234,255,.62)">
+            <div class="td-water"></div>
+            <span class="td-k">store markup</span><span class="td-v">− ₹1,265</span>
+          </div>
+          <div class="td-tube td-final" data-td-final>
+            <div class="td-water"></div>
+            <span class="td-k">real cost of the shirt</span><span class="td-v">₹1,435</span>
           </div>
         </div>
       </div>
+
+      <div class="td-payline" data-td-payline>and that's what you pay on zoop</div>
     </div>
   </div>
 
@@ -664,23 +706,24 @@ a:hover{color:#FFE039}
 (function () {
   var LABELS = ['brand licence gone', 'ad budget gone', 'shop rent gone',
                 'distributor gone', 'store markup gone', 'this is the shirt'];
-  var TOTAL = 7995;
-  var n = {};
 
+  // Queried fresh every frame on purpose: support.js mounts React over
+  // <x-dc> and swaps nodes out from under us, so any cache goes stale.
+  // 7 querySelectors per rAF is well under 0.1ms.
   function nodes() {
-    if (n.track && n.track.isConnected) return n;
     var track = document.querySelector('[data-teardown] .td-track');
     if (!track) return null;
-    n = {
+    var deck = track.querySelector('[data-td-deck]');
+    if (!deck) return null;
+    return {
       track: track,
-      deck: track.querySelector('[data-td-deck]'),
-      num: track.querySelector('[data-td-num]'),
+      sticky: track.querySelector('.td-sticky'),
+      deck: deck,
       sub: track.querySelector('[data-td-sub]'),
-      cap: track.querySelector('[data-td-cap]'),
       bars: [].slice.call(track.querySelectorAll('[data-td-cost]')),
-      keep: track.querySelector('[data-td-keep]')
+      final: track.querySelector('[data-td-final]'),
+      payline: track.querySelector('[data-td-payline]')
     };
-    return n.deck ? n : null;
   }
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
@@ -705,44 +748,38 @@ a:hover{color:#FFE039}
     var p = clamp(span > 0 ? -r.top / span : 0);
 
     // whole deck unfurls toward the viewer as you scroll
-    q.deck.style.setProperty('--rx', (17 - 13 * p).toFixed(2) + 'deg');
-    q.deck.style.setProperty('--ry', (-15 + 12 * p).toFixed(2) + 'deg');
+    q.deck.style.setProperty('--rx', (9 - 6 * p).toFixed(2) + 'deg');
+    q.deck.style.setProperty('--ry', (-11 + 8 * p).toFixed(2) + 'deg');
+    q.deck.style.setProperty('--rz', (-3 + 1.8 * p).toFixed(2) + 'deg');
 
     var count = q.bars.length;          // 5 cost bars
-    var slot = 0.145;                   // when each starts
+    var slot = 0.15;                    // when each starts
     var dur = 0.30;                     // how long each takes
-    var ROW = 51;                       // bar height 44 + 7 gap
-    var remaining = TOTAL, active = -1, sumF = 0;
+    var ROW = 55;                       // tube height 46 + 9 gap
+    var active = -1, sumF = 0;
 
     for (var i = 0; i < count; i++) {
       var f = ease(clamp((p - i * slot) / dur));
       var bar = q.bars[i];
       sumF += f;
-      remaining -= (+bar.getAttribute('data-td-cost')) * f;
-      if (f > 0.02 && f < 0.995) active = i;
-      else if (f >= 0.995 && active < i) active = i;
+      if (f > 0.02) active = i;
 
+      // drains out to the right, tumbling as it goes
       bar.style.transform =
-        'translateZ(' + (i * 3 + f * 150).toFixed(1) + 'px) ' +
-        'translateX(' + (f * 128).toFixed(1) + '%) ' +
-        'rotateZ(' + (f * 13).toFixed(1) + 'deg)';
+        'translateZ(' + (i * 4 + f * 170).toFixed(1) + 'px) ' +
+        'translateX(' + (f * 132).toFixed(1) + '%) ' +
+        'rotateZ(' + (f * 15).toFixed(1) + 'deg)';
       bar.style.opacity = (1 - f).toFixed(3);
     }
 
-    // remaining bars rise as the ones above them leave
-    q.deck.style.setProperty('--ty', (-ROW * sumF).toFixed(1) + 'px');
-
-    q.num.innerHTML = '<span class="cur">₹</span>' + fmt(remaining);
+    // surviving tubes rise into the space the drained ones left
+    if (q.sticky) q.sticky.style.setProperty('--ty', (-ROW * sumF).toFixed(1) + 'px');
 
     var allGone = p >= (count - 1) * slot + dur;
-    if (q.cap) q.cap.textContent = allGone ? 'you pay' : 'retail price';
-    if (allGone) {
-      q.sub.textContent = LABELS[count];
-      q.keep.style.transform = 'translateZ(26px) scale(1.03)';
-    } else {
-      q.sub.textContent = active >= 0 ? LABELS[active] : ' ';
-      q.keep.style.transform = 'translateZ(' + (count * 3) + 'px)';
-    }
+    if (q.sub) q.sub.textContent = allGone ? 'this is the shirt'
+                                          : (active >= 0 ? LABELS[active] : ' ');
+    if (q.final) q.final.classList.toggle('boom', allGone);
+    if (q.payline) q.payline.classList.toggle('on', allGone);
   }
 
   var queued = false;
