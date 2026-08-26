@@ -15,3 +15,11 @@ livestream sneakers.png
 men*.png
 mens*.png
 hf_*.png
+
+# Large media masters / alternates — kept local, not in git history.
+# Only the encodes the page actually loads are committed.
+hero video.mp4
+luxury shirt.png
+assets/hero-video.mp4
+assets/hero-video-hq.mp4
+assets/sm-luxury-shirt.png

@@ -1,970 +1,1833 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<link rel="preload" href="assets/fonts/switzer-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/azeret-mono-var.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-/* critical: paint black immediately, before support.js parses */
-html,body{margin:0;padding:0;background:#000}
+  <script>document.documentElement.classList.add('js-anim');</script>
+  <link rel="preload" href="assets/fonts/switzer-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/azeret-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* critical: paint dark grey immediately */
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #161920;
+      color: #F8FAFC
+    }
 
-/* self-hosted fonts — only the weights actually used */
-@font-face{font-family:'Switzer';src:url('assets/fonts/switzer-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:'Switzer';src:url('assets/fonts/switzer-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Switzer';src:url('assets/fonts/switzer-800.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
-@font-face{font-family:'Switzer';src:url('assets/fonts/switzer-900.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
-@font-face{font-family:'Azeret Mono';src:url('assets/fonts/azeret-mono-var.woff2') format('woff2');font-weight:400 500;font-style:normal;font-display:swap}
-@font-face{font-family:'Playfair Display';src:url('assets/fonts/playfair-italic-800.woff2') format('woff2');font-weight:800;font-style:italic;font-display:swap}
-</style>
+    /* self-hosted fonts — only the weights actually used */
+    @font-face {
+      font-family: 'Switzer';
+      src: url('assets/fonts/switzer-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap
+    }
 
-<script src="./support.js"></script>
+    @font-face {
+      font-family: 'Switzer';
+      src: url('assets/fonts/switzer-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: 'Switzer';
+      src: url('assets/fonts/switzer-800.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: 'Switzer';
+      src: url('assets/fonts/switzer-900.woff2') format('woff2');
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: 'Azeret Mono';
+      src: url('assets/fonts/azeret-mono-var.woff2') format('woff2');
+      font-weight: 400 500;
+      font-style: normal;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: 'Playfair Display';
+      src: url('assets/fonts/playfair-italic-800.woff2') format('woff2');
+      font-weight: 800;
+      font-style: italic;
+      font-display: swap
+    }
+  </style>
+
+  <script src="./support.js"></script>
 </head>
+
 <body>
-<x-dc>
-<helmet data-dc-atomics="">
-<style>
-html,body{margin:0;padding:0;background:#000;-webkit-font-smoothing:antialiased}
-*{box-sizing:border-box}
-a{color:#4D9DFF;text-decoration:none}
-a:hover{color:#FFE039}
-::selection{background:#FFE039;color:#000}
-.nb::-webkit-scrollbar{display:none}
-.nb{scrollbar-width:none;-ms-overflow-style:none}
-@keyframes mq{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
-@keyframes blink{0%,45%{opacity:1}55%,100%{opacity:.25}}
-@keyframes chat{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
-
-/* Uiverse download button — yellow/black */
-.btn-wrapper{position:relative;display:inline-block}
-.btn{--border-radius:22px;--padding:4px;--transition:.4s;--button-color:#120C00;--highlight-color-hue:48deg;user-select:none;display:flex;align-items:center;justify-content:center;padding:.55em 1em .55em 1.1em;font-family:'Switzer',sans-serif;font-size:16px;font-weight:700;color:#fff;text-decoration:none;background-color:var(--button-color);background-image:radial-gradient(120% 80% at 50% 0%,rgba(255,224,57,.28) 0%,rgba(255,224,57,.08) 40%,transparent 75%),linear-gradient(180deg,#2a1e00 0%,#120C00 45%,#050300 100%);box-shadow:inset 0 1px 1px rgba(255,224,57,.35),inset 0 2px 3px rgba(255,224,57,.18),inset 0 6px 12px rgba(255,224,57,.08),inset 0 -8px 14px rgba(0,0,0,.4),0 4px 14px rgba(255,224,57,.14),0 2px 6px rgba(0,0,0,.5),0 0 0 1px rgba(255,224,57,.08);border:solid 1px rgba(255,224,57,.55);border-radius:var(--border-radius);cursor:pointer;transition:box-shadow var(--transition),border var(--transition),background-color var(--transition),transform var(--transition);position:relative;z-index:0}
-.btn::before{content:"";position:absolute;top:calc(0px - var(--padding));left:calc(0px - var(--padding));width:calc(100% + var(--padding) * 2);height:calc(100% + var(--padding) * 2);border-radius:calc(var(--border-radius) + var(--padding));pointer-events:none;background-image:linear-gradient(0deg,#0004,#000a);z-index:-1;transition:box-shadow var(--transition),filter var(--transition);box-shadow:0 -8px 8px -6px #0000 inset,0 -16px 16px -8px #00000000 inset,1px 1px 1px #fff2,2px 2px 2px #fff1,-1px -1px 1px #0002,-2px -2px 2px #0001}
-.btn::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;background-image:linear-gradient(0deg,#FFE039,hsl(var(--highlight-color-hue),100%,70%),hsla(var(--highlight-color-hue),100%,70%,50%),8%,transparent);background-position:0 0;opacity:.35;mask-image:linear-gradient(0deg,#FFE039,transparent);-webkit-mask-image:linear-gradient(0deg,#FFE039,transparent);transition:opacity var(--transition),filter var(--transition)}
-.btn-letter{position:relative;display:inline-block;color:#fff;font-weight:800;animation:letter-anim 2s ease-in-out infinite;transition:color var(--transition),text-shadow var(--transition),opacity var(--transition)}
-@keyframes letter-anim{50%{text-shadow:0 0 3px #FFE039cc;color:#FFE039}}
-.btn-svg{flex-grow:0;width:20px;height:20px;margin-right:.55rem;fill:#FFE039cc;animation:flicker 2s linear infinite;animation-delay:.5s;filter:drop-shadow(0 0 2px rgba(255,224,57,.6));transition:fill var(--transition),filter var(--transition),opacity var(--transition)}
-@keyframes flicker{50%{opacity:.45}}
-.txt-wrapper{position:relative;display:flex;align-items:center}
-.txt-1{position:relative}
-.btn:hover{border:solid 1px hsla(var(--highlight-color-hue),100%,70%,.55)}
-.btn:hover::before{box-shadow:0 -8px 8px -6px #FFE039cc inset,0 -16px 16px -8px hsla(var(--highlight-color-hue),100%,70%,.3) inset,1px 1px 1px #fff2,2px 2px 2px #fff1,-1px -1px 1px #0002,-2px -2px 2px #0001}
-.btn:hover::after{opacity:1;mask-image:linear-gradient(0deg,#FFE039,transparent);-webkit-mask-image:linear-gradient(0deg,#FFE039,transparent)}
-.btn:hover .btn-svg{fill:#FFE039;filter:drop-shadow(0 0 3px hsl(var(--highlight-color-hue),100%,70%)) drop-shadow(0 -4px 6px #0009);animation:none}
-.btn:active{border:solid 1px hsla(var(--highlight-color-hue),100%,80%,.8);background-color:hsla(var(--highlight-color-hue),60%,20%,.5)}
-.btn:active::before{box-shadow:0 -8px 12px -6px #FFE039 inset,0 -16px 16px -8px hsla(var(--highlight-color-hue),100%,70%,.8) inset,1px 1px 1px #fff4,2px 2px 2px #fff2,-1px -1px 1px #0002,-2px -2px 2px #0001}
-.btn:active::after{opacity:1;mask-image:linear-gradient(0deg,#FFE039,transparent);-webkit-mask-image:linear-gradient(0deg,#FFE039,transparent);filter:brightness(180%)}
-.btn:active .btn-letter{text-shadow:0 0 1px hsla(var(--highlight-color-hue),100%,90%,.9);color:#FFE039;animation:none}
-.btn-letter:nth-child(1){animation-delay:0s}
-.btn-letter:nth-child(2){animation-delay:.08s}
-.btn-letter:nth-child(3){animation-delay:.16s}
-.btn-letter:nth-child(4){animation-delay:.24s}
-.btn-letter:nth-child(5){animation-delay:.32s}
-.btn-letter:nth-child(6){animation-delay:.4s}
-.btn-letter:nth-child(7){animation-delay:.48s}
-.btn-letter:nth-child(8){animation-delay:.56s}
-.btn-letter:nth-child(9){animation-delay:.64s}
-.btn-letter:nth-child(10){animation-delay:.72s}
-.btn-letter:nth-child(11){animation-delay:.8s}
-.btn-letter:nth-child(12){animation-delay:.88s}
-.btn-letter:nth-child(13){animation-delay:.96s}
-
-/* Uiverse gradient-glow category cards */
-/* category carousel — one full card per screen, pinned */
-.cat-track{position:relative;height:128vh}
-.cat-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}
-.cat-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth}
-.cat-rail::-webkit-scrollbar{display:none}
-.cat-slide{flex:0 0 100%;scroll-snap-align:center;padding:0 16px;box-sizing:border-box}
-.cat-card2{position:relative;display:block;height:74vh;border-radius:20px;overflow:hidden;background:#0C0C0C;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 44px rgba(0,0,0,.7);text-decoration:none}
-.cat-card2 img{width:100%;height:100%;object-fit:cover;display:block}
-.cat-cap{position:absolute;left:0;right:0;bottom:0;padding:52px 20px 20px;background:linear-gradient(0deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.6) 55%,rgba(0,0,0,0) 100%)}
-.cat-idx{font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#FFE039}
-.cat-name{margin-top:5px;font-family:'Switzer',sans-serif;font-weight:900;font-size:25px;line-height:1.06;letter-spacing:-.028em;color:#fff}
-.cat-arrow{position:absolute;right:26px;top:50%;margin-top:-19px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-family:'Azeret Mono',monospace;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:3;animation:cat-nudge 2.2s ease-in-out infinite}
-@keyframes cat-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
-.cat-dots{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:14px}
-.cat-dot{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.26);border:0;padding:0;cursor:pointer;transition:width .3s ease,background .3s ease}
-.cat-dot.on{width:22px;background:#FFE039}
-
-/* 3D scroll price teardown — tilted liquid tubes */
-.td-sec{background:#000;padding:12px 22px 24px}
-.td-track{position:relative;height:200vh;margin-top:16px}
-.td-sticky{position:sticky;top:12vh;display:flex;flex-direction:column;align-items:center}
-.td-sub{font-family:'Azeret Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#7FB1FA;min-height:12px;margin-bottom:12px;transition:color .3s}
-.td-stage{width:100%;perspective:900px;perspective-origin:50% 40%}
-.td-deck{position:relative;transform-style:preserve-3d;transform:translateY(var(--ty,0px));display:flex;flex-direction:column;gap:8px;will-change:transform}
-
-/* the tube */
-.td-tube{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px;height:46px;border-radius:999px;transform-style:preserve-3d;will-change:transform,opacity;transform:translateZ(var(--z,0px));
-  background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(255,255,255,.10) 14%,rgba(255,255,255,.30) 34%,rgba(255,255,255,.04) 64%,rgba(0,0,0,.44) 100%),linear-gradient(180deg,var(--hi),var(--lo));
-  border:1px solid var(--edge);
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -3px 8px rgba(0,0,0,.5),0 10px 22px rgba(0,0,0,.55)}
-
-/* flowing liquid inside each tube */
-.td-water{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;opacity:.42}
-.td-water::before,.td-water::after{content:"";position:absolute;top:-40%;bottom:-40%;left:-60%;right:-60%;
-  background:repeating-linear-gradient(101deg,rgba(255,255,255,0) 0px,rgba(255,255,255,.16) 30px,rgba(255,255,255,0) 60px,rgba(255,255,255,0) 94px);
-  animation:td-flow 6.5s linear infinite}
-.td-water::after{background:repeating-linear-gradient(95deg,rgba(255,255,255,0) 0px,rgba(255,255,255,.11) 46px,rgba(255,255,255,0) 92px,rgba(255,255,255,0) 154px);animation-duration:11s;animation-direction:reverse}
-@keyframes td-flow{from{transform:translateX(0)}to{transform:translateX(94px)}}
-
-.td-k{position:relative;font-family:'Switzer',sans-serif;font-weight:800;font-size:11.5px;letter-spacing:.055em;text-transform:uppercase;color:#fff;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 10px rgba(0,0,0,.4)}
-.td-v{position:relative;font-family:'Switzer',sans-serif;font-weight:900;font-size:15.5px;letter-spacing:-.01em;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px rgba(0,0,0,.55)}
-
-/* MRP tube — biggest, deepest blue, stays put */
-[data-td-cost] .td-v{color:#FF6B6B;text-shadow:0 1px 3px rgba(0,0,0,.8)}
-.td-mrp{height:64px;padding:0 20px}
-.td-mrp .td-v{position:relative;display:inline-block}
-.td-cut-a,.td-cut-b{display:block;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path .42s cubic-bezier(.2,.9,.25,1) .12s,transform .52s cubic-bezier(.2,.9,.25,1) .12s,color .5s ease .2s}
-.td-mrp.cut .td-cut-a,.td-mrp.cut .td-cut-b{color:rgba(255,255,255,.62)}
-.td-cut-b{position:absolute;left:0;top:0}
-/* halves fall apart along the blade path */
-.td-mrp.cut .td-cut-a{clip-path:polygon(0 0,100% 0,100% 34%,0 60%);transform:translate(-4px,-6px) rotate(-1.2deg)}
-.td-mrp.cut .td-cut-b{clip-path:polygon(0 60%,100% 34%,100% 100%,0 100%);transform:translate(5px,7px) rotate(1.2deg)}
-/* the blade: dead-centre diagonal, wiped in left to right */
-.td-slash{position:absolute;left:50%;top:50%;width:142%;height:4px;border-radius:4px;pointer-events:none;
-  transform:translate(-50%,-50%) rotate(-15.5deg);
-  background:linear-gradient(90deg,rgba(255,45,45,0) 0%,#FF2D2D 10%,#FFEDED 42%,#FFFFFF 50%,#FF6A6A 60%,#FF2D2D 90%,rgba(255,45,45,0) 100%);
-  box-shadow:0 0 10px rgba(255,60,60,.95),0 0 26px rgba(255,45,45,.6);
-  clip-path:inset(0 100% 0 0);
-  transition:clip-path .3s cubic-bezier(.25,.75,.2,1)}
-.td-mrp.cut .td-slash{clip-path:inset(0 0 0 0)}
-.td-mrp .td-k{font-size:12.5px;letter-spacing:.1em;color:#fff}
-.td-mrp .td-v{font-size:27px;font-weight:900;letter-spacing:-.03em}
-
-/* final tube — white, dramatic reveal */
-.td-final{height:72px;padding:0 20px;transform:translateY(var(--rise,0px)) scale(.93);
-  background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(255,255,255,.5) 16%,rgba(255,255,255,.95) 40%,rgba(255,255,255,.6) 66%,rgba(0,0,0,.10) 100%),linear-gradient(180deg,#fff,#DCE6F5);
-  border:1px solid rgba(255,255,255,.95);
-  opacity:.26;
-  transition:opacity .5s ease,transform .5s cubic-bezier(.2,1.5,.32,1),box-shadow .5s ease}
-.td-final .td-water{opacity:.3}
-.td-final .td-k{color:#0A2A6B;font-size:11px;letter-spacing:.06em;text-shadow:none;font-weight:800}
-.td-final .td-v{color:#0C9A76;font-size:30px;font-weight:900;letter-spacing:-.035em;text-shadow:none}
-.td-final.boom{opacity:1;transform:translateY(var(--rise,0px)) scale(1);
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 0 34px rgba(255,255,255,.55),0 0 90px rgba(110,170,255,.45),0 16px 44px rgba(0,0,0,.6)}
-.td-final::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid rgba(255,255,255,.9);opacity:0;pointer-events:none}
-.td-final.boom::after{animation:td-burst .75s ease-out}
-@keyframes td-burst{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.26)}}
-
-.td-product{padding:6px;border-radius:22px;overflow:hidden;background:#fff;border:1px solid rgba(210,226,250,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 26px rgba(0,0,0,.55);margin-bottom:12px}
-.td-product img{width:100%;height:auto;border-radius:17px;display:block}
-
-.td-arrow{position:absolute;left:0;right:0;top:74px;height:38px;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:4;opacity:0;transform:translateY(-10px) scale(.75);transition:opacity .38s ease .34s,transform .46s cubic-bezier(.2,1.5,.3,1) .34s}
-.td-arrow.on{opacity:1;transform:translateY(0) scale(1)}
-.td-arrow svg{width:24px;height:38px;display:block;filter:drop-shadow(0 0 9px rgba(255,255,255,.55))}
-.td-line{align-self:stretch;margin:calc(20px - var(--ty,0px)) 0 0;opacity:0;transform:translateY(12px);transition:opacity .45s ease .3s,transform .5s cubic-bezier(.2,1.4,.3,1) .3s;font-family:'Switzer',sans-serif;font-weight:800;font-size:19px;line-height:1.24;letter-spacing:-.02em;color:#fff;text-wrap:pretty}
-.td-line.on{opacity:1;transform:translateY(0)}
-.td-line em{font-family:'Playfair Display',serif;font-style:italic;font-weight:800;color:#FFE039}
-
-/* Uiverse holographic drop ticket */
-.ticket{--width:212px;--height:360px;--perforation-size:12px;--cutouts-adjust:96px;position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:.5rem;grid-template-areas:"header" "body" "footer";width:var(--width);height:var(--height);padding:var(--perforation-size) 0;font-family:'Switzer',sans-serif;font-size:1rem;user-select:none;overflow:hidden;filter:drop-shadow(0 2px 1px #00000025) drop-shadow(0 4px 3px #00000025) drop-shadow(0 10px 9px #00000025) drop-shadow(0 20px 20px #00000025) drop-shadow(0 40px 40px #00000025);animation:tk-hover 3s ease infinite;will-change:transform,filter}
-@keyframes tk-hover{50%{filter:drop-shadow(0 4px 3px #00000015) drop-shadow(0 6px 6px #00000015) drop-shadow(0 16px 14px #00000015) drop-shadow(0 30px 28px #00000015) drop-shadow(0 60px 60px #00000015);transform:translateY(-7px) scale(1.02)}}
-.tk-filter{position:absolute;width:0;height:0}
-.tk-bg{position:absolute;inset:0;border-radius:inherit;background-color:#fff;filter:url(#bump);mask:radial-gradient(circle at 50% 0,#fff0 calc(var(--perforation-size) - 5px),#000 calc(var(--perforation-size) - 4px)),radial-gradient(circle at 50% 100%,#fff0 calc(var(--perforation-size) - 5px),#000 calc(var(--perforation-size) - 4px)),radial-gradient(circle 8px at left center,#000 98%,#0000 100%),radial-gradient(circle 8px at right center,#000 98%,#0000 100%),repeating-linear-gradient(90deg,#000 10px,#000 15px,#0000 16px,#0000 24px);mask-repeat:repeat-x,repeat-x,no-repeat,no-repeat,repeat-x;mask-size:calc(var(--perforation-size) * 2) 100%,calc(var(--perforation-size) * 2) 100%,16px 16px,16px 16px,10px 2px;mask-position:calc(.5 * var(--perforation-size)) top,calc(.5 * var(--perforation-size)) bottom,left var(--cutouts-adjust),right var(--cutouts-adjust),0 calc(var(--cutouts-adjust) + 7px);mask-composite:intersect,exclude,add,add;-webkit-mask-composite:source-in,source-out,source-over,source-over}
-.tk-holo{background-image:linear-gradient(to bottom,#fe58,90%,#0002),conic-gradient(at 60% 50%,#ccc,#ff6bfe,#00f9f8,#ddd,#0081fd,#eef0bc,#0081fd,#ff6bfe,#0002,#0081fd,#ddd,#01fefb,#ccc)}
-.tk-holo::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 70% 20%,#f0f,#0000),repeating-radial-gradient(circle at 30% 80%,#fff,#f4a 48px,#eeeeee 150px);mix-blend-mode:color-burn}
-.tk-holo::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(to bottom,#f205,#f00,#0f0,#f205);mix-blend-mode:difference;animation:tk-bg-pos 3s ease-in-out infinite alternate;background-position:0 0;background-size:100% 300%;background-repeat:repeat}
-@keyframes tk-bg-pos{to{background-position:0 500px}}
-.tk-header{position:relative;grid-area:header;margin:0 8px;z-index:2;display:flex;align-items:center;justify-content:center}
-.tk-header img{height:36px;width:auto;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45)) drop-shadow(0 0 6px rgba(0,0,0,.25))}
-.tk-body{position:relative;grid-area:body;margin:0 .9em;padding:.45em .6em;z-index:2;background:rgba(255,255,255,.62);border-radius:6px;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
-.tk-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:5px 0;border-bottom:1px dashed rgba(0,0,0,.28)}
-.tk-k{font-family:'Azeret Mono',monospace;font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,0,0,.6);white-space:nowrap}
-.tk-v{font-family:'Azeret Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.02em;color:#000;text-align:right}
-.tk-footer{grid-area:footer;z-index:2;display:grid;margin:0 1em .6em}
-.tk-number{margin-bottom:.6rem;text-align:center;color:#000;font-family:'Azeret Mono',monospace;font-size:8.5px;letter-spacing:.1em;font-weight:400}
-.tk-number .bold{font-weight:700}
-.tk-barcode{justify-self:center;width:0;height:30px;box-shadow:0px 0 0 1px #000,5px 0 0 1px #000,7px 0 0 1px #000,11px 0 0 1px #000,15px 0 0 1px #000,16px 0 0 1px #000,22px 0 0 1px #000,27px 0 0 1px #000,30px 0 0 1px #000,35px 0 0 1px #000,36px 0 0 1px #000,39px 0 0 1px #000,43px 0 0 1px #000,47px 0 0 1px #000,50px 0 0 1px #000,55px 0 0 1px #000,59px 0 0 1px #000,60px 0 0 1px #000,64px 0 0 1px #000,69px 0 0 1px #000,70px 0 0 1px #000,74px 0 0 1px #000;transform:translateX(-37px)}
-.tk-symbol{position:absolute;top:1.3em;right:6px;rotate:185deg;font-size:1.1em;color:#fff;line-height:.5;opacity:.2;z-index:2}
-.tk-notes-wrap{position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none}
-.tk-notes{position:absolute;inset:0;font-family:'Azeret Mono',monospace;font-weight:500;font-size:.72rem;line-height:1;letter-spacing:.34em;color:#ededed;mix-blend-mode:color-burn;transform:translateY(48%);white-space:nowrap;text-align:center}
-.tk-notes:nth-child(2){transform:translateY(58%)}
-.tk-notes:nth-child(3){transform:translateY(68%)}
-</style>
-</helmet>
-
-<div ref="{{ setRoot }}" style="background:#000;display:flex;justify-content:center;font-family:'Switzer',system-ui,sans-serif">
-<div style="width:100%;max-width:430px;background:#000;position:relative;overflow:hidden;overflow:clip">
-
-<!-- ══ 1 · HERO ══ -->
-<section style="position:relative;background:#000;overflow:hidden">
-
-  <div ref="{{ setScene }}" style="position:absolute;inset:0;z-index:1;overflow:hidden">
-    <img src="assets/sm-hero-full.jpg" alt="Genuine surplus products floating above a yellow light pool" fetchpriority="high" decoding="async" style="position:absolute;left:50%;top:50%;width:100%;height:100%;object-fit:cover;object-position:50% 46%;transform:translate(-50%,-50%) scale(var(--sc,1.06));transform-origin:50% 50%;will-change:transform;display:block;filter:contrast(1.08) brightness(1.05) saturate(1.12);image-rendering:-webkit-optimize-contrast">
+  <!-- Black Screen Overlay: Tap to Enter (Fixed fullscreen overlay) -->
+  <div id="tap-overlay" onclick="handleHeroTap()" style="position:fixed;inset:0;z-index:9999999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:opacity 0.5s ease, visibility 0.5s ease">
+    <img src="assets/sm-zoop-logo.png" alt="Zoop Logo" style="height:44px;width:auto;margin-bottom:22px">
+    <div style="font-family:'Switzer',sans-serif;font-weight:600;font-size:14px;letter-spacing:0;color:rgba(255,255,255,0.5)">Tap to enter</div>
   </div>
 
-  <div style="position:absolute;inset:0;z-index:2;pointer-events:none;background:rgba(0,0,0,.42)"></div>
-  <div style="position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(125% 80% at 50% 50%,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 76%,#000 100%)"></div>
-  <div style="position:absolute;left:0;right:0;top:0;height:170px;z-index:2;pointer-events:none;background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.62) 58%,rgba(0,0,0,0) 100%)"></div>
-  <div style="position:absolute;left:0;right:0;bottom:0;height:190px;z-index:2;pointer-events:none;background:linear-gradient(0deg,#000 0%,rgba(0,0,0,.9) 46%,rgba(0,0,0,.45) 76%,rgba(0,0,0,0) 100%)"></div>
+  <x-dc>
+    <helmet data-dc-atomics="">
+      <style>
+        html,
+        body {
+          margin: 0;
+          padding: 0;
+          background: #161920;
+          color: #F8FAFC;
+          -webkit-font-smoothing: antialiased
+        }
 
-  <div style="position:relative;z-index:4;background:#000;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #1C1C1C">
-    
-    
-  <img src="assets/sm-zoop-logo.png" alt="Zoop" style="height:21px;width:auto;display:block"></div>
+        * {
+          box-sizing: border-box
+        }
 
-  <div style="position:relative;z-index:3;min-height:calc(62vh - 52px);display:flex;align-items:center;padding:14px 14px 0">
-    <h1 style="position:relative;width:100%;margin:0;font-family:'Switzer',sans-serif;font-weight:900;font-size:44px;line-height:.95;letter-spacing:-.029em;color:#fff;text-align:center;text-wrap:balance">Same factory.<br>Same quality.<br><span style="display:inline-block;position:relative;color:#FFE039;font-family:'Playfair Display',serif;font-style:italic;font-weight:800;font-size:.98em;letter-spacing:-.015em;margin-top:-.8em;line-height:1">Not the markup.</span></h1>
-  </div>
+        a {
+          color: #38BDF8;
+          text-decoration: none
+        }
 
-  <div style="position:relative;z-index:3;margin-top:18px;padding:0 14px">
-    <div style="position:relative;overflow:hidden;backdrop-filter:blur(22px) saturate(1.1);-webkit-backdrop-filter:blur(22px) saturate(1.1);border:1px solid #4D9DFF3D;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));padding:14px 14px 16px">
-      <div style="position:absolute;inset:0;background:#05101C;opacity:.88"></div>
-      <div style="position:absolute;inset:0;background:#006EE5;opacity:.09"></div>
-      <div style="position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <span style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,224,57,0.04);border:1px solid rgba(255,224,57,0.18);border-radius:6px;padding:7px 9px">
-          <span style="flex:0 0 auto;width:8px;height:1.5px;background:#FFE039;transform:rotate(-45deg);opacity:.9"></span>
-          <span style="font-family:'Azeret Mono',monospace;font-weight:500;font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;color:#D8D2AA;white-space:nowrap">50,000+ downloads</span>
-        </span>
-        <span style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,224,57,0.04);border:1px solid rgba(255,224,57,0.18);border-radius:6px;padding:7px 9px">
-          <span style="flex:0 0 auto;width:8px;height:1.5px;background:#FFE039;transform:rotate(-45deg);opacity:.9"></span>
-          <span style="font-family:'Azeret Mono',monospace;font-weight:500;font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;color:#D8D2AA;white-space:nowrap">hundreds of sellers</span>
-        </span>
-        <span style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,224,57,0.04);border:1px solid rgba(255,224,57,0.18);border-radius:6px;padding:7px 9px">
-          <span style="flex:0 0 auto;width:8px;height:1.5px;background:#FFE039;transform:rotate(-45deg);opacity:.9"></span>
-          <span style="font-family:'Azeret Mono',monospace;font-weight:500;font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;color:#D8D2AA;white-space:nowrap">ships pan-india</span>
-        </span>
-        <span style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,224,57,0.04);border:1px solid rgba(255,224,57,0.18);border-radius:6px;padding:7px 9px">
-          <span style="flex:0 0 auto;width:8px;height:1.5px;background:#FFE039;transform:rotate(-45deg);opacity:.9"></span>
-          <span style="font-family:'Azeret Mono',monospace;font-weight:500;font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;color:#D8D2AA;white-space:nowrap">quality controlled</span>
-        </span>
-      </div>
-      <div style="position:relative;display:flex;flex-direction:column;gap:14px;margin-top:20px">
-        <div class="btn-wrapper" style="align-self:center">
-          <a href="#access" class="btn" style="font-size:17px">
-            <svg class="btn-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="order:2;margin:0 0 0 .55rem"><path d="M4 11a1 1 0 100 2h13.586l-4.293 4.293a1 1 0 001.414 1.414l6-6a1 1 0 000-1.414l-6-6a1 1 0 10-1.414 1.414L17.586 11H4z"/></svg>
-            <span class="txt-wrapper"><span class="txt-1"><span class="btn-letter">D</span><span class="btn-letter">o</span><span class="btn-letter">w</span><span class="btn-letter">n</span><span class="btn-letter">l</span><span class="btn-letter">o</span><span class="btn-letter">a</span><span class="btn-letter">d</span><span style="display:inline-block;width:.45em"></span><span class="btn-letter">Z</span><span class="btn-letter">o</span><span class="btn-letter">o</span><span class="btn-letter">p</span></span></span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
+        a:hover {
+          color: #FFE039
+        }
 
-  <div style="position:relative;z-index:3;margin-top:16px;padding-bottom:6px">
-    <div style="padding:0 14px;font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:#5E5E5E;text-transform:uppercase">brands seen on zoop</div>
-    <div class="nb" style="margin-top:12px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)">
-      <div style="display:flex;width:max-content;align-items:center;animation:mq 32s linear infinite">
-        <div style="display:flex;align-items:center;gap:34px;padding-right:34px"><img src="assets/sm-logo-nike.png" alt="" style="height:22px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/sm-logo-adidas.png" alt="" style="height:30px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/sm-logo-ck.png" alt="" style="height:30px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/sm-logo-lacoste.png" alt="" style="height:24px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/sm-logo-polo.png" alt="" style="height:34px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/sm-logo-coach.png" alt="" style="height:22px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/sm-logo-hm.png" alt="" style="height:26px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/sm-logo-levis.png" alt="" style="height:26px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/sm-logo-zara.png" alt="" style="height:22px;width:auto;flex:0 0 auto;display:block;opacity:.46"></div>
-        <div style="display:flex;align-items:center;gap:34px;padding-right:34px"><img src="assets/sm-logo-nike.png" alt="" style="height:22px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/sm-logo-adidas.png" alt="" style="height:30px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/sm-logo-ck.png" alt="" style="height:30px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/sm-logo-lacoste.png" alt="" style="height:24px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/sm-logo-polo.png" alt="" style="height:34px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/sm-logo-coach.png" alt="" style="height:22px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/sm-logo-hm.png" alt="" style="height:26px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/sm-logo-levis.png" alt="" style="height:26px;width:auto;flex:0 0 auto;display:block;opacity:.46"><img src="assets/sm-logo-zara.png" alt="" style="height:22px;width:auto;flex:0 0 auto;display:block;opacity:.46"></div>
-      </div>
-    </div>
-  </div>
-</section>
+        ::selection {
+          background: #FFE039;
+          color: #000
+        }
 
-<!-- seam -->
-<div data-seam="1" style="position:relative;height:22px;background:#000">
-  <div style="position:absolute;left:0;right:0;top:50%;border-top:1px dashed #242424"></div>
-  <div style="position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
-  <div style="position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
-</div>
+        .nb::-webkit-scrollbar {
+          display: none
+        }
 
-<!-- ══ 2 · PRICE TEARDOWN ══ -->
-<section class="td-sec" data-teardown>
-  <div style="display:inline-block;transform:rotate(-1.6deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))" style-active="transform:rotate(0deg) translateY(-2px)">
-      <div style="position:relative;display:flex;align-items:center;background:#E9E3D5;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:7px 14px 7px 28px">
-        <span style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px rgba(0,0,0,.22)"></span>
-        <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.055em;text-transform:uppercase;color:#15150F;white-space:nowrap">the maths right now</span>
-      </div>
-    </div>
-  <h2 style="margin:10px 0 0;font-family:'Switzer',sans-serif;font-weight:900;font-size:22px;line-height:1.06;letter-spacing:-.024em;color:#fff;text-wrap:pretty">One shirt. Six things you paid for.</h2>
+        .nb {
+          scrollbar-width: none;
+          -ms-overflow-style: none
+        }
 
-  <div class="td-track">
-    <div class="td-sticky">
-      <div class="td-sub" data-td-sub>&nbsp;</div>
+        @keyframes mq {
+          0% {
+            transform: translate3d(0, 0, 0)
+          }
 
-      <div class="td-stage">
-        <div class="td-deck" data-td-deck>
-          <div class="td-product">
-            <img src="assets/sm-product-card.jpg" alt="Men's luxury partywear shirt, MRP 7,995" loading="lazy" decoding="async">
+          100% {
+            transform: translate3d(-50%, 0, 0)
+          }
+        }
+
+        @keyframes blink {
+
+          0%,
+          45% {
+            opacity: 1
+          }
+
+          55%,
+          100% {
+            opacity: .25
+          }
+        }
+
+        @keyframes chat {
+          0% {
+            transform: translateY(0)
+          }
+
+          100% {
+            transform: translateY(-50%)
+          }
+        }
+
+        /* Global Scroll-Up Reveal Animation.
+           Only hidden when <html> has .js-anim, which an inline head script sets.
+           Without that guard a slow/failed support.js leaves the whole page at
+           opacity 0 with no way to recover. */
+        html.js-anim .reveal-up {
+          opacity: 0;
+          transform: translateY(36px) scale(.98);
+          transition: opacity .65s cubic-bezier(.16, 1, .3, 1), transform .65s cubic-bezier(.16, 1, .3, 1);
+          will-change: opacity, transform
+        }
+
+        html.js-anim .reveal-up.is-in {
+          opacity: 1;
+          transform: translateY(0) scale(1)
+        }
+
+        /* Hero mark: lands when the clip ends and stays put */
+        .hero-mark {
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 50%;
+          z-index: 6;
+          display: flex;
+          justify-content: center;
+          pointer-events: none;
+          opacity: 0;
+          transform: translateY(-50%) scale(.8);
+          transition: opacity .5s ease, transform .75s cubic-bezier(.18, 1.5, .3, 1)
+        }
+
+        .hero-mark.on {
+          opacity: 1;
+          transform: translateY(-50%) scale(1)
+        }
+
+        .hero-mark img {
+          height: 58px;
+          width: auto;
+          display: block
+        }
+
+        /* Uiverse download button — dark premium button */
+        .btn-wrapper {
+          position: relative;
+          display: inline-block
+        }
+
+        .btn {
+          --border-radius: 22px;
+          --padding: 4px;
+          --transition: .4s;
+          --button-color: #0F172A;
+          --highlight-color-hue: 48deg;
+          user-select: none;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: .55em 1em .55em 1.1em;
+          font-family: 'Switzer', sans-serif;
+          font-size: 16px;
+          font-weight: 700;
+          color: #fff;
+          text-decoration: none;
+          background-color: var(--button-color);
+          background-image: radial-gradient(120% 80% at 50% 0%, rgba(255, 224, 57, .35) 0%, rgba(255, 224, 57, .12) 40%, transparent 75%), linear-gradient(180deg, #1E293B 0%, #0F172A 45%, #020617 100%);
+          box-shadow: inset 0 1px 1px rgba(255, 224, 57, .35), inset 0 2px 3px rgba(255, 224, 57, .18), 0 4px 14px rgba(15, 23, 42, .25), 0 2px 6px rgba(0, 0, 0, .15);
+          border: solid 1px rgba(15, 23, 42, .8);
+          border-radius: var(--border-radius);
+          cursor: pointer;
+          transition: box-shadow var(--transition), border var(--transition), background-color var(--transition), transform var(--transition);
+          position: relative;
+          z-index: 0
+        }
+
+        .btn::before {
+          content: "";
+          position: absolute;
+          top: calc(0px - var(--padding));
+          left: calc(0px - var(--padding));
+          width: calc(100% + var(--padding) * 2);
+          height: calc(100% + var(--padding) * 2);
+          border-radius: calc(var(--border-radius) + var(--padding));
+          pointer-events: none;
+          background-image: linear-gradient(0deg, #0002, #0005);
+          z-index: -1;
+          transition: box-shadow var(--transition), filter var(--transition);
+          box-shadow: 0 -8px 8px -6px #0000 inset, 0 -16px 16px -8px #00000000 inset, 1px 1px 1px #fff2, 2px 2px 2px #fff1, -1px -1px 1px #0002, -2px -2px 2px #0001
+        }
+
+        .btn::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          border-radius: inherit;
+          pointer-events: none;
+          background-image: linear-gradient(0deg, #FFE039, hsl(var(--highlight-color-hue), 100%, 70%), hsla(var(--highlight-color-hue), 100%, 70%, 50%), 8%, transparent);
+          background-position: 0 0;
+          opacity: .35;
+          mask-image: linear-gradient(0deg, #FFE039, transparent);
+          -webkit-mask-image: linear-gradient(0deg, #FFE039, transparent);
+          transition: opacity var(--transition), filter var(--transition)
+        }
+
+        .btn-letter {
+          position: relative;
+          display: inline-block;
+          color: #fff;
+          font-weight: 800;
+          animation: letter-anim 2s ease-in-out infinite;
+          transition: color var(--transition), text-shadow var(--transition), opacity var(--transition)
+        }
+
+        @keyframes letter-anim {
+          50% {
+            text-shadow: 0 0 3px #FFE039cc;
+            color: #FFE039
+          }
+        }
+
+        .btn-svg {
+          flex-grow: 0;
+          width: 20px;
+          height: 20px;
+          margin-right: .55rem;
+          fill: #FFE039cc;
+          animation: flicker 2s linear infinite;
+          animation-delay: .5s;
+          filter: drop-shadow(0 0 2px rgba(255, 224, 57, .6));
+          transition: fill var(--transition), filter var(--transition), opacity var(--transition)
+        }
+
+        @keyframes flicker {
+          50% {
+            opacity: .45
+          }
+        }
+
+        .txt-wrapper {
+          position: relative;
+          display: flex;
+          align-items: center
+        }
+
+        .txt-1 {
+          position: relative
+        }
+
+        .btn:hover {
+          border: solid 1px hsla(var(--highlight-color-hue), 100%, 70%, .7)
+        }
+
+        .btn:hover::before {
+          box-shadow: 0 -8px 8px -6px #FFE039cc inset, 0 -16px 16px -8px hsla(var(--highlight-color-hue), 100%, 70%, .3) inset, 1px 1px 1px #fff2, 2px 2px 2px #fff1, -1px -1px 1px #0002, -2px -2px 2px #0001
+        }
+
+        .btn:hover::after {
+          opacity: 1;
+          mask-image: linear-gradient(0deg, #FFE039, transparent);
+          -webkit-mask-image: linear-gradient(0deg, #FFE039, transparent)
+        }
+
+        .btn:hover .btn-svg {
+          fill: #FFE039;
+          filter: drop-shadow(0 0 3px hsl(var(--highlight-color-hue), 100%, 70%)) drop-shadow(0 -4px 6px #0009);
+          animation: none
+        }
+
+        .btn:active {
+          border: solid 1px hsla(var(--highlight-color-hue), 100%, 80%, .8);
+          background-color: hsla(var(--highlight-color-hue), 60%, 20%, .5)
+        }
+
+        .btn:active::before {
+          box-shadow: 0 -8px 12px -6px #FFE039 inset, 0 -16px 16px -8px hsla(var(--highlight-color-hue), 100%, 70%, .8) inset, 1px 1px 1px #fff4, 2px 2px 2px #fff2, -1px -1px 1px #0002, -2px -2px 2px #0001
+        }
+
+        .btn:active::after {
+          opacity: 1;
+          mask-image: linear-gradient(0deg, #FFE039, transparent);
+          -webkit-mask-image: linear-gradient(0deg, #FFE039, transparent);
+          filter: brightness(180%)
+        }
+
+        .btn:active .btn-letter {
+          text-shadow: 0 0 1px hsla(var(--highlight-color-hue), 100%, 90%, .9);
+          color: #FFE039;
+          animation: none
+        }
+
+        .btn-letter:nth-child(1) {
+          animation-delay: 0s
+        }
+
+        .btn-letter:nth-child(2) {
+          animation-delay: .08s
+        }
+
+        .btn-letter:nth-child(3) {
+          animation-delay: .16s
+        }
+
+        .btn-letter:nth-child(4) {
+          animation-delay: .24s
+        }
+
+        .btn-letter:nth-child(5) {
+          animation-delay: .32s
+        }
+
+        .btn-letter:nth-child(6) {
+          animation-delay: .4s
+        }
+
+        .btn-letter:nth-child(7) {
+          animation-delay: .48s
+        }
+
+        .btn-letter:nth-child(8) {
+          animation-delay: .56s
+        }
+
+        .btn-letter:nth-child(9) {
+          animation-delay: .64s
+        }
+
+        .btn-letter:nth-child(10) {
+          animation-delay: .72s
+        }
+
+        .btn-letter:nth-child(11) {
+          animation-delay: .8s
+        }
+
+        .btn-letter:nth-child(12) {
+          animation-delay: .88s
+        }
+
+        .btn-letter:nth-child(13) {
+          animation-delay: .96s
+        }
+
+        /* Uiverse category cards — 16:9 stacked dark grey theme */
+        .cat-rail {
+          display: flex;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          overscroll-behavior-x: contain;
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+          scroll-behavior: smooth
+        }
+
+        .cat-rail::-webkit-scrollbar {
+          display: none
+        }
+
+        .cat-slide {
+          flex: 0 0 80%;
+          scroll-snap-align: start;
+          box-sizing: border-box
+        }
+
+        .cat-card169 {
+          position: relative;
+          display: block;
+          width: 100%;
+          aspect-ratio: 16/9;
+          border-radius: 14px;
+          overflow: hidden;
+          background: #222733;
+          border: 1px solid rgba(255, 255, 255, .12);
+          box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+          text-decoration: none;
+          transition: transform .2s ease, box-shadow .2s ease
+        }
+
+        .cat-card169:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 10px 24px rgba(0, 0, 0, .4)
+        }
+
+        .cat-card169 img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          aspect-ratio: 16/9
+        }
+
+        .cat-card169 .cat-cap {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          padding: 24px 14px 10px;
+          background: linear-gradient(0deg, rgba(0, 0, 0, .88) 0%, rgba(0, 0, 0, .45) 60%, rgba(0, 0, 0, 0) 100%)
+        }
+
+        .cat-card169 .cat-idx {
+          font-family: 'Azeret Mono', monospace;
+          font-size: 8.5px;
+          letter-spacing: .16em;
+          text-transform: uppercase;
+          color: #FFE039
+        }
+
+        .cat-card169 .cat-name {
+          margin-top: 2px;
+          font-family: 'Switzer', sans-serif;
+          font-weight: 800;
+          font-size: 15px;
+          line-height: 1.1;
+          letter-spacing: -.02em;
+          color: #fff
+        }
+
+        .cat-arrow {
+          position: absolute;
+          right: 26px;
+          top: 50%;
+          margin-top: -19px;
+          width: 38px;
+          height: 38px;
+          border-radius: 50%;
+          border: 1px solid rgba(255, 255, 255, .2);
+          background: rgba(22, 25, 32, .92);
+          backdrop-filter: blur(6px);
+          -webkit-backdrop-filter: blur(6px);
+          color: #FFE039;
+          font-family: 'Azeret Mono', monospace;
+          font-size: 15px;
+          line-height: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          padding: 0;
+          z-index: 3;
+          animation: cat-nudge 2.2s ease-in-out infinite;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, .4)
+        }
+
+        @keyframes cat-nudge {
+
+          0%,
+          100% {
+            transform: translateX(0)
+          }
+
+          50% {
+            transform: translateX(4px)
+          }
+        }
+
+        .cat-dots {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 7px;
+          margin-top: 14px
+        }
+
+        .cat-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 99px;
+          background: rgba(255, 255, 255, .22);
+          border: 0;
+          padding: 0;
+          cursor: pointer;
+          transition: width .3s ease, background .3s ease
+        }
+
+        .cat-dot.on {
+          width: 22px;
+          background: #FFE039
+        }
+
+        /* 3D scroll price teardown — tilted liquid tubes */
+        .td-sec {
+          background: linear-gradient(180deg, #000 0%, #000 30%, #161920 70%, #161920 100%);
+          padding: 12px 22px 24px
+        }
+
+        .td-track {
+          position: relative;
+          height: 200vh;
+          margin-top: 16px
+        }
+
+        .td-sticky {
+          position: sticky;
+          top: 12vh;
+          display: flex;
+          flex-direction: column;
+          align-items: center
+        }
+
+        .td-sub {
+          font-family: 'Azeret Mono', monospace;
+          font-size: 9px;
+          letter-spacing: .16em;
+          text-transform: uppercase;
+          color: #FFE039;
+          min-height: 12px;
+          margin-bottom: 12px;
+          transition: color .3s
+        }
+
+        .td-stage {
+          width: 100%;
+          perspective: 900px;
+          perspective-origin: 50% 40%
+        }
+
+        .td-deck {
+          position: relative;
+          transform-style: preserve-3d;
+          transform: translateY(var(--ty, 0px));
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          will-change: transform
+        }
+
+        /* the tube */
+        .td-tube {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          padding: 0 18px;
+          height: 46px;
+          border-radius: 999px;
+          transform-style: preserve-3d;
+          will-change: transform, opacity;
+          transform: translateZ(var(--z, 0px));
+          background: linear-gradient(180deg, rgba(40, 46, 58, .92) 0%, rgba(24, 28, 36, .88) 100%), linear-gradient(180deg, #282E3A, #1C2029);
+          border: 1px solid rgba(255, 255, 255, .14);
+          box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .2), inset 0 -2px 6px rgba(0, 0, 0, .25), 0 6px 16px rgba(0, 0, 0, .25)
+        }
+
+        /* flowing liquid inside each tube */
+        .td-water {
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          overflow: hidden;
+          pointer-events: none;
+          opacity: .35
+        }
+
+        .td-water::before,
+        .td-water::after {
+          content: "";
+          position: absolute;
+          top: -40%;
+          bottom: -40%;
+          left: -60%;
+          right: -60%;
+          background: repeating-linear-gradient(101deg, rgba(255, 255, 255, 0) 0px, rgba(255, 255, 255, .06) 30px, rgba(255, 255, 255, 0) 60px, rgba(255, 255, 255, 0) 94px);
+          animation: td-flow 6.5s linear infinite
+        }
+
+        .td-water::after {
+          background: repeating-linear-gradient(95deg, rgba(255, 255, 255, 0) 0px, rgba(255, 255, 255, .04) 46px, rgba(255, 255, 255, 0) 92px, rgba(255, 255, 255, 0) 154px);
+          animation-duration: 11s;
+          animation-direction: reverse
+        }
+
+        @keyframes td-flow {
+          from {
+            transform: translateX(0)
+          }
+
+          to {
+            transform: translateX(94px)
+          }
+        }
+
+        .td-k {
+          position: relative;
+          font-family: 'Azeret Mono', monospace;
+          font-weight: 500;
+          font-size: 12px;
+          letter-spacing: .05em;
+          text-transform: uppercase;
+          color: #E2E8F0;
+          white-space: nowrap;
+          text-shadow: none
+        }
+
+        .td-v {
+          position: relative;
+          font-family: 'Switzer', sans-serif;
+          font-weight: 900;
+          font-size: 15.5px;
+          letter-spacing: -.01em;
+          color: #F8FAFC;
+          white-space: nowrap;
+          font-variant-numeric: tabular-nums;
+          text-shadow: none
+        }
+
+        /* MRP tube */
+        [data-td-cost] .td-v {
+          color: #EF4444;
+          text-shadow: none
+        }
+
+        .td-mrp {
+          height: 64px;
+          padding: 0 20px
+        }
+
+        .td-mrp .td-v {
+          position: relative;
+          display: inline-block
+        }
+
+        .td-cut-a,
+        .td-cut-b {
+          display: block;
+          clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+          transition: clip-path .42s cubic-bezier(.2, .9, .25, 1) .12s, transform .52s cubic-bezier(.2, .9, .25, 1) .12s, color .5s ease .2s
+        }
+
+        .td-mrp.cut .td-cut-a,
+        .td-mrp.cut .td-cut-b {
+          color: rgba(255, 255, 255, .45)
+        }
+
+        .td-cut-b {
+          position: absolute;
+          left: 0;
+          top: 0
+        }
+
+        /* halves fall apart along the blade path */
+        .td-mrp.cut .td-cut-a {
+          clip-path: polygon(0 0, 100% 0, 100% 34%, 0 60%);
+          transform: translate(-4px, -6px) rotate(-1.2deg)
+        }
+
+        .td-mrp.cut .td-cut-b {
+          clip-path: polygon(0 60%, 100% 34%, 100% 100%, 0 100%);
+          transform: translate(5px, 7px) rotate(1.2deg)
+        }
+
+        /* the blade */
+        .td-slash {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 142%;
+          height: 4px;
+          border-radius: 4px;
+          pointer-events: none;
+          transform: translate(-50%, -50%) rotate(-15.5deg);
+          background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #FFF 10%, #E2E8F0 42%, #FFF 50%, #E2E8F0 60%, #FFF 90%, rgba(255, 255, 255, 0) 100%);
+          box-shadow: 0 0 6px rgba(255, 255, 255, .4);
+          clip-path: inset(0 100% 0 0);
+          transition: clip-path .3s cubic-bezier(.25, .75, .2, 1)
+        }
+
+        .td-mrp.cut .td-slash {
+          clip-path: inset(0 0 0 0)
+        }
+
+        .td-mrp .td-k {
+          font-size: 13px;
+          letter-spacing: .08em;
+          color: #FFF;
+          font-weight: 500
+        }
+
+        .td-mrp .td-v {
+          font-size: 27px;
+          font-weight: 900;
+          letter-spacing: -.03em;
+          color: #FFF
+        }
+
+        /* final tube — DARK, dramatic reveal */
+        .td-final {
+          height: 72px;
+          padding: 0 20px;
+          transform: translateY(var(--rise, 0px)) scale(.93);
+          background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, #0F172A 100%), linear-gradient(180deg, #0F172A, #020617);
+          border: 1px solid #1E293B;
+          opacity: .35;
+          transition: opacity .5s ease, transform .5s cubic-bezier(.2, 1.5, .32, 1), box-shadow .5s ease
+        }
+
+        .td-final .td-water {
+          opacity: .2
+        }
+
+        .td-final .td-water::before,
+        .td-final .td-water::after {
+          background: repeating-linear-gradient(101deg, rgba(255, 255, 255, 0) 0px, rgba(255, 255, 255, .12) 30px, rgba(255, 255, 255, 0) 60px, rgba(255, 255, 255, 0) 94px)
+        }
+
+        .td-final .td-k {
+          color: #CBD5E1;
+          font-size: 12px;
+          letter-spacing: .06em;
+          text-shadow: none;
+          font-weight: 500
+        }
+
+        .td-final .td-v {
+          color: #38BDF8;
+          font-size: 30px;
+          font-weight: 900;
+          letter-spacing: -.035em;
+          text-shadow: 0 0 12px rgba(56, 189, 248, 0.4)
+        }
+
+        .td-final.boom {
+          opacity: 1;
+          transform: translateY(var(--rise, 0px)) scale(1);
+          box-shadow: inset 0 2px 0 rgba(255, 255, 255, .2), 0 0 34px rgba(56, 189, 248, .35), 0 0 70px rgba(14, 165, 233, .25), 0 14px 36px rgba(15, 23, 42, .35)
+        }
+
+        .td-final::after {
+          content: "";
+          position: absolute;
+          inset: -2px;
+          border-radius: inherit;
+          border: 2px solid rgba(56, 189, 248, .8);
+          opacity: 0;
+          pointer-events: none
+        }
+
+        .td-final.boom::after {
+          animation: td-burst .75s ease-out
+        }
+
+        @keyframes td-burst {
+          0% {
+            opacity: .95;
+            transform: scale(1)
+          }
+
+          100% {
+            opacity: 0;
+            transform: scale(1.26)
+          }
+        }
+
+        .td-product {
+          padding: 6px;
+          border-radius: 22px;
+          overflow: hidden;
+          background: #1E222A;
+          border: 1px solid rgba(255, 255, 255, .12);
+          box-shadow: 0 12px 26px rgba(0, 0, 0, .3);
+          margin-bottom: 12px
+        }
+
+        .td-product img {
+          width: 100%;
+          height: auto;
+          border-radius: 17px;
+          display: block
+        }
+
+        .td-arrow {
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 74px;
+          height: 38px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          pointer-events: none;
+          z-index: 4;
+          opacity: 0;
+          transform: translateY(-10px) scale(.75);
+          transition: opacity .38s ease .34s, transform .46s cubic-bezier(.2, 1.5, .3, 1) .34s
+        }
+
+        .td-arrow.on {
+          opacity: 1;
+          transform: translateY(0) scale(1)
+        }
+
+        .td-arrow svg {
+          width: 24px;
+          height: 38px;
+          display: block;
+          filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .3))
+        }
+
+        .td-arrow svg path {
+          stroke: #FFE039
+        }
+
+        .td-line {
+          align-self: stretch;
+          margin: calc(20px - var(--ty, 0px)) 0 0;
+          opacity: 0;
+          transform: translateY(12px);
+          transition: opacity .45s ease .3s, transform .5s cubic-bezier(.2, 1.4, .3, 1) .3s;
+          font-family: 'Switzer', sans-serif;
+          font-weight: 800;
+          font-size: 19px;
+          line-height: 1.24;
+          letter-spacing: -.02em;
+          color: #FFF;
+          text-wrap: pretty
+        }
+
+        .td-line.on {
+          opacity: 1;
+          transform: translateY(0)
+        }
+
+        .td-line em {
+          font-family: 'Playfair Display', serif;
+          font-style: italic;
+          font-weight: 800;
+          color: #FFE039
+        }
+
+        /* Uiverse holographic drop ticket */
+        .ticket {
+          --width: 212px;
+          --height: 360px;
+          --perforation-size: 12px;
+          --cutouts-adjust: 96px;
+          position: relative;
+          display: grid;
+          grid-template-rows: auto 1fr auto;
+          gap: .5rem;
+          grid-template-areas: "header" "body" "footer";
+          width: var(--width);
+          height: var(--height);
+          padding: var(--perforation-size) 0;
+          font-family: 'Switzer', sans-serif;
+          font-size: 1rem;
+          user-select: none;
+          overflow: hidden;
+          filter: drop-shadow(0 2px 1px #00000025) drop-shadow(0 4px 3px #00000025) drop-shadow(0 10px 9px #00000025) drop-shadow(0 20px 20px #00000025) drop-shadow(0 40px 40px #00000025);
+          animation: none !important;
+        }
+
+        }
+
+        .tk-filter {
+          position: absolute;
+          width: 0;
+          height: 0
+        }
+
+        .tk-bg {
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          background-color: #fff;
+          filter: url(#bump);
+          mask: radial-gradient(circle at 50% 0, #fff0 calc(var(--perforation-size) - 5px), #000 calc(var(--perforation-size) - 4px)), radial-gradient(circle at 50% 100%, #fff0 calc(var(--perforation-size) - 5px), #000 calc(var(--perforation-size) - 4px)), radial-gradient(circle 8px at left center, #000 98%, #0000 100%), radial-gradient(circle 8px at right center, #000 98%, #0000 100%), repeating-linear-gradient(90deg, #000 10px, #000 15px, #0000 16px, #0000 24px);
+          mask-repeat: repeat-x, repeat-x, no-repeat, no-repeat, repeat-x;
+          mask-size: calc(var(--perforation-size) * 2) 100%, calc(var(--perforation-size) * 2) 100%, 16px 16px, 16px 16px, 10px 2px;
+          mask-position: calc(.5 * var(--perforation-size)) top, calc(.5 * var(--perforation-size)) bottom, left var(--cutouts-adjust), right var(--cutouts-adjust), 0 calc(var(--cutouts-adjust) + 7px);
+          mask-composite: intersect, exclude, add, add;
+          -webkit-mask-composite: source-in, source-out, source-over, source-over
+        }
+
+        .tk-holo {
+          background-image: linear-gradient(to bottom, #fe58, 90%, #0002), conic-gradient(at 60% 50%, #ccc, #ff6bfe, #00f9f8, #ddd, #0081fd, #eef0bc, #0081fd, #ff6bfe, #0002, #0081fd, #ddd, #01fefb, #ccc)
+        }
+
+        .tk-holo::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          background: radial-gradient(circle at 70% 20%, #f0f, #0000), repeating-radial-gradient(circle at 30% 80%, #fff, #f4a 48px, #eeeeee 150px);
+          mix-blend-mode: color-burn
+        }
+
+        .tk-holo::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          background: linear-gradient(to bottom, #f205, #f00, #0f0, #f205);
+          mix-blend-mode: difference;
+          animation: tk-bg-pos 3s ease-in-out infinite alternate;
+          background-position: 0 0;
+          background-size: 100% 300%;
+          background-repeat: repeat
+        }
+
+        @keyframes tk-bg-pos {
+          to {
+            background-position: 0 500px
+          }
+        }
+
+        .tk-header {
+          position: relative;
+          grid-area: header;
+          margin: 0 8px;
+          z-index: 2;
+          display: flex;
+          align-items: center;
+          justify-content: center
+        }
+
+        .tk-header img {
+          height: 36px;
+          width: auto;
+          display: block;
+          filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .45)) drop-shadow(0 0 6px rgba(0, 0, 0, .25))
+        }
+
+        .tk-body {
+          position: relative;
+          grid-area: body;
+          margin: 0 .9em;
+          padding: .45em .6em;
+          z-index: 2;
+          background: rgba(255, 255, 255, .62);
+          border-radius: 6px;
+          backdrop-filter: blur(2px);
+          -webkit-backdrop-filter: blur(2px)
+        }
+
+        .tk-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: baseline;
+          gap: 8px;
+          padding: 5px 0;
+          border-bottom: 1px dashed rgba(0, 0, 0, .28)
+        }
+
+        .tk-k {
+          font-family: 'Azeret Mono', monospace;
+          font-size: 7.5px;
+          letter-spacing: .12em;
+          text-transform: uppercase;
+          color: rgba(0, 0, 0, .6);
+          white-space: nowrap
+        }
+
+        .tk-v {
+          font-family: 'Azeret Mono', monospace;
+          font-size: 9px;
+          font-weight: 600;
+          letter-spacing: .02em;
+          color: #000;
+          text-align: right
+        }
+
+        .tk-footer {
+          grid-area: footer;
+          z-index: 2;
+          display: grid;
+          margin: 0 1em .6em
+        }
+
+        .tk-number {
+          margin-bottom: .6rem;
+          text-align: center;
+          color: #000;
+          font-family: 'Azeret Mono', monospace;
+          font-size: 8.5px;
+          letter-spacing: .1em;
+          font-weight: 400
+        }
+
+        .tk-number .bold {
+          font-weight: 700
+        }
+
+        .tk-barcode {
+          justify-self: center;
+          width: 0;
+          height: 30px;
+          box-shadow: 0px 0 0 1px #000, 5px 0 0 1px #000, 7px 0 0 1px #000, 11px 0 0 1px #000, 15px 0 0 1px #000, 16px 0 0 1px #000, 22px 0 0 1px #000, 27px 0 0 1px #000, 30px 0 0 1px #000, 35px 0 0 1px #000, 36px 0 0 1px #000, 39px 0 0 1px #000, 43px 0 0 1px #000, 47px 0 0 1px #000, 50px 0 0 1px #000, 55px 0 0 1px #000, 59px 0 0 1px #000, 60px 0 0 1px #000, 64px 0 0 1px #000, 69px 0 0 1px #000, 70px 0 0 1px #000, 74px 0 0 1px #000;
+          transform: translateX(-37px)
+        }
+
+        .tk-symbol {
+          position: absolute;
+          top: 1.3em;
+          right: 6px;
+          rotate: 185deg;
+          font-size: 1.1em;
+          color: #fff;
+          line-height: .5;
+          opacity: .2;
+          z-index: 2
+        }
+
+        .tk-notes-wrap {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          z-index: 1;
+          pointer-events: none
+        }
+
+        .tk-notes {
+          position: absolute;
+          inset: 0;
+          font-family: 'Azeret Mono', monospace;
+          font-weight: 500;
+          font-size: .72rem;
+          line-height: 1;
+          letter-spacing: .34em;
+          color: #ededed;
+          mix-blend-mode: color-burn;
+          transform: translateY(48%);
+          white-space: nowrap;
+          text-align: center
+        }
+
+        .tk-notes:nth-child(2) {
+          transform: translateY(58%)
+        }
+
+        .tk-notes:nth-child(3) {
+          transform: translateY(68%)
+        }
+      </style>
+    </helmet>
+
+    <div ref="{{ setRoot }}"
+      style="background:#161920;display:flex;justify-content:center;font-family:'Switzer',system-ui,sans-serif">
+      <div style="width:100%;max-width:430px;background:#161920;position:relative;overflow:hidden;overflow:clip">
+
+        <!-- ══ 1 · HERO ══ -->
+        <section style="position:relative;background:#000;overflow:hidden;height:82vh;min-height:580px;display:flex;flex-direction:column;justify-content:flex-end">
+
+          <!-- Hero Video Background -->
+          <div ref="{{ setScene }}" style="position:absolute;inset:0;z-index:1;overflow:hidden">
+            <video id="hero-vid" src="assets/hero-video-sm.mp4" poster="assets/sm-hero-full.jpg" autoplay muted playsinline preload="auto" style="position:absolute;left:50%;top:50%;width:100%;height:100%;object-fit:cover;transform:translate(-50%,-50%);display:block"></video>
           </div>
-          <div class="td-tube td-mrp" data-td-mrp style="--hi:#0A3A9E;--lo:#03205F;--edge:rgba(110,160,255,.55);--z:8px">
-            <div class="td-water"></div>
-            <span class="td-k">mrp</span><span class="td-v"><span class="td-cut-a">₹7,995</span><span class="td-cut-b" aria-hidden="true">₹7,995</span><i class="td-slash"></i></span>
+
+          <div style="position:absolute;inset:0;z-index:2;pointer-events:none;background:rgba(0,0,0,0.25)"></div>
+          <div style="position:absolute;left:0;right:0;top:0;height:100px;z-index:2;pointer-events:none;background:linear-gradient(180deg,#000 0%,rgba(0,0,0,0) 100%)"></div>
+          <div style="position:absolute;left:0;right:0;bottom:0;height:120px;z-index:2;pointer-events:none;background:linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 100%)"></div>
+
+          <!-- Logo pops in once the clip finishes, and stays -->
+          <div class="hero-mark" data-hero-mark>
+            <img src="assets/sm-zoop-logo.png" alt="Zoop">
           </div>
-          <div class="td-tube" data-td-cost="1340" style="--hi:#3B3B44;--lo:#212128;--edge:rgba(255,255,255,.15)">
-            <div class="td-water"></div>
-            <span class="td-k">brand licence</span><span class="td-v">− ₹1,340</span>
-          </div>
-          <div class="td-tube" data-td-cost="1820" style="--hi:#3F3F49;--lo:#24242C;--edge:rgba(255,255,255,.16)">
-            <div class="td-water"></div>
-            <span class="td-k">marketing &amp; ads</span><span class="td-v">− ₹1,820</span>
-          </div>
-          <div class="td-tube" data-td-cost="1150" style="--hi:#43434E;--lo:#272730;--edge:rgba(255,255,255,.17)">
-            <div class="td-water"></div>
-            <span class="td-k">shop rent &amp; staff</span><span class="td-v">− ₹1,150</span>
-          </div>
-          <div class="td-tube" data-td-cost="985" style="--hi:#474753;--lo:#2A2A34;--edge:rgba(255,255,255,.18)">
-            <div class="td-water"></div>
-            <span class="td-k">distributor cut</span><span class="td-v">− ₹985</span>
-          </div>
-          <div class="td-tube" data-td-cost="1265" style="--hi:#4B4B58;--lo:#2D2D38;--edge:rgba(255,255,255,.19)">
-            <div class="td-water"></div>
-            <span class="td-k">store markup</span><span class="td-v">− ₹1,265</span>
-          </div>
-          <div class="td-arrow" data-td-arrow>
-            <svg viewBox="0 0 24 38" fill="none" aria-hidden="true">
-              <path d="M12 3 V26" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-              <path d="M4.5 24.5 L12 34.5 L19.5 24.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="td-tube td-final" data-td-final style="--z:40px">
-            <div class="td-water"></div>
-            <span class="td-k">real cost of the shirt</span><span class="td-v">₹1,435</span>
-          </div>
-        </div>
-      </div>
-      <p class="td-line" data-td-line>Get the brand. Get the quality. <em>Don't pay us the premium.</em></p>
 
-    </div>
-  </div>
-
-</section>
-
-<!-- seam -->
-<div data-seam="8" style="position:relative;height:22px;background:#000">
-  <div style="position:absolute;left:0;right:0;top:50%;border-top:1px dashed #242424"></div>
-  <div style="position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
-  <div style="position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
-</div>
-
-<!-- ══ 3 · WHY IT'S THIS CHEAP ══ -->
-<section style="background:#000;padding:8px 0 0">
-  <div style="padding:0 22px">
-    <div style="display:inline-block;transform:rotate(1.4deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))" style-active="transform:rotate(0deg) translateY(-2px)">
-      <div style="position:relative;display:flex;align-items:center;background:#E9E3D5;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:8px 15px 8px 30px">
-        <span style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px rgba(0,0,0,.22)"></span>
-        <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:11px;letter-spacing:.055em;text-transform:uppercase;color:#15150F;white-space:nowrap">why it's this cheap</span>
-      </div>
-    </div>
-  </div>
-
-  <div ref="{{ setStoryBar }}" style="display:flex;gap:5px;padding:10px 22px 8px">
-    <div style="flex:1;height:2px;background:#FFE039"></div>
-    <div style="flex:1;height:2px;background:#262626"></div>
-    <div style="flex:1;height:2px;background:#262626"></div>
-  </div>
-
-  <div ref="{{ setStory }}" class="nb" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain">
-
-    <article style="flex:0 0 100%;scroll-snap-align:start;position:relative;height:340px;background:#000">
-      <img src="assets/sm-story-01.jpg" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block">
-      <div style="position:absolute;inset:0;background:linear-gradient(0deg,#000 4%,rgba(0,0,0,.82) 40%,rgba(0,0,0,.1) 100%)"></div>
-      <div style="position:absolute;left:22px;right:22px;bottom:22px">
-        <div style="font-family:'Azeret Mono',monospace;font-size:30px;line-height:1;color:#FFE039">#1</div>
-        <p style="margin:8px 0 0;font-family:'Switzer',sans-serif;font-weight:800;font-size:18px;line-height:1.16;letter-spacing:-.02em;color:#fff;text-wrap:pretty">A brand orders 100,000 units from a factory in Tirupur or Vietnam.</p>
-      </div>
-    </article>
-
-    <article style="flex:0 0 100%;scroll-snap-align:start;position:relative;height:340px;background:#000">
-      <img src="assets/sm-story-02.jpg" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block">
-      <div style="position:absolute;inset:0;background:linear-gradient(0deg,#000 4%,rgba(0,0,0,.82) 40%,rgba(0,0,0,.1) 100%)"></div>
-      <div style="position:absolute;left:22px;right:22px;bottom:22px">
-        <div style="font-family:'Azeret Mono',monospace;font-size:30px;line-height:1;color:#FFE039">#2</div>
-        <p style="margin:8px 0 0;font-family:'Switzer',sans-serif;font-weight:800;font-size:18px;line-height:1.16;letter-spacing:-.02em;color:#fff;text-wrap:pretty">The brand takes what it needs. Overruns, cancelled orders and last season's stock get left behind.</p>
-      </div>
-    </article>
-
-    <article style="flex:0 0 100%;scroll-snap-align:start;position:relative;height:340px;background:#000">
-      <img src="assets/sm-story-03.jpg" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block">
-      <div style="position:absolute;inset:0;background:linear-gradient(0deg,#000 4%,rgba(0,0,0,.82) 40%,rgba(0,0,0,.1) 100%)"></div>
-      <div style="position:absolute;left:22px;right:22px;bottom:22px">
-        <div style="font-family:'Azeret Mono',monospace;font-size:30px;line-height:1;color:#FFE039">#3</div>
-        <p style="margin:8px 0 0;font-family:'Switzer',sans-serif;font-weight:800;font-size:18px;line-height:1.16;letter-spacing:-.02em;color:#fff;text-wrap:pretty">That surplus is legally sold on. Same product. Same quality.</p>
-      </div>
-    </article>
-  </div>
-
-  <div style="height:14px"></div>
-</section>
-
-<!-- seam -->
-<div data-seam="2" style="position:relative;height:22px;background:#000">
-  <div style="position:absolute;left:0;right:0;top:50%;border-top:1px dashed #242424"></div>
-  <div style="position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
-  <div style="position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
-</div>
-
-<!-- ══ 4 · WHY LIVE ══ -->
-<section style="background:#141414;padding:10px 0 12px">
-  <div style="padding:0 22px">
-    <h2 style="margin:0;font-family:'Switzer',sans-serif;font-weight:900;font-size:20px;line-height:1.04;letter-spacing:-.022em;color:#fff;text-wrap:pretty">What you see is what you get.</h2>
-  </div>
-
-  <div style="margin:10px 22px 0;position:relative;border:1px solid #262626;background:#000;aspect-ratio:16/9;overflow:hidden">
-    <img ref="{{ setBcastSlot }}" src="assets/sm-livestream-sneakers.jpg" alt="Livestream vendor showing sneakers to camera" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block">
-    <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.15) 42%,rgba(0,0,0,.6) 100%)"></div>
-
-    <div style="position:absolute;left:10px;right:10px;top:10px;display:flex;align-items:center;justify-content:space-between">
-      <span style="display:inline-flex;align-items:center;gap:5px;padding:3px 7px;background:#E5322D;color:#fff;font-family:'Azeret Mono',monospace;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase"><span style="width:4px;height:4px;border-radius:50%;background:#fff;animation:blink 1.4s ease-in-out infinite;display:block"></span>live</span>
-      <span ref="{{ setBcastViewers }}" style="padding:3px 7px;background:rgba(0,0,0,.6);border:1px solid #2A2A2A;color:#D6D6D6;font-family:'Azeret Mono',monospace;font-size:8.5px;letter-spacing:.1em">430 watching</span>
-    </div>
-
-    <div style="position:absolute;left:12px;right:12px;bottom:12px;height:52px;overflow:hidden;mask-image:linear-gradient(0deg,#000 55%,transparent);-webkit-mask-image:linear-gradient(0deg,#000 55%,transparent)">
-      <div style="display:flex;flex-direction:column;gap:7px;animation:chat 14s linear infinite">
-        <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#CFCFCF"><b style="color:#4D9DFF">rohit_92</b> bhai original hai?</span>
-        <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#CFCFCF"><b style="color:#4D9DFF">aisha.k</b> tag dikhao once</span>
-        <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#CFCFCF"><b style="color:#4D9DFF">sk_1108</b> UK 9 available?</span>
-        <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#CFCFCF"><b style="color:#4D9DFF">meher</b> fabric kaisa hai</span>
-        <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#CFCFCF"><b style="color:#4D9DFF">rohit_92</b> bhai original hai?</span>
-        <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#CFCFCF"><b style="color:#4D9DFF">aisha.k</b> tag dikhao once</span>
-        <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#CFCFCF"><b style="color:#4D9DFF">sk_1108</b> UK 9 available?</span>
-        <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#CFCFCF"><b style="color:#4D9DFF">meher</b> fabric kaisa hai</span>
-      </div>
-    </div>
-
-<div ref="{{ setBcastSold }}" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);opacity:0;transition:opacity .18s ease;pointer-events:none">
-      <span style="border:3px solid #E5322D;color:#E5322D;font-family:'Switzer',sans-serif;font-weight:900;font-size:38px;letter-spacing:.02em;padding:6px 16px;transform:rotate(-9deg)">SOLD</span>
-    </div>
-  </div>
-
-  <div ref="{{ setCards }}" class="nb" style="margin-top:10px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px 4px;overscroll-behavior-x:contain">
-    <div style="flex:0 0 58%;scroll-snap-align:center;border:1px solid #2A2A2A;background:#0C0C0C;padding:10px 12px;min-height:66px;display:flex;flex-direction:column;justify-content:space-between">
-      <span style="font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:#FFE039">01</span>
-      <div><h3 style="margin:0;font-family:'Azeret Mono',monospace;font-weight:500;font-size:12px;line-height:1.28;letter-spacing:-.005em;color:#fff">See it before you buy it.</h3></div>
-    </div>
-    <div style="flex:0 0 58%;scroll-snap-align:center;border:1px solid #2A2A2A;background:#0C0C0C;padding:10px 12px;min-height:66px;display:flex;flex-direction:column;justify-content:space-between">
-      <span style="font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:#FFE039">02</span>
-      <div><h3 style="margin:0;font-family:'Azeret Mono',monospace;font-weight:500;font-size:12px;line-height:1.28;letter-spacing:-.005em;color:#fff">Ask anything in real time.</h3></div>
-    </div>
-    <div style="flex:0 0 58%;scroll-snap-align:center;border:1px solid #2A2A2A;background:#0C0C0C;padding:10px 12px;min-height:66px;display:flex;flex-direction:column;justify-content:space-between">
-      <span style="font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:#FFE039">03</span>
-      <div><h3 style="margin:0;font-family:'Azeret Mono',monospace;font-weight:500;font-size:12px;line-height:1.28;letter-spacing:-.005em;color:#fff">Limited pieces.</h3></div>
-    </div>
-    <div style="flex:0 0 58%;scroll-snap-align:center;border:1px solid #3A3418;background:#14120A;padding:10px 12px;min-height:66px;display:flex;flex-direction:column;justify-content:space-between">
-      <span style="font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:#FFE039">04</span>
-      <div><h3 style="margin:0;font-family:'Azeret Mono',monospace;font-weight:500;font-size:12px;line-height:1.28;letter-spacing:-.005em;color:#FFE039">Once it's gone, it's gone.</h3></div>
-    </div>
-  </div>
-</section>
-
-<!-- seam -->
-<div data-seam="3" style="position:relative;height:22px;background:#000">
-  <div style="position:absolute;left:0;right:0;top:50%;border-top:1px dashed #242424"></div>
-  <div style="position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
-  <div style="position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
-</div>
-
-<!-- ══ 5 · CATEGORIES ══ -->
-<section style="background:#000;padding:8px 0 0">
-  <div style="display:inline-block;margin-left:22px;transform:rotate(-1.6deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))" style-active="transform:rotate(0deg) translateY(-2px)">
-      <div style="position:relative;display:flex;align-items:center;background:#E9E3D5;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:7px 14px 7px 28px">
-        <span style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px rgba(0,0,0,.22)"></span>
-        <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.055em;text-transform:uppercase;color:#15150F;white-space:nowrap">our categories</span>
-      </div>
-    </div>
-  <div class="cat-track">
-    <div class="cat-pin">
-      <div class="cat-rail" data-cat-rail>
-        <div class="cat-slide">
-          <a href="#access" class="cat-card2">
-            <img src="assets/sm-cat-shirts-new.jpg" alt="Men's shirts &amp; tees" loading="lazy" decoding="async">
-            <div class="cat-cap">
-              <div class="cat-idx">01 / 06</div>
-              <div class="cat-name">Men's shirts &amp; tees</div>
+          <!-- Brands Seen on Zoop Marquee -->
+          <div class="reveal-up" style="position:relative;z-index:5;padding:12px 0 14px;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,0.1)">
+            <div style="padding:0 14px;font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:#8A8A8A;text-transform:uppercase">brands seen on zoop</div>
+            <div class="nb" style="margin-top:12px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)">
+              <div style="display:flex;width:max-content;align-items:center;animation:mq 32s linear infinite">
+                <div style="display:flex;align-items:center;gap:34px;padding-right:34px">
+                  <img src="assets/sm-logo-nike.png" alt="" style="height:22px;width:auto;flex:0 0 auto;display:block;filter:brightness(0) invert(0.82) drop-shadow(0 0 5px rgba(255,255,255,0.25));opacity:.85">
+                  <img src="assets/sm-logo-adidas.png" alt="" style="height:30px;width:auto;flex:0 0 auto;display:block;filter:brightness(0) invert(0.82) drop-shadow(0 0 5px rgba(255,255,255,0.25));opacity:.85">
+                  <img src="assets/sm-logo-ck.png" alt="" style="height:30px;width:auto;flex:0 0 auto;display:block;filter:brightness(0) invert(0.82) drop-shadow(0 0 5px rgba(255,255,255,0.25));opacity:.85">
+                  <img src="assets/sm-logo-lacoste.png" alt="" style="height:24px;width:auto;flex:0 0 auto;display:block;filter:brightness(0) invert(0.82) drop-shadow(0 0 5px rgba(255,255,255,0.25));opacity:.85">
+                  <img src="assets/sm-logo-polo.png" alt="" style="height:34px;width:auto;flex:0 0 auto;display:block;filter:brightness(0) invert(0.82) drop-shadow(0 0 5px rgba(255,255,255,0.25));opacity:.85">
+                  <img src="assets/sm-logo-coach.png" alt="" style="height:22px;width:auto;flex:0 0 auto;display:block;filter:brightness(0) invert(0.82) drop-shadow(0 0 5px rgba(255,255,255,0.25));opacity:.85">
+                  <img src="assets/sm-logo-hm.png" alt="" style="height:26px;width:auto;flex:0 0 auto;display:block;filter:brightness(0) invert(0.82) drop-shadow(0 0 5px rgba(255,255,255,0.25));opacity:.85">
+                  <img src="assets/sm-logo-levis.png" alt="" style="height:26px;width:auto;flex:0 0 auto;display:block;filter:brightness(0) invert(0.82) drop-shadow(0 0 5px rgba(255,255,255,0.25));opacity:.85">
+                  <img src="assets/sm-logo-zara.png" alt="" style="height:22px;width:auto;flex:0 0 auto;display:block;filter:brightness(0) invert(0.82) drop-shadow(0 0 5px rgba(255,255,255,0.25));opacity:.85">
+                </div>
+                <div style="display:flex;align-items:center;gap:34px;padding-right:34px">
+                  <img src="assets/sm-logo-nike.png" alt="" style="height:22px;width:auto;flex:0 0 auto;display:block;filter:brightness(0) invert(0.82) drop-shadow(0 0 5px rgba(255,255,255,0.25));opacity:.85">
+                  <img src="assets/sm-logo-adidas.png" alt="" style="height:30px;width:auto;flex:0 0 auto;display:block;filter:brightness(0) invert(0.82) drop-shadow(0 0 5px rgba(255,255,255,0.25));opacity:.85">
+                  <img src="assets/sm-logo-ck.png" alt="" style="height:30px;width:auto;flex:0 0 auto;display:block;filter:brightness(0) invert(0.82) drop-shadow(0 0 5px rgba(255,255,255,0.25));opacity:.85">
+                  <img src="assets/sm-logo-lacoste.png" alt="" style="height:24px;width:auto;flex:0 0 auto;display:block;filter:brightness(0) invert(0.82) drop-shadow(0 0 5px rgba(255,255,255,0.25));opacity:.85">
+                  <img src="assets/sm-logo-polo.png" alt="" style="height:34px;width:auto;flex:0 0 auto;display:block;filter:brightness(0.2) opacity(0.75)">
+                  <img src="assets/sm-logo-coach.png" alt="" style="height:22px;width:auto;flex:0 0 auto;display:block;filter:brightness(0) invert(0.82) drop-shadow(0 0 5px rgba(255,255,255,0.25));opacity:.85">
+                  <img src="assets/sm-logo-hm.png" alt="" style="height:26px;width:auto;flex:0 0 auto;display:block;filter:brightness(0) invert(0.82) drop-shadow(0 0 5px rgba(255,255,255,0.25));opacity:.85">
+                  <img src="assets/sm-logo-levis.png" alt="" style="height:26px;width:auto;flex:0 0 auto;display:block;filter:brightness(0) invert(0.82) drop-shadow(0 0 5px rgba(255,255,255,0.25));opacity:.85">
+                  <img src="assets/sm-logo-zara.png" alt="" style="height:22px;width:auto;flex:0 0 auto;display:block;filter:brightness(0) invert(0.82) drop-shadow(0 0 5px rgba(255,255,255,0.25));opacity:.85">
+                </div>
+              </div>
             </div>
-          </a>
+          </div>
+        </section>
+
+        <!-- seam -->
+        <div data-seam="1" style="position:relative;height:22px;background:#000">
+          <div style="position:absolute;left:0;right:0;top:50%;border-top:1px dashed #242424"></div>
+          <div
+            style="position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424">
+          </div>
+          <div
+            style="position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424">
+          </div>
         </div>
-        <div class="cat-slide">
-          <a href="#access" class="cat-card2">
-            <img src="assets/sm-cat-women-apparel-new.jpg" alt="Women's tops &amp; dresses" loading="lazy" decoding="async">
-            <div class="cat-cap">
-              <div class="cat-idx">02 / 06</div>
-              <div class="cat-name">Women's tops &amp; dresses</div>
+
+        <!-- ══ 2 · PRICE TEARDOWN ══ -->
+        <section class="td-sec reveal-up" data-teardown
+          style="background:linear-gradient(180deg,#000 0%,#000 30%,#161920 70%,#161920 100%);padding:12px 22px 24px">
+          <div style="display:inline-block;transform:rotate(-1.6deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.3))"
+            style-active="transform:rotate(0deg) translateY(-2px)">
+            <div
+              style="position:relative;display:flex;align-items:center;background:#0F172A;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:7px 14px 7px 28px">
+              <span
+                style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#FFE039;box-shadow:0 0 0 1.5px rgba(255,255,255,.22)"></span>
+              <span
+                style="font-family:'Switzer',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.055em;text-transform:uppercase;color:#FFE039;white-space:nowrap">the
+                maths right now</span>
             </div>
-          </a>
-        </div>
-        <div class="cat-slide">
-          <a href="#access" class="cat-card2">
-            <img src="assets/sm-cat-men-sneakers-new.jpg" alt="Men's footwear" loading="lazy" decoding="async">
-            <div class="cat-cap">
-              <div class="cat-idx">03 / 06</div>
-              <div class="cat-name">Men's footwear</div>
+          </div>
+          <h2
+            style="margin:10px 0 0;font-family:'Switzer',sans-serif;font-weight:900;font-size:22px;line-height:1.06;letter-spacing:-.024em;color:#FFF;text-wrap:pretty">
+            One shirt, you pay 4x it's value</h2>
+
+          <div class="td-track">
+            <div class="td-sticky">
+              <div class="td-sub" data-td-sub>&nbsp;</div>
+
+              <div class="td-stage">
+                <div class="td-deck" data-td-deck>
+                  <div class="td-product">
+                    <img src="assets/sm-luxury-shirt.jpg" alt="Men's luxury shirt, MRP 7,995" loading="lazy"
+                      decoding="async">
+                  </div>
+                  <div class="td-tube td-mrp" data-td-mrp
+                    style="--hi:#282E3A;--lo:#1C2029;--edge:rgba(255,255,255,0.18);--z:8px">
+                    <div class="td-water"></div>
+                    <span class="td-k">mrp</span><span class="td-v"><span class="td-cut-a">₹7,995</span><span
+                        class="td-cut-b" aria-hidden="true">₹7,995</span><i class="td-slash"></i></span>
+                  </div>
+                  <div class="td-tube" data-td-cost="2800"
+                    style="--hi:#282E3A;--lo:#1C2029;--edge:rgba(255,255,255,0.14)">
+                    <div class="td-water"></div>
+                    <span class="td-k">brand name markup</span><span class="td-v">− ₹2,800</span>
+                  </div>
+                  <div class="td-tube" data-td-cost="1800"
+                    style="--hi:#282E3A;--lo:#1C2029;--edge:rgba(255,255,255,0.14)">
+                    <div class="td-water"></div>
+                    <span class="td-k">trend premium</span><span class="td-v">− ₹1,800</span>
+                  </div>
+                  <div class="td-tube" data-td-cost="1400"
+                    style="--hi:#282E3A;--lo:#1C2029;--edge:rgba(255,255,255,0.14)">
+                    <div class="td-water"></div>
+                    <span class="td-k">marketing spend</span><span class="td-v">− ₹1,400</span>
+                  </div>
+                  <div class="td-tube td-final" data-td-final style="--z:40px">
+                    <div class="td-water"></div>
+                    <span class="td-k">real cost of the shirt</span><span class="td-v">₹1,995</span>
+                  </div>
+                </div>
+              </div>
+              <p class="td-line" data-td-line style="text-align:center">Get the true value. <em>Don't pay us the premium.</em></p>
+
             </div>
-          </a>
-        </div>
-        <div class="cat-slide">
-          <a href="#access" class="cat-card2">
-            <img src="assets/sm-cat-women-sneakers-new.jpg" alt="Women's footwear" loading="lazy" decoding="async">
-            <div class="cat-cap">
-              <div class="cat-idx">04 / 06</div>
-              <div class="cat-name">Women's footwear</div>
+          </div>
+
+        </section>
+
+        <!-- ══ 3 · HOW'S THERE NO PREMIUM? ══ -->
+        <section class="reveal-up" style="background:#161920;padding:8px 0 0">
+          <div style="padding:0 22px">
+            <div style="display:inline-block;transform:rotate(1.4deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.3))"
+              style-active="transform:rotate(0deg) translateY(-2px)">
+              <div
+                style="position:relative;display:flex;align-items:center;background:#0F172A;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:8px 15px 8px 30px">
+                <span
+                  style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#FFE039;box-shadow:0 0 0 1.5px rgba(255,255,255,.22)"></span>
+                <span
+                  style="font-family:'Switzer',sans-serif;font-weight:700;font-size:11px;letter-spacing:.055em;text-transform:uppercase;color:#FFE039;white-space:nowrap">how's there no premium?</span>
+              </div>
             </div>
-          </a>
-        </div>
-        <div class="cat-slide">
-          <a href="#access" class="cat-card2">
-            <img src="assets/sm-cat-jeans-new.jpg" alt="Jeans &amp; trousers" loading="lazy" decoding="async">
-            <div class="cat-cap">
-              <div class="cat-idx">05 / 06</div>
-              <div class="cat-name">Jeans &amp; trousers</div>
+          </div>
+
+          <div ref="{{ setStoryBar }}" style="display:flex;gap:5px;padding:10px 22px 8px">
+            <div style="flex:1;height:2px;background:#FFE039"></div>
+            <div style="flex:1;height:2px;background:rgba(255,255,255,0.15)"></div>
+            <div style="flex:1;height:2px;background:rgba(255,255,255,0.15)"></div>
+          </div>
+
+          <div ref="{{ setStory }}" class="nb"
+            style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain">
+
+            <article style="flex:0 0 100%;scroll-snap-align:start;position:relative;height:340px;background:#1F242F">
+              <img src="assets/sm-story-01.jpg" alt="" loading="lazy" decoding="async"
+                style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block">
+              <div
+                style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(22,25,32,0.96) 4%,rgba(22,25,32,.75) 45%,rgba(22,25,32,.1) 100%)">
+              </div>
+              <div style="position:absolute;left:22px;right:22px;bottom:22px">
+                <div
+                  style="font-family:'Azeret Mono',monospace;font-size:30px;line-height:1;color:#FFE039;font-weight:700">
+                  #1</div>
+                <p
+                  style="margin:8px 0 0;font-family:'Switzer',sans-serif;font-weight:800;font-size:17px;line-height:1.2;letter-spacing:-.02em;color:#FFF;text-wrap:pretty">
+                  A brand orders 100,000+ units from a factory in Tirupur or Vietnam.</p>
+              </div>
+            </article>
+
+            <article style="flex:0 0 100%;scroll-snap-align:start;position:relative;height:340px;background:#1F242F">
+              <img src="assets/sm-story-02.jpg" alt="" loading="lazy" decoding="async"
+                style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block">
+              <div
+                style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(22,25,32,0.96) 4%,rgba(22,25,32,.75) 45%,rgba(22,25,32,.1) 100%)">
+              </div>
+              <div style="position:absolute;left:22px;right:22px;bottom:22px">
+                <div
+                  style="font-family:'Azeret Mono',monospace;font-size:30px;line-height:1;color:#FFE039;font-weight:700">
+                  #2</div>
+                <p
+                  style="margin:8px 0 0;font-family:'Switzer',sans-serif;font-weight:800;font-size:16px;line-height:1.24;letter-spacing:-.02em;color:#FFF;text-wrap:pretty">
+                  Some of what is manufactured doesn't get sold. Cancelled orders, over-stocks & last season's stock is liquidated by brands in bulk.</p>
+              </div>
+            </article>
+
+            <article style="flex:0 0 100%;scroll-snap-align:start;position:relative;height:340px;background:#1F242F">
+              <img src="assets/sm-story-03.jpg" alt="" loading="lazy" decoding="async"
+                style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block">
+              <div
+                style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(22,25,32,0.96) 4%,rgba(22,25,32,.75) 45%,rgba(22,25,32,.1) 100%)">
+              </div>
+              <div style="position:absolute;left:22px;right:22px;bottom:22px">
+                <div
+                  style="font-family:'Azeret Mono',monospace;font-size:30px;line-height:1;color:#FFE039;font-weight:700">
+                  #3</div>
+                <p
+                  style="margin:8px 0 0;font-family:'Switzer',sans-serif;font-weight:800;font-size:16px;line-height:1.24;letter-spacing:-.02em;color:#FFF;text-wrap:pretty">
+                  That surplus is then sold on to customers at upto 80% less. Getting the same value.</p>
+              </div>
+            </article>
+          </div>
+
+          <div style="height:14px"></div>
+        </section>
+
+        <!-- ══ 4 · WHY LIVE ══ -->
+        <section class="reveal-up" style="background:#1C2029;padding:10px 0 12px">
+          <div style="padding:0 22px">
+            <h2
+              style="margin:0;font-family:'Switzer',sans-serif;font-weight:900;font-size:20px;line-height:1.04;letter-spacing:-.022em;color:#FFF;text-wrap:pretty">
+              What you see is what you get.</h2>
+          </div>
+
+          <div
+            style="margin:10px 22px 0;position:relative;border:1px solid rgba(255,255,255,0.14);background:#000;aspect-ratio:16/9;overflow:hidden;border-radius:12px">
+            <img ref="{{ setBcastSlot }}" src="assets/sm-livestream-sneakers.jpg"
+              alt="Livestream vendor showing sneakers to camera"
+              style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block">
+            <div
+              style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.1) 42%,rgba(0,0,0,.5) 100%)">
             </div>
-          </a>
-        </div>
-        <div class="cat-slide">
-          <a href="#access" class="cat-card2">
-            <img src="assets/sm-cat-fragrance-new.jpg" alt="Fragrances" loading="lazy" decoding="async">
-            <div class="cat-cap">
-              <div class="cat-idx">06 / 06</div>
-              <div class="cat-name">Fragrances</div>
+
+            <div
+              style="position:absolute;left:10px;right:10px;top:10px;display:flex;align-items:center;justify-content:space-between">
+              <span
+                style="display:inline-flex;align-items:center;gap:5px;padding:3px 7px;background:#DC2626;color:#fff;font-family:'Azeret Mono',monospace;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;border-radius:4px"><span
+                  style="width:4px;height:4px;border-radius:50%;background:#fff;animation:blink 1.4s ease-in-out infinite;display:block"></span>live</span>
+              <span ref="{{ setBcastViewers }}"
+                style="padding:3px 7px;background:rgba(22,25,32,.9);border:1px solid rgba(255,255,255,.14);color:#F8FAFC;font-family:'Azeret Mono',monospace;font-size:8.5px;letter-spacing:.1em;border-radius:4px;font-weight:600">430
+                watching</span>
             </div>
-          </a>
+
+            <div
+              style="position:absolute;left:12px;right:12px;bottom:12px;height:52px;overflow:hidden;mask-image:linear-gradient(0deg,#000 55%,transparent);-webkit-mask-image:linear-gradient(0deg,#000 55%,transparent)">
+              <div style="display:flex;flex-direction:column;gap:7px;animation:chat 14s linear infinite">
+                <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#fff"><b
+                    style="color:#38BDF8">rohit_92</b> bhai original hai?</span>
+                <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#fff"><b
+                    style="color:#38BDF8">aisha.k</b> tag dikhao once</span>
+                <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#fff"><b
+                    style="color:#38BDF8">sk_1108</b> UK 9 available?</span>
+                <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#fff"><b
+                    style="color:#38BDF8">meher</b> fabric kaisa hai</span>
+                <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#fff"><b
+                    style="color:#38BDF8">rohit_92</b> bhai original hai?</span>
+                <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#fff"><b
+                    style="color:#38BDF8">aisha.k</b> tag dikhao once</span>
+                <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#fff"><b
+                    style="color:#38BDF8">sk_1108</b> UK 9 available?</span>
+                <span style="font-family:'Switzer',system-ui,sans-serif;font-size:12px;color:#fff"><b
+                    style="color:#38BDF8">meher</b> fabric kaisa hai</span>
+              </div>
+            </div>
+
+            <div ref="{{ setBcastSold }}"
+              style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);opacity:0;transition:opacity .18s ease;pointer-events:none">
+              <span
+                style="border:3px solid #DC2626;color:#DC2626;font-family:'Switzer',sans-serif;font-weight:900;font-size:38px;letter-spacing:.02em;padding:6px 16px;transform:rotate(-9deg);background:rgba(0,0,0,0.9);border-radius:8px">SOLD</span>
+            </div>
+          </div>
+
+          <div ref="{{ setCards }}" class="nb"
+            style="margin-top:10px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 22px;overscroll-behavior-x:contain">
+            <div class="reveal-up"
+              style="flex:0 0 58%;scroll-snap-align:center;border:1px solid rgba(255,224,57,0.7);background:#2A2614;border-radius:10px;padding:10px 12px;min-height:66px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 14px rgba(255,224,57,0.25);transform:scale(1.05);transition:all 0.3s ease">
+              <span
+                style="font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:#FFE039;font-weight:700">01</span>
+              <div>
+                <h3
+                  style="margin:0;font-family:'Azeret Mono',monospace;font-weight:700;font-size:12px;line-height:1.28;letter-spacing:-.005em;color:#FFE039">
+                  See it & check it in real-time.</h3>
+              </div>
+            </div>
+            <div class="reveal-up"
+              style="flex:0 0 58%;scroll-snap-align:center;border:1px solid rgba(255,255,255,0.12);background:#222733;border-radius:10px;padding:10px 12px;min-height:66px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,0.3);transition:all 0.3s ease">
+              <span
+                style="font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:#8A8A8A;font-weight:700">02</span>
+              <div>
+                <h3
+                  style="margin:0;font-family:'Azeret Mono',monospace;font-weight:600;font-size:12px;line-height:1.28;letter-spacing:-.005em;color:#FFF">
+                  Ask questions, get instant answers.</h3>
+              </div>
+            </div>
+            <div class="reveal-up"
+              style="flex:0 0 58%;scroll-snap-align:center;border:1px solid rgba(255,255,255,0.12);background:#222733;border-radius:10px;padding:10px 12px;min-height:66px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,0.3);transition:all 0.3s ease">
+              <span
+                style="font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:#8A8A8A;font-weight:700">03</span>
+              <div>
+                <h3
+                  style="margin:0;font-family:'Azeret Mono',monospace;font-weight:600;font-size:12px;line-height:1.28;letter-spacing:-.005em;color:#FFF">
+                  Limited pieces. Limited sizes. Exclusive.</h3>
+              </div>
+            </div>
+            <div class="reveal-up"
+              style="flex:0 0 58%;scroll-snap-align:center;border:1px solid rgba(255,255,255,0.12);background:#222733;border-radius:10px;padding:10px 12px;min-height:66px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,0.3);transition:all 0.3s ease">
+              <span
+                style="font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:#8A8A8A;font-weight:700">04</span>
+              <div>
+                <h3
+                  style="margin:0;font-family:'Azeret Mono',monospace;font-weight:600;font-size:12px;line-height:1.28;letter-spacing:-.005em;color:#FFF">
+                  Once it's gone, it's gone. Gotta wait for the next drop.</h3>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══ 5 · ACCESS ══ -->
+        <section id="access" class="reveal-up"
+          style="background:#FFE039;padding:22px 22px 28px;position:relative;overflow:hidden">
+          <div style="position:absolute;left:0;right:0;top:0;height:1px;background:rgba(0,0,0,.15)"></div>
+          <div style="display:inline-block;transform:rotate(-1.6deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.15))"
+            style-active="transform:rotate(0deg) translateY(-2px)">
+            <div
+              style="position:relative;display:flex;align-items:center;background:#0F172A;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:8px 15px 8px 30px">
+              <span
+                style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#FFE039;box-shadow:0 0 0 1.5px rgba(255,255,255,.22)"></span>
+              <span
+                style="font-family:'Switzer',sans-serif;font-weight:700;font-size:11px;letter-spacing:.055em;text-transform:uppercase;color:#FFE039;white-space:nowrap">access</span>
+            </div>
+          </div>
+          <h1
+            style="margin:14px 0 0;font-family:'Switzer',sans-serif;font-weight:900;font-size:30px;line-height:.98;letter-spacing:-.03em;color:#000;text-wrap:pretty">
+            thank you for registering.</h1>
+          <h2
+            style="margin:10px 0 0;font-family:'Switzer',sans-serif;font-weight:700;font-size:17px;line-height:1.24;letter-spacing:-.01em;color:#000;text-wrap:pretty">
+            You shall receive your ticket on Whatsapp before the drop.</h2>
+
+          <div style="margin-top:18px;font-family:'Switzer',sans-serif;font-weight:800;font-size:14px;letter-spacing:-.01em;color:#000">
+            As a registered user you will get access to:
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:0;margin-top:10px;border-top:1px solid rgba(0,0,0,.2)">
+            <div
+              style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.2);font-family:'Azeret Mono',monospace;font-size:10.5px;letter-spacing:.04em;color:#000">
+              <span style="flex:0 0 auto;width:9px;height:1.5px;background:#000;transform:rotate(-45deg)"></span>drop alerts before they go live</div>
+            <div
+              style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.2);font-family:'Azeret Mono',monospace;font-size:10.5px;letter-spacing:.04em;color:#000">
+              <span style="flex:0 0 auto;width:9px;height:1.5px;background:#000;transform:rotate(-45deg)"></span>early access to selected drops</div>
+            <div
+              style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.2);font-family:'Azeret Mono',monospace;font-size:10.5px;letter-spacing:.04em;color:#000">
+              <span style="flex:0 0 auto;width:9px;height:1.5px;background:#000;transform:rotate(-45deg)"></span>brand line-up in advance</div>
+            <div
+              style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.2);font-family:'Azeret Mono',monospace;font-size:10.5px;letter-spacing:.04em;color:#000">
+              <span style="flex:0 0 auto;width:9px;height:1.5px;background:#000;transform:rotate(-45deg)"></span>special offers</div>
+          </div>
+        </section>
+
+        <!-- seam -->
+        <div data-seam="6" style="position:relative;height:22px;background:#161920">
+          <div style="position:absolute;left:0;right:0;top:50%;border-top:1px dashed rgba(255,255,255,0.14)"></div>
+          <div
+            style="position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#161920;box-shadow:0 0 0 1px rgba(255,255,255,0.14)">
+          </div>
+          <div
+            style="position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#161920;box-shadow:0 0 0 1px rgba(255,255,255,0.14)">
+          </div>
         </div>
-      </div>
-      <button type="button" class="cat-arrow" data-cat-next aria-label="Next category">&rarr;</button>
-      <div class="cat-dots" data-cat-dots></div>
-    </div>
-  </div>
-</section>
 
-<!-- seam -->
-<div data-seam="5" style="position:relative;height:22px;background:#000">
-  <div style="position:absolute;left:0;right:0;top:50%;border-top:1px dashed #242424"></div>
-  <div style="position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
-  <div style="position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
-</div>
+        <!-- ══ 6 · REVIEWS ══ -->
+        <section class="reveal-up" style="background:#161920;padding:18px 0 22px">
+          <div style="padding:0 22px">
+            <div style="display:inline-block;transform:rotate(-1.6deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.3))"
+              style-active="transform:rotate(0deg) translateY(-2px)">
+              <div
+                style="position:relative;display:flex;align-items:center;background:#0F172A;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:8px 15px 8px 30px">
+                <span
+                  style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#FFE039;box-shadow:0 0 0 1.5px rgba(255,255,255,.22)"></span>
+                <span
+                  style="font-family:'Switzer',sans-serif;font-weight:700;font-size:11px;letter-spacing:.055em;text-transform:uppercase;color:#FFE039;white-space:nowrap">from
+                  buyers</span>
+              </div>
+            </div>
+            <h2
+              style="margin:10px 0 14px;font-family:'Switzer',sans-serif;font-weight:900;font-size:24px;line-height:1.02;letter-spacing:-.026em;color:#FFF">
+              People love us.</h2>
+          </div>
 
-<!-- ══ 6 · ACCESS ══ -->
-<section id="access" style="background:#FFE039;padding:22px 22px 26px;position:relative;overflow:hidden">
-  <div style="position:absolute;left:0;right:0;top:0;height:1px;background:rgba(0,0,0,.25)"></div>
-  <div style="display:inline-block;transform:rotate(-1.6deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))" style-active="transform:rotate(0deg) translateY(-2px)">
-      <div style="position:relative;display:flex;align-items:center;background:#111;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:8px 15px 8px 30px">
-        <span style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#FFE039;box-shadow:0 0 0 1.5px rgba(0,0,0,.22)"></span>
-        <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:11px;letter-spacing:.055em;text-transform:uppercase;color:#FFE039;white-space:nowrap">access</span>
-      </div>
-    </div>
-  <h2 style="margin:12px 0 0;font-family:'Switzer',sans-serif;font-weight:900;font-size:30px;line-height:.98;letter-spacing:-.03em;color:#000;text-wrap:pretty">Drops aren't announced publicly or marketed.</h2>
-  <p style="margin:10px 0 0;font-size:13.5px;line-height:1.5;color:#1A1A1A;text-wrap:pretty">Stock is limited enough that we tell the community first. Join, and you'll know what's dropping, which brands, and when the stream starts — before anyone else.</p>
+          <div ref="{{ setReviews }}" class="nb"
+            style="display:flex;align-items:stretch;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 22px 8px;overscroll-behavior-x:contain">
 
-  <div style="display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid rgba(0,0,0,.28)">
-    <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.28);font-family:'Azeret Mono',monospace;font-size:10.5px;letter-spacing:.04em;color:#000"><span style="flex:0 0 auto;width:9px;height:1.5px;background:#000;transform:rotate(-45deg)"></span>drop alerts before they go live</div>
-    <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.28);font-family:'Azeret Mono',monospace;font-size:10.5px;letter-spacing:.04em;color:#000"><span style="flex:0 0 auto;width:9px;height:1.5px;background:#000;transform:rotate(-45deg)"></span>early access to selected drops</div>
-    <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.28);font-family:'Azeret Mono',monospace;font-size:10.5px;letter-spacing:.04em;color:#000"><span style="flex:0 0 auto;width:9px;height:1.5px;background:#000;transform:rotate(-45deg)"></span>brand line-up in advance</div>
-    <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.28);font-family:'Azeret Mono',monospace;font-size:10.5px;letter-spacing:.04em;color:#000"><span style="flex:0 0 auto;width:9px;height:1.5px;background:#000;transform:rotate(-45deg)"></span>special offers</div>
-  </div>
+            <div style="flex:0 0 82%;scroll-snap-align:center;display:flex">
+              <div
+                style="background:#222733;border:1px solid rgba(255,255,255,0.12);border-radius:12px;overflow:hidden;padding:6px;width:100%;box-shadow:0 4px 12px rgba(0,0,0,.3)">
+                <img src="assets/sm-testi-01.jpg" alt="Buyer testimonial 1" loading="lazy" decoding="async"
+                  style="width:100%;height:auto;border-radius:8px;display:block">
+              </div>
+            </div>
 
-  <div class="btn-wrapper" style="display:block;margin-top:16px">
-    <a href="#access" class="btn" style="width:100%;font-size:17px">
-      <svg class="btn-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="order:2;margin:0 0 0 .55rem"><path d="M4 11a1 1 0 100 2h13.586l-4.293 4.293a1 1 0 001.414 1.414l6-6a1 1 0 000-1.414l-6-6a1 1 0 10-1.414 1.414L17.586 11H4z"/></svg>
-      <span class="txt-wrapper"><span class="txt-1"><span class="btn-letter">D</span><span class="btn-letter">o</span><span class="btn-letter">w</span><span class="btn-letter">n</span><span class="btn-letter">l</span><span class="btn-letter">o</span><span class="btn-letter">a</span><span class="btn-letter">d</span><span style="display:inline-block;width:.45em"></span><span class="btn-letter">Z</span><span class="btn-letter">o</span><span class="btn-letter">o</span><span class="btn-letter">p</span></span></span>
-    </a>
-  </div>
-  <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 10px;font-family:'Azeret Mono',monospace;font-size:10px;letter-spacing:.08em;color:#000;text-transform:uppercase;opacity:.72">
-    <span>50,000+ downloads</span><span>·</span><span>hundreds of partner sellers</span>
-  </div>
-</section>
+            <div style="flex:0 0 82%;scroll-snap-align:center;display:flex">
+              <div
+                style="background:#222733;border:1px solid rgba(255,255,255,0.12);border-radius:12px;overflow:hidden;padding:6px;width:100%;box-shadow:0 4px 12px rgba(0,0,0,.3)">
+                <img src="assets/sm-testi-02.jpg" alt="Buyer testimonial 2" loading="lazy" decoding="async"
+                  style="width:100%;height:auto;border-radius:8px;display:block">
+              </div>
+            </div>
 
-<!-- seam -->
-<div data-seam="6" style="position:relative;height:22px;background:#000">
-  <div style="position:absolute;left:0;right:0;top:50%;border-top:1px dashed #242424"></div>
-  <div style="position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
-  <div style="position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
-</div>
+            <div style="flex:0 0 82%;scroll-snap-align:center;display:flex">
+              <div
+                style="background:#222733;border:1px solid rgba(255,255,255,0.12);border-radius:12px;overflow:hidden;padding:6px;width:100%;box-shadow:0 4px 12px rgba(0,0,0,.3)">
+                <img src="assets/sm-testi-03.jpg" alt="Buyer testimonial 3" loading="lazy" decoding="async"
+                  style="width:100%;height:auto;border-radius:8px;display:block">
+              </div>
+            </div>
 
-<!-- ══ 7 · HOW ZOOP WORKS ══ -->
-<section style="background:#141414;padding:16px 22px 22px">
-  <div style="display:inline-block;transform:rotate(-1.6deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))" style-active="transform:rotate(0deg) translateY(-2px)">
-      <div style="position:relative;display:flex;align-items:center;background:#E9E3D5;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:8px 15px 8px 30px">
-        <span style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#141414;box-shadow:0 0 0 1.5px rgba(0,0,0,.22)"></span>
-        <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:11px;letter-spacing:.055em;text-transform:uppercase;color:#15150F;white-space:nowrap">how zoop works</span>
-      </div>
-    </div>
-  <h2 style="margin:10px 0 0;font-family:'Switzer',sans-serif;font-weight:900;font-size:26px;line-height:1.02;letter-spacing:-.026em;color:#fff">We're the stage, not the warehouse.</h2>
+            <div style="flex:0 0 82%;scroll-snap-align:center;display:flex">
+              <div
+                style="background:#222733;border:1px solid rgba(255,255,255,0.12);border-radius:12px;overflow:hidden;padding:6px;width:100%;box-shadow:0 4px 12px rgba(0,0,0,.3)">
+                <img src="assets/sm-testi-04.jpg" alt="Buyer testimonial 4" loading="lazy" decoding="async"
+                  style="width:100%;height:auto;border-radius:8px;display:block">
+              </div>
+            </div>
 
-  <div style="display:flex;flex-direction:column;gap:0;margin-top:24px">
-    <div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid #242424">
-      <span style="flex:0 0 auto;font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.1em;color:#FFE039;padding-top:3px">01</span>
-      <div><h3 style="margin:0;font-family:'Switzer',sans-serif;font-weight:800;font-size:16px;line-height:1.16;letter-spacing:-.02em;color:#fff">We find the vendors.</h3>
-      <p style="margin:5px 0 0;font-size:13px;line-height:1.5;color:#9A9A9A">Surplus houses and export units with real stock and no way to reach buyers.</p></div>
-    </div>
-    <div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid #242424">
-      <span style="flex:0 0 auto;font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.1em;color:#FFE039;padding-top:3px">02</span>
-      <div><h3 style="margin:0;font-family:'Switzer',sans-serif;font-weight:800;font-size:16px;line-height:1.16;letter-spacing:-.02em;color:#fff">We verify before they ever go live.</h3>
-      <p style="margin:5px 0 0;font-size:13px;line-height:1.5;color:#9A9A9A">Sourcing documentation, physical stock check, sample verification.</p></div>
-    </div>
-    <div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid #242424;border-bottom:1px solid #242424">
-      <span style="flex:0 0 auto;font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.1em;color:#FFE039;padding-top:3px">03</span>
-      <div><h3 style="margin:0;font-family:'Switzer',sans-serif;font-weight:800;font-size:16px;line-height:1.16;letter-spacing:-.02em;color:#fff">We give them the audience and handle the rest.</h3>
-      <p style="margin:5px 0 0;font-size:13px;line-height:1.5;color:#9A9A9A">Streaming, payments, pan-India shipping, support.</p></div>
-    </div>
-  </div>
+            <div style="flex:0 0 82%;scroll-snap-align:center;display:flex">
+              <div
+                style="background:#222733;border:1px solid rgba(255,255,255,0.12);border-radius:12px;overflow:hidden;padding:6px;width:100%;box-shadow:0 4px 12px rgba(0,0,0,.3)">
+                <img src="assets/sm-testi-05.jpg" alt="Buyer testimonial 5" loading="lazy" decoding="async"
+                  style="width:100%;height:auto;border-radius:8px;display:block">
+              </div>
+            </div>
 
-<a href="#footer" style="display:inline-block;margin-top:20px;font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8A8A8A;border-bottom:1px solid #2E2E2E;padding-bottom:3px" style-hover="color:#4D9DFF;border-bottom-color:#4D9DFF">Have surplus stock? List with Zoop →</a>
-</section>
+          </div>
+        </section>
 
-<!-- ══ 8 · REVIEWS ══ -->
-<section style="background:#000;padding:18px 0 22px">
-  <div style="padding:0 22px">
-    <div style="display:inline-block;transform:rotate(-1.6deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))" style-active="transform:rotate(0deg) translateY(-2px)">
-      <div style="position:relative;display:flex;align-items:center;background:#E9E3D5;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:8px 15px 8px 30px">
-        <span style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px rgba(0,0,0,.22)"></span>
-        <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:11px;letter-spacing:.055em;text-transform:uppercase;color:#15150F;white-space:nowrap">from buyers</span>
-      </div>
-    </div>
-    <h2 style="margin:10px 0 14px;font-family:'Switzer',sans-serif;font-weight:900;font-size:24px;line-height:1.02;letter-spacing:-.026em;color:#fff">People love us.</h2>
-  </div>
+        <!-- ══ 7 · FOOTER ══ -->
+        <footer id="footer"
+          style="background:#0F1218;border-top:1px solid rgba(255,255,255,0.12);padding:20px 22px 100px">
+          <img src="assets/sm-zoop-logo.png" alt="Zoop" style="height:19px;width:auto;display:block">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:22px">
+            <a href="#footer"
+              style="font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.06em;color:#94A3B8"
+              style-hover="color:#FFE039">Contact</a>
+            <a href="#footer"
+              style="font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.06em;color:#94A3B8"
+              style-hover="color:#FFE039">Returns policy</a>
+            <a href="#footer"
+              style="font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.06em;color:#94A3B8"
+              style-hover="color:#FFE039">Vendor onboarding</a>
+          </div>
+          <p style="margin:26px 0 0;font-size:12.5px;line-height:1.6;color:#64748B;text-wrap:pretty">All trademarks and
+            brand names are the property of their respective owners. Zoop is a livestream commerce platform and does not
+            own, manufacture or hold the stock sold on it; products are sold by independent verified surplus vendors.
+            Brand names are used solely to describe genuine goods offered by those vendors.</p>
+          <p
+            style="margin:14px 0 0;font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.1em;color:#94A3B8;text-transform:uppercase">
+            © 2026 zoop · surplus</p>
+        </footer>
 
-  <div ref="{{ setReviews }}" class="nb" style="display:flex;align-items:stretch;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 22px 8px;overscroll-behavior-x:contain">
-
-    <div style="flex:0 0 82%;scroll-snap-align:center;display:flex">
-      <div style="background:#111;border:1px solid #232323;border-radius:12px;overflow:hidden;padding:6px;width:100%">
-        <img src="assets/sm-testi-01.jpg" alt="Buyer testimonial 1" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;display:block">
       </div>
     </div>
+  </x-dc>
 
-    <div style="flex:0 0 82%;scroll-snap-align:center;display:flex">
-      <div style="background:#111;border:1px solid #232323;border-radius:12px;overflow:hidden;padding:6px;width:100%">
-        <img src="assets/sm-testi-02.jpg" alt="Buyer testimonial 2" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;display:block">
-      </div>
-    </div>
+  <script>
+    /* Hero mark: pops in when the clip finishes and stays.
+       'ended' does not bubble, so it is captured on document -- that also means
+       the handler survives support.js/React swapping the <video> node out.
+       Two fallbacks so the logo can never fail to appear: a poll for a clip
+       that already ended before this bound, and a hard timer for the case
+       where the video never loads or autoplay is refused. */
+    (function () {
+      var HARD_MS = 11000;
+      var done = false;
 
-    <div style="flex:0 0 82%;scroll-snap-align:center;display:flex">
-      <div style="background:#111;border:1px solid #232323;border-radius:12px;overflow:hidden;padding:6px;width:100%">
-        <img src="assets/sm-testi-03.jpg" alt="Buyer testimonial 3" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;display:block">
-      </div>
-    </div>
-
-    <div style="flex:0 0 82%;scroll-snap-align:center;display:flex">
-      <div style="background:#111;border:1px solid #232323;border-radius:12px;overflow:hidden;padding:6px;width:100%">
-        <img src="assets/sm-testi-04.jpg" alt="Buyer testimonial 4" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;display:block">
-      </div>
-    </div>
-
-    <div style="flex:0 0 82%;scroll-snap-align:center;display:flex">
-      <div style="background:#111;border:1px solid #232323;border-radius:12px;overflow:hidden;padding:6px;width:100%">
-        <img src="assets/sm-testi-05.jpg" alt="Buyer testimonial 5" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;display:block">
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- seam -->
-<div data-seam="7" style="position:relative;height:22px;background:#000">
-  <div style="position:absolute;left:0;right:0;top:50%;border-top:1px dashed #242424"></div>
-  <div style="position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
-  <div style="position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#000;box-shadow:0 0 0 1px #242424"></div>
-</div>
-
-<!-- ══ 9 · DROP TICKET ══ -->
-<section style="background:#000;padding:14px 22px 34px;text-align:center">
-  <h2 style="margin:0;font-family:'Switzer',sans-serif;font-weight:900;font-size:24px;line-height:1.04;letter-spacing:-.026em;color:#fff">Grab your drop tickets now!</h2>
-  <p style="margin:8px 0 0;font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#7A7A7A">next drop · live in the app</p>
-
-  <div style="display:flex;justify-content:center;margin-top:26px">
-    <a href="#access" class="ticket">
-      <svg class="tk-filter" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-        <filter id="bump">
-          <feTurbulence type="fractalNoise" baseFrequency="0.015 0.035" numOctaves="2" seed="4" result="noise"/>
-          <feDiffuseLighting in="noise" lighting-color="#fff" surfaceScale="1.4" result="light">
-            <feDistantLight azimuth="50" elevation="62"/>
-          </feDiffuseLighting>
-          <feComposite in="light" in2="SourceGraphic" operator="arithmetic" k1="1" k2="0" k3="0" k4="0"/>
-        </filter>
-      </svg>
-
-      <div class="tk-bg tk-holo"></div>
-
-      <div class="tk-notes-wrap">
-        <div class="tk-notes">ZOOP ZOOP</div>
-        <div class="tk-notes">ZOOP ZOOP</div>
-        <div class="tk-notes">ZOOP ZOOP</div>
-      </div>
-
-      <div class="tk-header"><img src="assets/sm-zoop-logo.png" alt="Zoop"></div>
-      <div class="tk-symbol">✦</div>
-
-      <div class="tk-body">
-        <div class="tk-row"><span class="tk-k">Drop</span><span class="tk-v">#004</span></div>
-        <div class="tk-row"><span class="tk-k">Date</span><span class="tk-v" data-drop-date>—</span></div>
-        <div class="tk-row"><span class="tk-k">Time</span><span class="tk-v">8:00 PM IST</span></div>
-        <div class="tk-row"><span class="tk-k">Where</span><span class="tk-v">Zoop App · Live</span></div>
-        <div class="tk-row"><span class="tk-k">Admit</span><span class="tk-v">One</span></div>
-      </div>
-
-      <div class="tk-footer">
-        <div class="tk-number">NO. <span class="bold" data-drop-serial>ZS-0004</span></div>
-        <div class="tk-barcode"></div>
-      </div>
-    </a>
-  </div>
-</section>
-
-<!-- ══ 10 · FOOTER ══ -->
-<footer id="footer" style="background:#000;border-top:1px solid #1C1C1C;padding:20px 22px 100px">
-  <img src="assets/sm-zoop-logo.png" alt="Zoop" style="height:19px;width:auto;display:block">
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:22px">
-    <a href="#footer" style="font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8A8A8A" style-hover="color:#FFE039">Contact</a>
-    <a href="#footer" style="font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8A8A8A" style-hover="color:#FFE039">Returns policy</a>
-    <a href="#footer" style="font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8A8A8A" style-hover="color:#FFE039">Vendor onboarding</a>
-  </div>
-  <p style="margin:26px 0 0;font-size:12.5px;line-height:1.6;color:#5E5E5E;text-wrap:pretty">All trademarks and brand names are the property of their respective owners. Zoop is a livestream commerce platform and does not own, manufacture or hold the stock sold on it; products are sold by independent verified surplus vendors. Brand names are used solely to describe genuine goods offered by those vendors.</p>
-  <p style="margin:14px 0 0;font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.1em;color:#3E3E3E;text-transform:uppercase">© 2026 zoop · surplus</p>
-</footer>
-
-<sc-if value="{{ showSticky }}" hint-placeholder-val="{{ false }}">
-  <div style="position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;pointer-events:none">
-    <div style="width:100%;max-width:430px;padding:10px 14px 14px;background:linear-gradient(0deg,#000 40%,rgba(0,0,0,.85) 75%,rgba(0,0,0,0));display:flex;align-items:center;gap:10px;pointer-events:auto">
-      <div class="btn-wrapper" style="flex:1;display:block">
-        <a href="#access" class="btn" style="width:100%;font-size:16px">
-          <svg class="btn-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="order:2;margin:0 0 0 .55rem"><path d="M4 11a1 1 0 100 2h13.586l-4.293 4.293a1 1 0 001.414 1.414l6-6a1 1 0 000-1.414l-6-6a1 1 0 10-1.414 1.414L17.586 11H4z"/></svg>
-          <span class="txt-wrapper"><span class="txt-1"><span class="btn-letter">D</span><span class="btn-letter">o</span><span class="btn-letter">w</span><span class="btn-letter">n</span><span class="btn-letter">l</span><span class="btn-letter">o</span><span class="btn-letter">a</span><span class="btn-letter">d</span><span style="display:inline-block;width:.45em"></span><span class="btn-letter">Z</span><span class="btn-letter">o</span><span class="btn-letter">o</span><span class="btn-letter">p</span></span></span>
-        </a>
-      </div>
-    </div>
-  </div>
-</sc-if>
-
-</div>
-</div>
-</x-dc>
-
-<script>
-/* Category carousel: 3s auto-advance, dots, arrow.
-
-   Everything here is delegated off `document` and re-queries the rail on every
-   use. support.js mounts React over <x-dc> and swaps those nodes out, so any
-   cached reference (or a listener bound straight to the rail/arrow) silently
-   detaches -- which is what killed the arrow and the dots. Delegation survives
-   it. Also deliberately not inside the text/x-dc block, since
-   that only runs after support.js fetches React off unpkg and evals it. */
-(function () {
-  var AUTO_MS = 3000, RESUME_MS = 6000, held = 0;
-
-  function rail()  { return document.querySelector('[data-cat-rail]'); }
-  function dotBox(){ return document.querySelector('[data-cat-dots]'); }
-  function count() { var r = rail(); return r ? r.children.length : 0; }
-
-  function index() {
-    var r = rail();
-    if (!r) return 0;
-    return Math.round(r.scrollLeft / (r.clientWidth || 1));
-  }
-
-  function goTo(i) {
-    var r = rail(), n = count();
-    if (!r || !n) return;
-    i = ((i % n) + n) % n;
-    var x = i * r.clientWidth;
-    if (typeof r.scrollTo === 'function') {
-      try { r.scrollTo({ left: x, behavior: 'smooth' }); return; } catch (e) { /* older WebView */ }
-    }
-    r.scrollLeft = x;
-  }
-
-  function syncDots() {
-    var box = dotBox(), n = count();
-    if (!box || !n) return;
-    if (box.children.length !== n) {          // first run, or the node was replaced
-      box.innerHTML = '';
-      for (var i = 0; i < n; i++) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'cat-dot';
-        b.setAttribute('data-cat-dot', i);
-        b.setAttribute('aria-label', 'Category ' + (i + 1));
-        box.appendChild(b);
+      function land() {
+        if (done) return;
+        var m = document.querySelector('[data-hero-mark]');
+        if (!m) return;
+        m.classList.add('on');
+        done = true;
       }
-    }
-    var cur = index();
-    for (var j = 0; j < box.children.length; j++) {
-      box.children[j].className = 'cat-dot' + (j === cur ? ' on' : '');
-    }
-  }
 
-  function hit(e, sel) {
-    return e.target && e.target.closest ? e.target.closest(sel) : null;
-  }
+      document.addEventListener('ended', function (e) {
+        if (e.target && e.target.id === 'hero-vid') land();
+      }, true);
 
-  document.addEventListener('click', function (e) {
-    if (hit(e, '[data-cat-next]')) { held = Date.now() + RESUME_MS; goTo(index() + 1); return; }
-    var d = hit(e, '[data-cat-dot]');
-    if (d) { held = Date.now() + RESUME_MS; goTo(+d.getAttribute('data-cat-dot')); }
-  });
+      var poll = setInterval(function () {
+        var v = document.getElementById('hero-vid');
+        if (v && (v.ended || (v.duration && v.currentTime >= v.duration - 0.15))) {
+          land();
+          clearInterval(poll);
+        }
+        if (done) clearInterval(poll);
+      }, 400);
 
-  // scroll does not bubble, but it does capture
-  document.addEventListener('scroll', function (e) {
-    var t = e.target;
-    if (t && t.getAttribute && t.getAttribute('data-cat-rail') !== null) syncDots();
-  }, true);
+      setTimeout(function () { land(); clearInterval(poll); }, HARD_MS);
+    })();
+  </script>
 
-  ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) {
-    document.addEventListener(ev, function (e) {
-      if (hit(e, '[data-cat-rail]')) held = Date.now() + RESUME_MS;
-    }, { passive: true, capture: true });
-  });
+  <script>
+    /* Scroll-up reveal.
+       Runs from the page itself (not the text/x-dc block) so it does not wait on
+       support.js + unpkg React, and re-scans so nodes React swaps in still get
+       revealed. Any element still hidden after the grace period is forced
+       visible -- content must never be permanently stuck at opacity 0. */
+    (function () {
+      var GRACE_MS = 2500;
+      var seen = 'data-revealed';
 
-  function onScreen() {
-    var r = rail();
-    if (!r) return false;
-    var b = r.getBoundingClientRect();
-    return b.top < window.innerHeight * 0.8 && b.bottom > window.innerHeight * 0.2;
-  }
+      function reveal(el) {
+        el.classList.add('is-in');
+        el.setAttribute(seen, '1');
+      }
 
-  setInterval(function () {
-    syncDots();
-    if (onScreen() && Date.now() >= held) goTo(index() + 1);
-  }, AUTO_MS);
+      var obs = ('IntersectionObserver' in window)
+        ? new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) reveal(e.target); });
+          }, { threshold: 0.05, rootMargin: '0px 0px -5% 0px' })
+        : null;
 
-  // paint dots well before the first 3s tick, and keep retrying while
-  // support.js is still mounting
-  var warm = setInterval(syncDots, 200);
-  setTimeout(function () { clearInterval(warm); }, 10000);
-  syncDots();
-})();
-</script>
+      function scan() {
+        var els = document.querySelectorAll('.reveal-up:not([' + seen + '])');
+        for (var i = 0; i < els.length; i++) {
+          if (!obs) { reveal(els[i]); continue; }
+          obs.observe(els[i]);
+          // anything already on screen at scan time reveals immediately
+          var b = els[i].getBoundingClientRect();
+          if (b.top < window.innerHeight && b.bottom > 0) reveal(els[i]);
+        }
+      }
 
-<script>
-/* 3D price teardown — scroll-driven. Nodes are re-acquired because
-   support.js mounts React over <x-dc> and replaces the DOM. */
-(function () {
-  var LABELS = ['brand licence gone', 'ad budget gone', 'shop rent gone',
-                'distributor gone', 'store markup gone', 'this is the shirt'];
+      function start() {
+        scan();
+        if (window.MutationObserver) {
+          new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+        }
+        var t = setInterval(scan, 250);
+        setTimeout(function () {
+          clearInterval(t);
+          // failsafe: never leave anything invisible
+          var stuck = document.querySelectorAll('.reveal-up:not(.is-in)');
+          for (var i = 0; i < stuck.length; i++) reveal(stuck[i]);
+        }, GRACE_MS);
+      }
 
-  // Queried fresh every frame on purpose: support.js mounts React over
-  // <x-dc> and swaps nodes out from under us, so any cache goes stale.
-  // 7 querySelectors per rAF is well under 0.1ms.
-  function nodes() {
-    var track = document.querySelector('[data-teardown] .td-track');
-    if (!track) return null;
-    var deck = track.querySelector('[data-td-deck]');
-    if (!deck) return null;
-    return {
-      track: track,
-      sticky: track.querySelector('.td-sticky'),
-      deck: deck,
-      sub: track.querySelector('[data-td-sub]'),
-      bars: [].slice.call(track.querySelectorAll('[data-td-cost]')),
-      mrp: track.querySelector('[data-td-mrp]'),
-      arrow: track.querySelector('[data-td-arrow]'),
-      line: track.querySelector('[data-td-line]'),
-      final: track.querySelector('[data-td-final]')
-    };
-  }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+      else start();
+    })();
+  </script>
 
-  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function ease(t) { return t * t * (3 - 2 * t); }
+  <script>
+    /* Category carousel: 5s auto-advance, 2 stacked 16:9 cards per column, dots, arrow. */
+    (function () {
+      var AUTO_MS = 5000, RESUME_MS = 7000, held = 0;
 
-  function fmt(v) {
-    var s = String(Math.round(v)), out = '', c = 0;
-    for (var i = s.length - 1; i >= 0; i--) {
-      out = s[i] + out;
-      if (++c % 3 === 0 && i > 0) out = ',' + out;
-    }
-    return out;
-  }
+      function rail() { return document.querySelector('[data-cat-rail]'); }
+      function dotBox() { return document.querySelector('[data-cat-dots]'); }
+      function count() { var r = rail(); return r ? r.children.length : 0; }
 
-  function frame() {
-    var q = nodes();
-    if (!q) return;
+      function index() {
+        var r = rail();
+        if (!r || !r.children.length) return 0;
+        var scrollLeft = r.scrollLeft;
+        var best = 0, minDiff = Infinity;
+        for (var i = 0; i < r.children.length; i++) {
+          var diff = Math.abs((r.children[i].offsetLeft - 22) - scrollLeft);
+          if (diff < minDiff) { minDiff = diff; best = i; }
+        }
+        return best;
+      }
 
-    var r = q.track.getBoundingClientRect();
-    // progress through the pinned track (0 at entry, 1 when scrolled out)
-    var span = r.height - window.innerHeight;
-    var p = clamp(span > 0 ? -r.top / span : 0);
+      function goTo(i) {
+        var r = rail(), n = count();
+        if (!r || !n) return;
+        i = ((i % n) + n) % n;
+        var target = r.children[i];
+        if (target) {
+          var x = target.offsetLeft - 22;
+          if (typeof r.scrollTo === 'function') {
+            try { r.scrollTo({ left: x, behavior: 'smooth' }); return; } catch (e) { }
+          }
+          r.scrollLeft = x;
+        }
+      }
 
-    var count = q.bars.length;          // 5 cost bars
-    var slot = 0.15;                    // when each starts
-    var dur = 0.30;                     // how long each takes
-    var ROW = 54;                       // tube height 46 + 8px gap
-    var active = -1, sumF = 0;
+      function syncDots() {
+        var box = dotBox(), n = count();
+        if (!box || !n) return;
+        if (box.children.length !== n) {          // first run, or node replaced
+          box.innerHTML = '';
+          for (var i = 0; i < n; i++) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'cat-dot';
+            b.setAttribute('data-cat-dot', i);
+            b.setAttribute('aria-label', 'Category group ' + (i + 1));
+            box.appendChild(b);
+          }
+        }
+        var cur = index();
+        for (var j = 0; j < box.children.length; j++) {
+          box.children[j].className = 'cat-dot' + (j === cur ? ' on' : '');
+        }
+      }
 
-    for (var i = 0; i < count; i++) {
-      var f = ease(clamp((p - i * slot) / dur));
-      var bar = q.bars[i];
-      sumF += f;
-      if (f > 0.02) active = i;
+      function hit(e, sel) {
+        return e.target && e.target.closest ? e.target.closest(sel) : null;
+      }
 
-      // drains out to the right, tumbling as it goes
-      bar.style.transform =
-        'translateZ(' + (14 + i * 7).toFixed(1) + 'px) ' +
-        'translateX(' + (f * 132).toFixed(1) + '%) ' +
-        'rotateZ(' + (f * 10).toFixed(1) + 'deg)';
-      bar.style.opacity = (1 - f).toFixed(3);
-    }
+      document.addEventListener('click', function (e) {
+        if (hit(e, '[data-cat-next]')) { held = Date.now() + RESUME_MS; goTo(index() + 1); return; }
+        var d = hit(e, '[data-cat-dot]');
+        if (d) { held = Date.now() + RESUME_MS; goTo(+d.getAttribute('data-cat-dot')); }
+      });
 
-    // The drained tubes keep their layout space, so close the gap by lifting the
-    // real-cost tube up toward MRP -- leaving ARROW_GAP for the arrow -- and nudge
-    // the whole deck down by half of that so the pair stays vertically centred.
-    var ARROW_GAP = 48;
-    var rise = (sumF / count) * (count * ROW - ARROW_GAP);
-    if (q.final) q.final.style.setProperty('--rise', (-rise).toFixed(1) + 'px');
-    if (q.sticky) q.sticky.style.setProperty('--ty', (rise / 2).toFixed(1) + 'px');
+      // scroll does not bubble, but it does capture
+      document.addEventListener('scroll', function (e) {
+        var t = e.target;
+        if (t && t.getAttribute && t.getAttribute('data-cat-rail') !== null) syncDots();
+      }, true);
 
-    var allGone = p >= (count - 1) * slot + dur;
-    if (q.sub) q.sub.textContent = allGone ? 'this is the shirt'
-                                          : (active >= 0 ? LABELS[active] : ' ');
-    if (q.final) q.final.classList.toggle('boom', allGone);
-    if (q.mrp) q.mrp.classList.toggle('cut', allGone);
-    if (q.arrow) q.arrow.classList.toggle('on', allGone);
-    if (q.line) q.line.classList.toggle('on', allGone);
-  }
+      ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) {
+        document.addEventListener(ev, function (e) {
+          if (hit(e, '[data-cat-rail]')) held = Date.now() + RESUME_MS;
+        }, { passive: true, capture: true });
+      });
 
-  var queued = false;
-  function onScroll() {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(function () { queued = false; frame(); });
-  }
+      function onScreen() {
+        var r = rail();
+        if (!r) return false;
+        var b = r.getBoundingClientRect();
+        return b.top < window.innerHeight * 0.8 && b.bottom > window.innerHeight * 0.2;
+      }
 
-  function start() {
-    frame();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    if (window.MutationObserver && document.body) {
-      new MutationObserver(onScroll).observe(document.body, { childList: true, subtree: true });
-    }
-  }
+      setInterval(function () {
+        syncDots();
+        if (onScreen() && Date.now() >= held) goTo(index() + 1);
+      }, AUTO_MS);
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
-})();
-</script>
+      // paint dots well before the first 3s tick, and keep retrying while
+      // support.js is still mounting
+      var warm = setInterval(syncDots, 200);
+      setTimeout(function () { clearInterval(warm); }, 10000);
+      syncDots();
+    })();
+  </script>
 
-<script>
-/* Drop ticket: date = today + 7 days. Re-applies after React re-renders. */
-(function () {
-  var DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-  var MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  <script>
+    /* 3D price teardown — scroll-driven. Nodes are re-acquired because
+       support.js mounts React over <x-dc> and replaces the DOM. */
+    (function () {
+      var LABELS = ['brand name markup gone', 'trend premium gone', 'marketing spend gone', 'this is the shirt'];
 
-  var d = new Date();
-  d.setDate(d.getDate() + 7);
-  var dd = String(d.getDate());
-  if (dd.length < 2) dd = '0' + dd;
+      // Queried fresh every frame on purpose: support.js mounts React over
+      // <x-dc> and swaps nodes out from under us, so any cache goes stale.
+      // 7 querySelectors per rAF is well under 0.1ms.
+      function nodes() {
+        var track = document.querySelector('[data-teardown] .td-track');
+        if (!track) return null;
+        var deck = track.querySelector('[data-td-deck]');
+        if (!deck) return null;
+        return {
+          track: track,
+          sticky: track.querySelector('.td-sticky'),
+          deck: deck,
+          sub: track.querySelector('[data-td-sub]'),
+          bars: [].slice.call(track.querySelectorAll('[data-td-cost]')),
+          mrp: track.querySelector('[data-td-mrp]'),
+          arrow: track.querySelector('[data-td-arrow]'),
+          line: track.querySelector('[data-td-line]'),
+          final: track.querySelector('[data-td-final]')
+        };
+      }
 
-  var dateLabel = DAYS[d.getDay()] + ' ' + dd + ' ' + MONTHS[d.getMonth()];
-  var serial = 'ZS-' + String(d.getFullYear()).slice(-2) + MONTHS[d.getMonth()] + dd;
+      function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+      function ease(t) { return t * t * (3 - 2 * t); }
 
-  function apply(sel, text) {
-    var nodes = document.querySelectorAll(sel);
-    for (var i = 0; i < nodes.length; i++) {
-      if (nodes[i].textContent !== text) nodes[i].textContent = text;
-    }
-  }
+      function fmt(v) {
+        var s = String(Math.round(v)), out = '', c = 0;
+        for (var i = s.length - 1; i >= 0; i--) {
+          out = s[i] + out;
+          if (++c % 3 === 0 && i > 0) out = ',' + out;
+        }
+        return out;
+      }
 
-  function fill() {
-    apply('[data-drop-date]', dateLabel);
-    apply('[data-drop-serial]', serial);
-  }
+      function frame() {
+        var q = nodes();
+        if (!q) return;
 
-  function start() {
-    fill();
-    // support.js mounts React over <x-dc>, so the ticket DOM is replaced
-    // after this script first runs. Watch for it and re-apply.
-    if (window.MutationObserver && document.body) {
-      new MutationObserver(fill).observe(document.body, { childList: true, subtree: true });
-    }
-  }
+        var r = q.track.getBoundingClientRect();
+        // progress through the pinned track (0 at entry, 1 when scrolled out)
+        var span = r.height - window.innerHeight;
+        var p = clamp(span > 0 ? -r.top / span : 0);
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start);
-  } else {
-    start();
-  }
-})();
-</script>
-<script type="text/x-dc" data-dc-script data-props="{&quot;heroDepth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.75,&quot;min&quot;:0,&quot;max&quot;:1.5,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Hero&quot;,&quot;label&quot;:&quot;Scroll zoom amount&quot;},&quot;seamStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;perforated&quot;,&quot;hairline&quot;,&quot;none&quot;],&quot;default&quot;:&quot;perforated&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Structure&quot;},&quot;primaryCta&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Download the Zoop app&quot;],&quot;default&quot;:&quot;Download the Zoop app&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Conversion&quot;},&quot;showSticky&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Conversion&quot;}}">
+        var count = q.bars.length;          // 5 cost bars
+        var slot = 0.15;                    // when each starts
+        var dur = 0.30;                     // how long each takes
+        var ROW = 54;                       // tube height 46 + 8px gap
+        var active = -1, sumF = 0;
+
+        for (var i = 0; i < count; i++) {
+          var f = ease(clamp((p - i * slot) / dur));
+          var bar = q.bars[i];
+          sumF += f;
+          if (f > 0.02) active = i;
+
+          // drains out to the right, tumbling as it goes
+          bar.style.transform =
+            'translateZ(' + (14 + i * 7).toFixed(1) + 'px) ' +
+            'translateX(' + (f * 132).toFixed(1) + '%) ' +
+            'rotateZ(' + (f * 10).toFixed(1) + 'deg)';
+          bar.style.opacity = (1 - f).toFixed(3);
+        }
+
+        // The drained tubes keep their layout space, so close the gap by lifting the
+        // real-cost tube up toward MRP -- leaving ARROW_GAP for the arrow -- and nudge
+        // the whole deck down by half of that so the pair stays vertically centred.
+        var ARROW_GAP = 48;
+        var rise = (sumF / count) * (count * ROW - ARROW_GAP);
+        if (q.final) q.final.style.setProperty('--rise', (-rise).toFixed(1) + 'px');
+        if (q.sticky) q.sticky.style.setProperty('--ty', (rise / 2).toFixed(1) + 'px');
+
+        var allGone = p >= (count - 1) * slot + dur;
+        if (q.sub) q.sub.textContent = allGone ? 'this is the shirt'
+          : (active >= 0 ? LABELS[active] : ' ');
+        if (q.final) q.final.classList.toggle('boom', allGone);
+        if (q.mrp) q.mrp.classList.toggle('cut', allGone);
+        if (q.arrow) q.arrow.classList.toggle('on', allGone);
+        if (q.line) q.line.classList.toggle('on', allGone);
+      }
+
+      var queued = false;
+      function onScroll() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () { queued = false; frame(); });
+      }
+
+      function start() {
+        frame();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        if (window.MutationObserver && document.body) {
+          new MutationObserver(onScroll).observe(document.body, { childList: true, subtree: true });
+        }
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+      else start();
+    })();
+  </script>
+
+  <script type="text/x-dc" data-dc-script
+    data-props="{&quot;heroDepth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.75,&quot;min&quot;:0,&quot;max&quot;:1.5,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Hero&quot;,&quot;label&quot;:&quot;Scroll zoom amount&quot;},&quot;seamStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;perforated&quot;,&quot;hairline&quot;,&quot;none&quot;],&quot;default&quot;:&quot;perforated&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Structure&quot;},&quot;primaryCta&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Download the Zoop app&quot;],&quot;default&quot;:&quot;Download the Zoop app&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Conversion&quot;},&quot;showSticky&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Conversion&quot;}}">
 class Component extends DCLogic {
   state = { sticky: false, dismissed: false };
 
@@ -1040,6 +1903,11 @@ class Component extends DCLogic {
         }
       }, 4000);
     }
+    
+    /* reveal observer lives in the plain page script now -- see reveal-up
+       block near the bottom. Running it from here meant it depended on
+       support.js + unpkg React, and it observed nodes React later replaced. */
+
     this.applyProps();
     this.tick();
   }
@@ -1104,8 +1972,32 @@ class Component extends DCLogic {
   syncCards() {
     const c = this.cards;
     if (!c) return;
-    const step = c.scrollWidth / 4;
-    const i = Math.max(0, Math.min(3, Math.round(c.scrollLeft / (step || 1))));
+    const kids = c.children;
+    if (!kids || !kids.length) return;
+    const step = (c.scrollWidth - c.clientWidth) / (kids.length - 1 || 1);
+    const i = Math.max(0, Math.min(kids.length - 1, Math.round(c.scrollLeft / (step || 1))));
+    
+    for (let k = 0; k < kids.length; k++) {
+      const card = kids[k];
+      const numSpan = card.children[0];
+      const heading = card.querySelector('h3');
+      if (k === i) {
+        card.style.border = '1px solid rgba(255,224,57,0.6)';
+        card.style.background = '#2A2614';
+        card.style.transform = 'scale(1.04)';
+        card.style.boxShadow = '0 4px 14px rgba(255,224,57,0.2)';
+        if (numSpan) numSpan.style.color = '#FFE039';
+        if (heading) heading.style.color = '#FFE039';
+      } else {
+        card.style.border = '1px solid rgba(255,255,255,0.12)';
+        card.style.background = '#222733';
+        card.style.transform = 'scale(1)';
+        card.style.boxShadow = '0 2px 8px rgba(0,0,0,0.3)';
+        if (numSpan) numSpan.style.color = '#8A8A8A';
+        if (heading) heading.style.color = '#FFF';
+      }
+    }
+
     if (i === this._card) return;
     this._card = i;
     const slots = [
@@ -1160,4 +2052,5 @@ class Component extends DCLogic {
 }
 </script>
 </body>
+
 </html>
