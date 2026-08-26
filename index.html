@@ -70,16 +70,22 @@ a:hover{color:#FFE039}
 .btn-letter:nth-child(13){animation-delay:.96s}
 
 /* Uiverse gradient-glow category cards */
-.cat-card{--background:linear-gradient(to left,#FFE039 0%,#FF9E2C 100%);position:relative;z-index:1;display:block;aspect-ratio:5/3;padding:3px;border-radius:14px;background:var(--background);overflow:visible;text-decoration:none}
-.cat-card.blue{--background:linear-gradient(to left,#4D9DFF 0%,#0057D9 100%)}
-.cat-card::after{position:absolute;content:"";top:14px;left:0;right:0;z-index:-1;height:100%;width:100%;transform:scale(.82);filter:blur(18px);background:var(--background);opacity:.5;transition:opacity .5s}
-.cat-card:hover::after{opacity:0}
-.cat-inner{position:relative;width:100%;height:100%;border-radius:11px;overflow:hidden;background:#0C0C0C}
-.cat-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.8);display:block}
-.cat-label{position:absolute;left:0;right:0;bottom:0;padding:10px 8px 5px;background:linear-gradient(0deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.62) 65%,rgba(0,0,0,0) 100%);display:flex;align-items:center;gap:6px}
-.cat-label .dot{flex:0 0 auto;width:8px;height:1.5px;background:#FFE039;transform:rotate(-45deg)}
-.cat-card.blue .cat-label .dot{background:#4D9DFF}
-.cat-label .txt{font-family:'Azeret Mono',monospace;font-weight:500;font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;color:#F0F0F0;white-space:nowrap}
+/* category carousel — one full card per screen, pinned */
+.cat-track{position:relative;height:175vh}
+.cat-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}
+.cat-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth}
+.cat-rail::-webkit-scrollbar{display:none}
+.cat-slide{flex:0 0 100%;scroll-snap-align:center;padding:0 20px;box-sizing:border-box}
+.cat-card2{position:relative;display:block;height:64vh;border-radius:20px;overflow:hidden;background:#0C0C0C;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 44px rgba(0,0,0,.7);text-decoration:none}
+.cat-card2 img{width:100%;height:100%;object-fit:cover;display:block}
+.cat-cap{position:absolute;left:0;right:0;bottom:0;padding:52px 20px 20px;background:linear-gradient(0deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.6) 55%,rgba(0,0,0,0) 100%)}
+.cat-idx{font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#FFE039}
+.cat-name{margin-top:5px;font-family:'Switzer',sans-serif;font-weight:900;font-size:25px;line-height:1.06;letter-spacing:-.028em;color:#fff}
+.cat-arrow{position:absolute;right:26px;top:50%;margin-top:-19px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-family:'Azeret Mono',monospace;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:3;animation:cat-nudge 2.2s ease-in-out infinite}
+@keyframes cat-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.cat-dots{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:18px}
+.cat-dot{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.26);border:0;padding:0;cursor:pointer;transition:width .3s ease,background .3s ease}
+.cat-dot.on{width:22px;background:#FFE039}
 
 /* 3D scroll price teardown — tilted liquid tubes */
 .td-sec{background:#000;padding:12px 22px 24px}
@@ -129,8 +135,6 @@ a:hover{color:#FFE039}
 
 .td-product{padding:6px;border-radius:22px;overflow:hidden;background:#fff;border:1px solid rgba(210,226,250,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 26px rgba(0,0,0,.55);margin-bottom:12px}
 .td-product img{width:100%;height:auto;border-radius:17px;display:block}
-.td-payline{margin-top:calc(16px + var(--ty,0px));min-height:14px;font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:0;transform:translateY(6px);transition:opacity .5s ease .18s,transform .5s ease .18s;text-align:center}
-.td-payline.on{opacity:1;transform:translateY(0)}
 
 .td-line{margin:22px 0 0;font-family:'Switzer',sans-serif;font-weight:800;font-size:19px;line-height:1.24;letter-spacing:-.02em;color:#fff;text-wrap:pretty}
 .td-line em{font-family:'Playfair Display',serif;font-style:italic;font-weight:800;color:#FFE039}
@@ -288,7 +292,6 @@ a:hover{color:#FFE039}
         </div>
       </div>
 
-      <div class="td-payline" data-td-payline>and that's what you pay on zoop</div>
     </div>
   </div>
 
@@ -454,50 +457,74 @@ a:hover{color:#FFE039}
 </div>
 
 <!-- ══ 5 · CATEGORIES ══ -->
-<section style="background:#000;padding:10px 22px 24px">
-  <div style="display:inline-block;transform:rotate(-1.6deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))" style-active="transform:rotate(0deg) translateY(-2px)">
+<section style="background:#000;padding:10px 0 20px">
+  <div style="display:inline-block;margin-left:22px;transform:rotate(-1.6deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))" style-active="transform:rotate(0deg) translateY(-2px)">
       <div style="position:relative;display:flex;align-items:center;background:#E9E3D5;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:7px 14px 7px 28px">
         <span style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px rgba(0,0,0,.22)"></span>
         <span style="font-family:'Switzer',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.055em;text-transform:uppercase;color:#15150F;white-space:nowrap">our categories</span>
       </div>
     </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
-    <a href="#access" class="cat-card">
-      <div class="cat-inner">
-        <img src="assets/sm-cat-shirts-new.jpg" alt="Men's shirts &amp; tees">
-        <div class="cat-label"><span class="dot"></span><span class="txt">Men's shirts &amp; tees</span></div>
+  <div class="cat-track">
+    <div class="cat-pin">
+      <div class="cat-rail" data-cat-rail>
+        <div class="cat-slide">
+          <a href="#access" class="cat-card2">
+            <img src="assets/sm-cat-shirts-new.jpg" alt="Men's shirts &amp; tees" loading="lazy" decoding="async">
+            <div class="cat-cap">
+              <div class="cat-idx">01 / 06</div>
+              <div class="cat-name">Men's shirts &amp; tees</div>
+            </div>
+          </a>
+        </div>
+        <div class="cat-slide">
+          <a href="#access" class="cat-card2">
+            <img src="assets/sm-cat-women-apparel-new.jpg" alt="Women's tops &amp; dresses" loading="lazy" decoding="async">
+            <div class="cat-cap">
+              <div class="cat-idx">02 / 06</div>
+              <div class="cat-name">Women's tops &amp; dresses</div>
+            </div>
+          </a>
+        </div>
+        <div class="cat-slide">
+          <a href="#access" class="cat-card2">
+            <img src="assets/sm-cat-men-sneakers-new.jpg" alt="Men's footwear" loading="lazy" decoding="async">
+            <div class="cat-cap">
+              <div class="cat-idx">03 / 06</div>
+              <div class="cat-name">Men's footwear</div>
+            </div>
+          </a>
+        </div>
+        <div class="cat-slide">
+          <a href="#access" class="cat-card2">
+            <img src="assets/sm-cat-women-sneakers-new.jpg" alt="Women's footwear" loading="lazy" decoding="async">
+            <div class="cat-cap">
+              <div class="cat-idx">04 / 06</div>
+              <div class="cat-name">Women's footwear</div>
+            </div>
+          </a>
+        </div>
+        <div class="cat-slide">
+          <a href="#access" class="cat-card2">
+            <img src="assets/sm-cat-jeans-new.jpg" alt="Jeans &amp; trousers" loading="lazy" decoding="async">
+            <div class="cat-cap">
+              <div class="cat-idx">05 / 06</div>
+              <div class="cat-name">Jeans &amp; trousers</div>
+            </div>
+          </a>
+        </div>
+        <div class="cat-slide">
+          <a href="#access" class="cat-card2">
+            <img src="assets/sm-cat-fragrance-new.jpg" alt="Fragrances" loading="lazy" decoding="async">
+            <div class="cat-cap">
+              <div class="cat-idx">06 / 06</div>
+              <div class="cat-name">Fragrances</div>
+            </div>
+          </a>
+        </div>
       </div>
-    </a>
-    <a href="#access" class="cat-card blue">
-      <div class="cat-inner">
-        <img src="assets/sm-cat-women-apparel-new.jpg" alt="Women's tops &amp; dresses">
-        <div class="cat-label"><span class="dot"></span><span class="txt">Women's tops &amp; dresses</span></div>
-      </div>
-    </a>
-    <a href="#access" class="cat-card blue">
-      <div class="cat-inner">
-        <img src="assets/sm-cat-men-sneakers-new.jpg" alt="Men's footwear">
-        <div class="cat-label"><span class="dot"></span><span class="txt">Men's footwear</span></div>
-      </div>
-    </a>
-    <a href="#access" class="cat-card">
-      <div class="cat-inner">
-        <img src="assets/sm-cat-women-sneakers-new.jpg" alt="Women's footwear">
-        <div class="cat-label"><span class="dot"></span><span class="txt">Women's footwear</span></div>
-      </div>
-    </a>
-    <a href="#access" class="cat-card">
-      <div class="cat-inner">
-        <img src="assets/sm-cat-jeans-new.jpg" alt="Jeans &amp; trousers">
-        <div class="cat-label"><span class="dot"></span><span class="txt">Jeans &amp; trousers</span></div>
-      </div>
-    </a>
-    <a href="#access" class="cat-card blue">
-      <div class="cat-inner">
-        <img src="assets/sm-cat-fragrance-new.jpg" alt="Fragrances">
-        <div class="cat-label"><span class="dot"></span><span class="txt">Fragrances</span></div>
-      </div>
-    </a>
+      <button type="button" class="cat-arrow" data-cat-next aria-label="Next category">&rarr;</button>
+      <div class="cat-dots" data-cat-dots></div>
+    </div>
   </div>
 </section>
 
@@ -707,6 +734,119 @@ a:hover{color:#FFE039}
 </x-dc>
 
 <script>
+/* Category carousel: 3s auto-advance, dots, arrow.
+   Deliberately plain vanilla JS in the page (not inside the <script type="text/x-dc">
+   block) because the DC carousels depend on support.js fetching React from unpkg and
+   eval-ing the logic — if either is blocked or slow in production, those timers never
+   start. This has no such dependency. */
+(function () {
+  var AUTO_MS = 3000;      // advance every 3s
+  var RESUME_MS = 6000;    // pause this long after the user touches it
+  var rail, dots, timer = null, held = 0, visible = false;
+
+  function slides() { return rail ? rail.children.length : 0; }
+
+  function index() {
+    if (!rail) return 0;
+    var w = rail.clientWidth || 1;
+    return Math.round(rail.scrollLeft / w);
+  }
+
+  function goTo(i) {
+    if (!rail) return;
+    var n = slides();
+    if (!n) return;
+    i = ((i % n) + n) % n;
+    var x = i * rail.clientWidth;
+    if (typeof rail.scrollTo === 'function') {
+      try { rail.scrollTo({ left: x, behavior: 'smooth' }); return; } catch (e) { /* fall through */ }
+    }
+    rail.scrollLeft = x;   // fallback if scrollTo/options unsupported
+  }
+
+  function paint() {
+    if (!dots) return;
+    var cur = index();
+    for (var i = 0; i < dots.children.length; i++) {
+      dots.children[i].className = 'cat-dot' + (i === cur ? ' on' : '');
+    }
+  }
+
+  function tick() {
+    if (!visible || Date.now() < held) return;
+    goTo(index() + 1);
+  }
+
+  function run() {
+    if (timer) return;
+    timer = setInterval(tick, AUTO_MS);
+  }
+  function stop() {
+    if (!timer) return;
+    clearInterval(timer);
+    timer = null;
+  }
+
+  function build() {
+    rail = document.querySelector('[data-cat-rail]');
+    dots = document.querySelector('[data-cat-dots]');
+    if (!rail || !dots) return false;
+
+    if (dots.children.length !== slides()) {
+      dots.innerHTML = '';
+      for (var i = 0; i < slides(); i++) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cat-dot';
+        b.setAttribute('aria-label', 'Category ' + (i + 1));
+        b.addEventListener('click', (function (n) {
+          return function () { held = Date.now() + RESUME_MS; goTo(n); };
+        })(i));
+        dots.appendChild(b);
+      }
+    }
+
+    rail.addEventListener('scroll', paint, { passive: true });
+    ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) {
+      rail.addEventListener(ev, function () { held = Date.now() + RESUME_MS; }, { passive: true });
+    });
+
+    var next = document.querySelector('[data-cat-next]');
+    if (next) next.addEventListener('click', function () {
+      held = Date.now() + RESUME_MS;
+      goTo(index() + 1);
+    });
+
+    // only run the timer while the carousel is actually on screen
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible) run(); else stop();
+      }, { threshold: 0.35 }).observe(rail);
+    } else {
+      visible = true;
+      run();
+    }
+
+    paint();
+    return true;
+  }
+
+  function start() {
+    if (build()) return;
+    // support.js may not have mounted the DOM yet — retry briefly, then give up
+    var tries = 0;
+    var iv = setInterval(function () {
+      if (build() || ++tries > 40) clearInterval(iv);
+    }, 150);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+
+<script>
 /* 3D price teardown — scroll-driven. Nodes are re-acquired because
    support.js mounts React over <x-dc> and replaces the DOM. */
 (function () {
@@ -727,8 +867,7 @@ a:hover{color:#FFE039}
       deck: deck,
       sub: track.querySelector('[data-td-sub]'),
       bars: [].slice.call(track.querySelectorAll('[data-td-cost]')),
-      final: track.querySelector('[data-td-final]'),
-      payline: track.querySelector('[data-td-payline]')
+      final: track.querySelector('[data-td-final]')
     };
   }
 
@@ -781,7 +920,6 @@ a:hover{color:#FFE039}
     if (q.sub) q.sub.textContent = allGone ? 'this is the shirt'
                                           : (active >= 0 ? LABELS[active] : ' ');
     if (q.final) q.final.classList.toggle('boom', allGone);
-    if (q.payline) q.payline.classList.toggle('on', allGone);
   }
 
   var queued = false;
