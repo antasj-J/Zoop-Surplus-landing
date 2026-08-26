@@ -87,10 +87,10 @@ a:hover{color:#FFE039}
 .td-sticky{position:sticky;top:12vh;display:flex;flex-direction:column;align-items:center}
 .td-sub{font-family:'Azeret Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#7FB1FA;min-height:12px;margin-bottom:12px;transition:color .3s}
 .td-stage{width:100%;perspective:900px;perspective-origin:50% 40%}
-.td-deck{position:relative;transform-style:preserve-3d;transform:translateY(var(--ty,0px)) rotateX(var(--rx,9deg)) rotateY(var(--ry,-11deg)) rotateZ(var(--rz,-3deg));display:flex;flex-direction:column;gap:9px;will-change:transform}
+.td-deck{position:relative;transform-style:preserve-3d;transform:translateY(var(--ty,0px)) rotateX(var(--rx,9deg)) rotateY(var(--ry,-11deg));display:flex;flex-direction:column;gap:0;will-change:transform}
 
 /* the tube */
-.td-tube{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px;height:46px;border-radius:999px;transform-style:preserve-3d;will-change:transform,opacity;
+.td-tube{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px;height:46px;border-radius:999px;transform-style:preserve-3d;will-change:transform,opacity;transform:translateZ(var(--z,0px)) rotateZ(var(--tilt,0deg));
   background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(255,255,255,.10) 14%,rgba(255,255,255,.30) 34%,rgba(255,255,255,.04) 64%,rgba(0,0,0,.44) 100%),linear-gradient(180deg,var(--hi),var(--lo));
   border:1px solid var(--edge);
   box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -3px 8px rgba(0,0,0,.5),0 10px 22px rgba(0,0,0,.55)}
@@ -102,13 +102,15 @@ a:hover{color:#FFE039}
   animation:td-flow 6.5s linear infinite}
 .td-water::after{background:repeating-linear-gradient(95deg,rgba(255,255,255,0) 0px,rgba(255,255,255,.11) 46px,rgba(255,255,255,0) 92px,rgba(255,255,255,0) 154px);animation-duration:11s;animation-direction:reverse}
 @keyframes td-flow{from{transform:translateX(0)}to{transform:translateX(94px)}}
+.td-tube + .td-tube{margin-top:-9px}
 
-.td-k{position:relative;font-family:'Azeret Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.9);white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.6)}
-.td-v{position:relative;font-family:'Switzer',sans-serif;font-weight:800;font-size:15px;letter-spacing:-.01em;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.td-k{position:relative;font-family:'Switzer',sans-serif;font-weight:800;font-size:11.5px;letter-spacing:.055em;text-transform:uppercase;color:#fff;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 10px rgba(0,0,0,.4)}
+.td-v{position:relative;font-family:'Switzer',sans-serif;font-weight:900;font-size:15.5px;letter-spacing:-.01em;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px rgba(0,0,0,.55)}
 
 /* MRP tube — biggest, deepest blue, stays put */
+[data-td-cost] .td-v{color:#FF4D4D;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .td-mrp{height:64px;padding:0 20px}
-.td-mrp .td-k{font-size:10px;letter-spacing:.16em;color:rgba(255,255,255,.78)}
+.td-mrp .td-k{font-size:12.5px;letter-spacing:.1em;color:#fff}
 .td-mrp .td-v{font-size:27px;font-weight:900;letter-spacing:-.03em}
 
 /* final tube — white, dramatic reveal */
@@ -118,14 +120,16 @@ a:hover{color:#FFE039}
   opacity:.26;transform:scale(.93);
   transition:opacity .5s ease,transform .5s cubic-bezier(.2,1.5,.32,1),box-shadow .5s ease}
 .td-final .td-water{opacity:.3}
-.td-final .td-k{color:#0A2A6B;font-size:9.5px;letter-spacing:.13em;text-shadow:none;font-weight:500}
-.td-final .td-v{color:#061634;font-size:30px;font-weight:900;letter-spacing:-.035em;text-shadow:none}
+.td-final .td-k{color:#0A2A6B;font-size:11px;letter-spacing:.06em;text-shadow:none;font-weight:800}
+.td-final .td-v{color:#0C9A76;font-size:30px;font-weight:900;letter-spacing:-.035em;text-shadow:none}
 .td-final.boom{opacity:1;transform:scale(1);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 0 34px rgba(255,255,255,.55),0 0 90px rgba(110,170,255,.45),0 16px 44px rgba(0,0,0,.6)}
 .td-final::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid rgba(255,255,255,.9);opacity:0;pointer-events:none}
 .td-final.boom::after{animation:td-burst .75s ease-out}
 @keyframes td-burst{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.26)}}
 
+.td-shirt{height:162px;padding:7px;justify-content:center;border-radius:38px;overflow:hidden;background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(255,255,255,.16) 15%,rgba(255,255,255,.28) 40%,rgba(255,255,255,.06) 70%,rgba(0,0,0,.3) 100%),linear-gradient(180deg,#EEF2F8,#CFD9E9);border:1px solid rgba(198,220,255,.7);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),0 12px 26px rgba(0,0,0,.55)}
+.td-shirt img{width:100%;height:100%;object-fit:contain;border-radius:32px;display:block}
 .td-payline{margin-top:calc(16px + var(--ty,0px));min-height:14px;font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:0;transform:translateY(6px);transition:opacity .5s ease .18s,transform .5s ease .18s;text-align:center}
 .td-payline.on{opacity:1;transform:translateY(0)}
 
@@ -251,31 +255,34 @@ a:hover{color:#FFE039}
 
       <div class="td-stage">
         <div class="td-deck" data-td-deck>
-          <div class="td-tube td-mrp" style="--hi:#0A3A9E;--lo:#03205F;--edge:rgba(110,160,255,.55)">
+          <div class="td-tube td-shirt" style="--tilt:-3deg;--z:0px">
+            <img src="assets/sm-shirt-hero.jpg" alt="Men's luxury partywear shirt" loading="lazy" decoding="async">
+          </div>
+          <div class="td-tube td-mrp" style="--hi:#0A3A9E;--lo:#03205F;--edge:rgba(110,160,255,.55);--tilt:0deg;--z:8px">
             <div class="td-water"></div>
             <span class="td-k">mrp</span><span class="td-v">₹7,995</span>
           </div>
-          <div class="td-tube" data-td-cost="1340" style="--hi:#1450CE;--lo:#0A3690;--edge:rgba(130,180,255,.5)">
+          <div class="td-tube" data-td-cost="1340" data-tilt="-3.6" style="--hi:#1450CE;--lo:#0A3690;--edge:rgba(130,180,255,.5)">
             <div class="td-water"></div>
             <span class="td-k">brand licence</span><span class="td-v">− ₹1,340</span>
           </div>
-          <div class="td-tube" data-td-cost="1820" style="--hi:#2568DF;--lo:#1449AE;--edge:rgba(150,195,255,.52)">
+          <div class="td-tube" data-td-cost="1820" data-tilt="3.6" style="--hi:#2568DF;--lo:#1449AE;--edge:rgba(150,195,255,.52)">
             <div class="td-water"></div>
             <span class="td-k">marketing &amp; ads</span><span class="td-v">− ₹1,820</span>
           </div>
-          <div class="td-tube" data-td-cost="1150" style="--hi:#3E85EE;--lo:#1F5EC7;--edge:rgba(175,210,255,.55)">
+          <div class="td-tube" data-td-cost="1150" data-tilt="-3.6" style="--hi:#3E85EE;--lo:#1F5EC7;--edge:rgba(175,210,255,.55)">
             <div class="td-water"></div>
             <span class="td-k">shop rent &amp; staff</span><span class="td-v">− ₹1,150</span>
           </div>
-          <div class="td-tube" data-td-cost="985" style="--hi:#5AA0F6;--lo:#3277DD;--edge:rgba(195,222,255,.58)">
+          <div class="td-tube" data-td-cost="985" data-tilt="3.6" style="--hi:#5AA0F6;--lo:#3277DD;--edge:rgba(195,222,255,.58)">
             <div class="td-water"></div>
             <span class="td-k">distributor cut</span><span class="td-v">− ₹985</span>
           </div>
-          <div class="td-tube" data-td-cost="1265" style="--hi:#7CBBFC;--lo:#4B93F0;--edge:rgba(215,234,255,.62)">
+          <div class="td-tube" data-td-cost="1265" data-tilt="-3.6" style="--hi:#7CBBFC;--lo:#4B93F0;--edge:rgba(215,234,255,.62)">
             <div class="td-water"></div>
             <span class="td-k">store markup</span><span class="td-v">− ₹1,265</span>
           </div>
-          <div class="td-tube td-final" data-td-final>
+          <div class="td-tube td-final" data-td-final style="--tilt:0deg;--z:50px">
             <div class="td-water"></div>
             <span class="td-k">real cost of the shirt</span><span class="td-v">₹1,435</span>
           </div>
@@ -750,12 +757,11 @@ a:hover{color:#FFE039}
     // whole deck unfurls toward the viewer as you scroll
     q.deck.style.setProperty('--rx', (9 - 6 * p).toFixed(2) + 'deg');
     q.deck.style.setProperty('--ry', (-11 + 8 * p).toFixed(2) + 'deg');
-    q.deck.style.setProperty('--rz', (-3 + 1.8 * p).toFixed(2) + 'deg');
 
     var count = q.bars.length;          // 5 cost bars
     var slot = 0.15;                    // when each starts
     var dur = 0.30;                     // how long each takes
-    var ROW = 55;                       // tube height 46 + 9 gap
+    var ROW = 37;                       // tube height 46 minus 9px overlap
     var active = -1, sumF = 0;
 
     for (var i = 0; i < count; i++) {
@@ -765,10 +771,11 @@ a:hover{color:#FFE039}
       if (f > 0.02) active = i;
 
       // drains out to the right, tumbling as it goes
+      var tilt = +(bar.getAttribute('data-tilt') || 0);
       bar.style.transform =
-        'translateZ(' + (i * 4 + f * 170).toFixed(1) + 'px) ' +
+        'translateZ(' + (14 + i * 7 + f * 170).toFixed(1) + 'px) ' +
         'translateX(' + (f * 132).toFixed(1) + '%) ' +
-        'rotateZ(' + (f * 15).toFixed(1) + 'deg)';
+        'rotateZ(' + (tilt + f * 15).toFixed(1) + 'deg)';
       bar.style.opacity = (1 - f).toFixed(3);
     }
 
