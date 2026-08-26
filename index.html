@@ -87,7 +87,7 @@ a:hover{color:#FFE039}
 .td-sticky{position:sticky;top:12vh;display:flex;flex-direction:column;align-items:center}
 .td-sub{font-family:'Azeret Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#7FB1FA;min-height:12px;margin-bottom:12px;transition:color .3s}
 .td-stage{width:100%;perspective:900px;perspective-origin:50% 40%}
-.td-deck{position:relative;transform-style:preserve-3d;transform:translateY(var(--ty,0px));display:flex;flex-direction:column;gap:0;will-change:transform}
+.td-deck{position:relative;transform-style:preserve-3d;transform:translateY(var(--ty,0px));display:flex;flex-direction:column;gap:8px;will-change:transform}
 
 /* the tube */
 .td-tube{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px;height:46px;border-radius:999px;transform-style:preserve-3d;will-change:transform,opacity;transform:translateZ(var(--z,0px));
@@ -102,13 +102,12 @@ a:hover{color:#FFE039}
   animation:td-flow 6.5s linear infinite}
 .td-water::after{background:repeating-linear-gradient(95deg,rgba(255,255,255,0) 0px,rgba(255,255,255,.11) 46px,rgba(255,255,255,0) 92px,rgba(255,255,255,0) 154px);animation-duration:11s;animation-direction:reverse}
 @keyframes td-flow{from{transform:translateX(0)}to{transform:translateX(94px)}}
-.td-tube + .td-tube{margin-top:-5px}
 
 .td-k{position:relative;font-family:'Switzer',sans-serif;font-weight:800;font-size:11.5px;letter-spacing:.055em;text-transform:uppercase;color:#fff;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 10px rgba(0,0,0,.4)}
 .td-v{position:relative;font-family:'Switzer',sans-serif;font-weight:900;font-size:15.5px;letter-spacing:-.01em;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px rgba(0,0,0,.55)}
 
 /* MRP tube — biggest, deepest blue, stays put */
-[data-td-cost] .td-v{color:#FF4D4D;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+[data-td-cost] .td-v{color:#FF6B6B;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .td-mrp{height:64px;padding:0 20px}
 .td-mrp .td-k{font-size:12.5px;letter-spacing:.1em;color:#fff}
 .td-mrp .td-v{font-size:27px;font-weight:900;letter-spacing:-.03em}
@@ -262,23 +261,23 @@ a:hover{color:#FFE039}
             <div class="td-water"></div>
             <span class="td-k">mrp</span><span class="td-v">₹7,995</span>
           </div>
-          <div class="td-tube" data-td-cost="1340" style="--hi:#1450CE;--lo:#0A3690;--edge:rgba(130,180,255,.5)">
+          <div class="td-tube" data-td-cost="1340" style="--hi:#3B3B44;--lo:#212128;--edge:rgba(255,255,255,.15)">
             <div class="td-water"></div>
             <span class="td-k">brand licence</span><span class="td-v">− ₹1,340</span>
           </div>
-          <div class="td-tube" data-td-cost="1820" style="--hi:#2568DF;--lo:#1449AE;--edge:rgba(150,195,255,.52)">
+          <div class="td-tube" data-td-cost="1820" style="--hi:#3F3F49;--lo:#24242C;--edge:rgba(255,255,255,.16)">
             <div class="td-water"></div>
             <span class="td-k">marketing &amp; ads</span><span class="td-v">− ₹1,820</span>
           </div>
-          <div class="td-tube" data-td-cost="1150" style="--hi:#3E85EE;--lo:#1F5EC7;--edge:rgba(175,210,255,.55)">
+          <div class="td-tube" data-td-cost="1150" style="--hi:#43434E;--lo:#272730;--edge:rgba(255,255,255,.17)">
             <div class="td-water"></div>
             <span class="td-k">shop rent &amp; staff</span><span class="td-v">− ₹1,150</span>
           </div>
-          <div class="td-tube" data-td-cost="985" style="--hi:#5AA0F6;--lo:#3277DD;--edge:rgba(195,222,255,.58)">
+          <div class="td-tube" data-td-cost="985" style="--hi:#474753;--lo:#2A2A34;--edge:rgba(255,255,255,.18)">
             <div class="td-water"></div>
             <span class="td-k">distributor cut</span><span class="td-v">− ₹985</span>
           </div>
-          <div class="td-tube" data-td-cost="1265" style="--hi:#7CBBFC;--lo:#4B93F0;--edge:rgba(215,234,255,.62)">
+          <div class="td-tube" data-td-cost="1265" style="--hi:#4B4B58;--lo:#2D2D38;--edge:rgba(255,255,255,.19)">
             <div class="td-water"></div>
             <span class="td-k">store markup</span><span class="td-v">− ₹1,265</span>
           </div>
@@ -758,7 +757,7 @@ a:hover{color:#FFE039}
     var count = q.bars.length;          // 5 cost bars
     var slot = 0.15;                    // when each starts
     var dur = 0.30;                     // how long each takes
-    var ROW = 41;                       // tube height 46 minus 5px overlap
+    var ROW = 54;                       // tube height 46 + 8px gap
     var active = -1, sumF = 0;
 
     for (var i = 0; i < count; i++) {
