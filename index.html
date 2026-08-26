@@ -115,19 +115,26 @@ a:hover{color:#FFE039}
 /* MRP tube — biggest, deepest blue, stays put */
 [data-td-cost] .td-v{color:#FF6B6B;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .td-mrp{height:64px;padding:0 20px}
+.td-mrp .td-v{position:relative;transition:color .45s ease .25s}
+.td-mrp.cut .td-v{color:rgba(255,255,255,.5)}
+.td-slash{position:absolute;left:-10%;top:52%;width:0;height:3.5px;border-radius:3px;transform:translateY(-50%) rotate(-15deg);transform-origin:left center;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,45,45,0) 0%,#FF2D2D 10%,#FF7A7A 48%,#FF2D2D 88%,rgba(255,45,45,0) 100%);
+  box-shadow:0 0 12px rgba(255,45,45,.95),0 0 26px rgba(255,45,45,.55);
+  transition:width .4s cubic-bezier(.16,.9,.2,1)}
+.td-mrp.cut .td-slash{width:122%}
 .td-mrp .td-k{font-size:12.5px;letter-spacing:.1em;color:#fff}
 .td-mrp .td-v{font-size:27px;font-weight:900;letter-spacing:-.03em}
 
 /* final tube — white, dramatic reveal */
-.td-final{height:72px;padding:0 20px;
+.td-final{height:72px;padding:0 20px;transform:translateY(var(--rise,0px)) scale(.93);
   background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(255,255,255,.5) 16%,rgba(255,255,255,.95) 40%,rgba(255,255,255,.6) 66%,rgba(0,0,0,.10) 100%),linear-gradient(180deg,#fff,#DCE6F5);
   border:1px solid rgba(255,255,255,.95);
-  opacity:.26;transform:scale(.93);
+  opacity:.26;
   transition:opacity .5s ease,transform .5s cubic-bezier(.2,1.5,.32,1),box-shadow .5s ease}
 .td-final .td-water{opacity:.3}
 .td-final .td-k{color:#0A2A6B;font-size:11px;letter-spacing:.06em;text-shadow:none;font-weight:800}
 .td-final .td-v{color:#0C9A76;font-size:30px;font-weight:900;letter-spacing:-.035em;text-shadow:none}
-.td-final.boom{opacity:1;transform:scale(1);
+.td-final.boom{opacity:1;transform:translateY(var(--rise,0px)) scale(1);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 0 34px rgba(255,255,255,.55),0 0 90px rgba(110,170,255,.45),0 16px 44px rgba(0,0,0,.6)}
 .td-final::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid rgba(255,255,255,.9);opacity:0;pointer-events:none}
 .td-final.boom::after{animation:td-burst .75s ease-out}
@@ -136,6 +143,9 @@ a:hover{color:#FFE039}
 .td-product{padding:6px;border-radius:22px;overflow:hidden;background:#fff;border:1px solid rgba(210,226,250,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 26px rgba(0,0,0,.55);margin-bottom:12px}
 .td-product img{width:100%;height:auto;border-radius:17px;display:block}
 
+.td-arrow{position:absolute;left:0;right:0;top:74px;height:38px;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:4;opacity:0;transform:translateY(-10px) scale(.75);transition:opacity .38s ease .34s,transform .46s cubic-bezier(.2,1.5,.3,1) .34s}
+.td-arrow.on{opacity:1;transform:translateY(0) scale(1)}
+.td-arrow svg{width:24px;height:38px;display:block;filter:drop-shadow(0 0 9px rgba(255,255,255,.55))}
 .td-line{margin:22px 0 0;font-family:'Switzer',sans-serif;font-weight:800;font-size:19px;line-height:1.24;letter-spacing:-.02em;color:#fff;text-wrap:pretty}
 .td-line em{font-family:'Playfair Display',serif;font-style:italic;font-weight:800;color:#FFE039}
 
@@ -261,9 +271,9 @@ a:hover{color:#FFE039}
           <div class="td-product">
             <img src="assets/sm-product-card.jpg" alt="Men's luxury partywear shirt, MRP 7,995" loading="lazy" decoding="async">
           </div>
-          <div class="td-tube td-mrp" style="--hi:#0A3A9E;--lo:#03205F;--edge:rgba(110,160,255,.55);--z:8px">
+          <div class="td-tube td-mrp" data-td-mrp style="--hi:#0A3A9E;--lo:#03205F;--edge:rgba(110,160,255,.55);--z:8px">
             <div class="td-water"></div>
-            <span class="td-k">mrp</span><span class="td-v">₹7,995</span>
+            <span class="td-k">mrp</span><span class="td-v">₹7,995<i class="td-slash"></i></span>
           </div>
           <div class="td-tube" data-td-cost="1340" style="--hi:#3B3B44;--lo:#212128;--edge:rgba(255,255,255,.15)">
             <div class="td-water"></div>
@@ -284,6 +294,12 @@ a:hover{color:#FFE039}
           <div class="td-tube" data-td-cost="1265" style="--hi:#4B4B58;--lo:#2D2D38;--edge:rgba(255,255,255,.19)">
             <div class="td-water"></div>
             <span class="td-k">store markup</span><span class="td-v">− ₹1,265</span>
+          </div>
+          <div class="td-arrow" data-td-arrow>
+            <svg viewBox="0 0 24 38" fill="none" aria-hidden="true">
+              <path d="M12 3 V26" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M4.5 24.5 L12 34.5 L19.5 24.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </div>
           <div class="td-tube td-final" data-td-final style="--z:40px">
             <div class="td-water"></div>
@@ -867,6 +883,8 @@ a:hover{color:#FFE039}
       deck: deck,
       sub: track.querySelector('[data-td-sub]'),
       bars: [].slice.call(track.querySelectorAll('[data-td-cost]')),
+      mrp: track.querySelector('[data-td-mrp]'),
+      arrow: track.querySelector('[data-td-arrow]'),
       final: track.querySelector('[data-td-final]')
     };
   }
@@ -913,13 +931,20 @@ a:hover{color:#FFE039}
       bar.style.opacity = (1 - f).toFixed(3);
     }
 
-    // surviving tubes rise into the space the drained ones left
-    if (q.sticky) q.sticky.style.setProperty('--ty', (-ROW * sumF).toFixed(1) + 'px');
+    // The drained tubes keep their layout space, so close the gap by lifting the
+    // real-cost tube up toward MRP -- leaving ARROW_GAP for the arrow -- and nudge
+    // the whole deck down by half of that so the pair stays vertically centred.
+    var ARROW_GAP = 48;
+    var rise = (sumF / count) * (count * ROW - ARROW_GAP);
+    if (q.final) q.final.style.setProperty('--rise', (-rise).toFixed(1) + 'px');
+    if (q.sticky) q.sticky.style.setProperty('--ty', (rise / 2).toFixed(1) + 'px');
 
     var allGone = p >= (count - 1) * slot + dur;
     if (q.sub) q.sub.textContent = allGone ? 'this is the shirt'
                                           : (active >= 0 ? LABELS[active] : ' ');
     if (q.final) q.final.classList.toggle('boom', allGone);
+    if (q.mrp) q.mrp.classList.toggle('cut', allGone);
+    if (q.arrow) q.arrow.classList.toggle('on', allGone);
   }
 
   var queued = false;
