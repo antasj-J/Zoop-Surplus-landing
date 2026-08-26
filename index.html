@@ -1535,6 +1535,58 @@
   </x-dc>
 
   <script>
+    /* Tap-to-enter gate.
+       The tap is not just cosmetic: it is the user gesture that lets the hero
+       video actually start, since mobile browsers refuse autoplay in low-power
+       mode even when muted. So dismissing the overlay and calling play() have
+       to happen together, on the gesture.
+       Defined on window because the overlay uses an inline onclick, with a
+       delegated listener as backup, plus keyboard/scroll escapes so nobody can
+       get stuck behind a black screen. */
+    (function () {
+      var gone = false;
+
+      function playHero() {
+        var v = document.getElementById('hero-vid');
+        if (!v) return;
+        try {
+          v.muted = true;              // required for programmatic play on mobile
+          var r = v.play();
+          if (r && r.catch) r.catch(function () { /* poster stays up; not fatal */ });
+        } catch (e) { /* ignore */ }
+      }
+
+      window.handleHeroTap = function () {
+        if (gone) return;
+        gone = true;
+        playHero();
+        var o = document.getElementById('tap-overlay');
+        if (!o) return;
+        o.style.opacity = '0';
+        o.style.pointerEvents = 'none';
+        setTimeout(function () { o.style.display = 'none'; }, 500);
+      };
+
+      function visible() {
+        var o = document.getElementById('tap-overlay');
+        return o && o.style.display !== 'none';
+      }
+
+      // backup for the inline onclick
+      document.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('#tap-overlay')) window.handleHeroTap();
+      });
+      document.addEventListener('touchend', function (e) {
+        if (e.target && e.target.closest && e.target.closest('#tap-overlay')) window.handleHeroTap();
+      }, { passive: true });
+
+      // escapes
+      document.addEventListener('keydown', function () { if (visible()) window.handleHeroTap(); });
+      window.addEventListener('scroll', function () { if (visible()) window.handleHeroTap(); }, { passive: true });
+    })();
+  </script>
+
+  <script>
     /* Hero mark: pops in when the clip finishes and stays.
        'ended' does not bubble, so it is captured on document -- that also means
        the handler survives support.js/React swapping the <video> node out.
