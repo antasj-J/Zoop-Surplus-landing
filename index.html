@@ -71,19 +71,19 @@ a:hover{color:#FFE039}
 
 /* Uiverse gradient-glow category cards */
 /* category carousel — one full card per screen, pinned */
-.cat-track{position:relative;height:175vh}
+.cat-track{position:relative;height:128vh}
 .cat-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}
 .cat-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth}
 .cat-rail::-webkit-scrollbar{display:none}
-.cat-slide{flex:0 0 100%;scroll-snap-align:center;padding:0 20px;box-sizing:border-box}
-.cat-card2{position:relative;display:block;height:64vh;border-radius:20px;overflow:hidden;background:#0C0C0C;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 44px rgba(0,0,0,.7);text-decoration:none}
+.cat-slide{flex:0 0 100%;scroll-snap-align:center;padding:0 16px;box-sizing:border-box}
+.cat-card2{position:relative;display:block;height:74vh;border-radius:20px;overflow:hidden;background:#0C0C0C;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 44px rgba(0,0,0,.7);text-decoration:none}
 .cat-card2 img{width:100%;height:100%;object-fit:cover;display:block}
 .cat-cap{position:absolute;left:0;right:0;bottom:0;padding:52px 20px 20px;background:linear-gradient(0deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.6) 55%,rgba(0,0,0,0) 100%)}
 .cat-idx{font-family:'Azeret Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#FFE039}
 .cat-name{margin-top:5px;font-family:'Switzer',sans-serif;font-weight:900;font-size:25px;line-height:1.06;letter-spacing:-.028em;color:#fff}
 .cat-arrow{position:absolute;right:26px;top:50%;margin-top:-19px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-family:'Azeret Mono',monospace;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:3;animation:cat-nudge 2.2s ease-in-out infinite}
 @keyframes cat-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
-.cat-dots{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:18px}
+.cat-dots{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:14px}
 .cat-dot{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.26);border:0;padding:0;cursor:pointer;transition:width .3s ease,background .3s ease}
 .cat-dot.on{width:22px;background:#FFE039}
 
@@ -447,7 +447,7 @@ a:hover{color:#FFE039}
 </div>
 
 <!-- ══ 5 · CATEGORIES ══ -->
-<section style="background:#000;padding:10px 0 20px">
+<section style="background:#000;padding:8px 0 0">
   <div style="display:inline-block;margin-left:22px;transform:rotate(-1.6deg);filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))" style-active="transform:rotate(0deg) translateY(-2px)">
       <div style="position:relative;display:flex;align-items:center;background:#E9E3D5;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);padding:7px 14px 7px 28px">
         <span style="position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px rgba(0,0,0,.22)"></span>
@@ -722,114 +722,96 @@ a:hover{color:#FFE039}
 
 <script>
 /* Category carousel: 3s auto-advance, dots, arrow.
-   Deliberately plain vanilla JS in the page (not inside the <script type="text/x-dc">
-   block) because the DC carousels depend on support.js fetching React from unpkg and
-   eval-ing the logic — if either is blocked or slow in production, those timers never
-   start. This has no such dependency. */
-(function () {
-  var AUTO_MS = 3000;      // advance every 3s
-  var RESUME_MS = 6000;    // pause this long after the user touches it
-  var rail, dots, timer = null, held = 0, visible = false;
 
-  function slides() { return rail ? rail.children.length : 0; }
+   Everything here is delegated off `document` and re-queries the rail on every
+   use. support.js mounts React over <x-dc> and swaps those nodes out, so any
+   cached reference (or a listener bound straight to the rail/arrow) silently
+   detaches -- which is what killed the arrow and the dots. Delegation survives
+   it. Also deliberately not inside the text/x-dc block, since
+   that only runs after support.js fetches React off unpkg and evals it. */
+(function () {
+  var AUTO_MS = 3000, RESUME_MS = 6000, held = 0;
+
+  function rail()  { return document.querySelector('[data-cat-rail]'); }
+  function dotBox(){ return document.querySelector('[data-cat-dots]'); }
+  function count() { var r = rail(); return r ? r.children.length : 0; }
 
   function index() {
-    if (!rail) return 0;
-    var w = rail.clientWidth || 1;
-    return Math.round(rail.scrollLeft / w);
+    var r = rail();
+    if (!r) return 0;
+    return Math.round(r.scrollLeft / (r.clientWidth || 1));
   }
 
   function goTo(i) {
-    if (!rail) return;
-    var n = slides();
-    if (!n) return;
+    var r = rail(), n = count();
+    if (!r || !n) return;
     i = ((i % n) + n) % n;
-    var x = i * rail.clientWidth;
-    if (typeof rail.scrollTo === 'function') {
-      try { rail.scrollTo({ left: x, behavior: 'smooth' }); return; } catch (e) { /* fall through */ }
+    var x = i * r.clientWidth;
+    if (typeof r.scrollTo === 'function') {
+      try { r.scrollTo({ left: x, behavior: 'smooth' }); return; } catch (e) { /* older WebView */ }
     }
-    rail.scrollLeft = x;   // fallback if scrollTo/options unsupported
+    r.scrollLeft = x;
   }
 
-  function paint() {
-    if (!dots) return;
-    var cur = index();
-    for (var i = 0; i < dots.children.length; i++) {
-      dots.children[i].className = 'cat-dot' + (i === cur ? ' on' : '');
-    }
-  }
-
-  function tick() {
-    if (!visible || Date.now() < held) return;
-    goTo(index() + 1);
-  }
-
-  function run() {
-    if (timer) return;
-    timer = setInterval(tick, AUTO_MS);
-  }
-  function stop() {
-    if (!timer) return;
-    clearInterval(timer);
-    timer = null;
-  }
-
-  function build() {
-    rail = document.querySelector('[data-cat-rail]');
-    dots = document.querySelector('[data-cat-dots]');
-    if (!rail || !dots) return false;
-
-    if (dots.children.length !== slides()) {
-      dots.innerHTML = '';
-      for (var i = 0; i < slides(); i++) {
+  function syncDots() {
+    var box = dotBox(), n = count();
+    if (!box || !n) return;
+    if (box.children.length !== n) {          // first run, or the node was replaced
+      box.innerHTML = '';
+      for (var i = 0; i < n; i++) {
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'cat-dot';
+        b.setAttribute('data-cat-dot', i);
         b.setAttribute('aria-label', 'Category ' + (i + 1));
-        b.addEventListener('click', (function (n) {
-          return function () { held = Date.now() + RESUME_MS; goTo(n); };
-        })(i));
-        dots.appendChild(b);
+        box.appendChild(b);
       }
     }
-
-    rail.addEventListener('scroll', paint, { passive: true });
-    ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) {
-      rail.addEventListener(ev, function () { held = Date.now() + RESUME_MS; }, { passive: true });
-    });
-
-    var next = document.querySelector('[data-cat-next]');
-    if (next) next.addEventListener('click', function () {
-      held = Date.now() + RESUME_MS;
-      goTo(index() + 1);
-    });
-
-    // only run the timer while the carousel is actually on screen
-    if (window.IntersectionObserver) {
-      new IntersectionObserver(function (entries) {
-        visible = entries[0].isIntersecting;
-        if (visible) run(); else stop();
-      }, { threshold: 0.35 }).observe(rail);
-    } else {
-      visible = true;
-      run();
+    var cur = index();
+    for (var j = 0; j < box.children.length; j++) {
+      box.children[j].className = 'cat-dot' + (j === cur ? ' on' : '');
     }
-
-    paint();
-    return true;
   }
 
-  function start() {
-    if (build()) return;
-    // support.js may not have mounted the DOM yet — retry briefly, then give up
-    var tries = 0;
-    var iv = setInterval(function () {
-      if (build() || ++tries > 40) clearInterval(iv);
-    }, 150);
+  function hit(e, sel) {
+    return e.target && e.target.closest ? e.target.closest(sel) : null;
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
+  document.addEventListener('click', function (e) {
+    if (hit(e, '[data-cat-next]')) { held = Date.now() + RESUME_MS; goTo(index() + 1); return; }
+    var d = hit(e, '[data-cat-dot]');
+    if (d) { held = Date.now() + RESUME_MS; goTo(+d.getAttribute('data-cat-dot')); }
+  });
+
+  // scroll does not bubble, but it does capture
+  document.addEventListener('scroll', function (e) {
+    var t = e.target;
+    if (t && t.getAttribute && t.getAttribute('data-cat-rail') !== null) syncDots();
+  }, true);
+
+  ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (hit(e, '[data-cat-rail]')) held = Date.now() + RESUME_MS;
+    }, { passive: true, capture: true });
+  });
+
+  function onScreen() {
+    var r = rail();
+    if (!r) return false;
+    var b = r.getBoundingClientRect();
+    return b.top < window.innerHeight * 0.8 && b.bottom > window.innerHeight * 0.2;
+  }
+
+  setInterval(function () {
+    syncDots();
+    if (onScreen() && Date.now() >= held) goTo(index() + 1);
+  }, AUTO_MS);
+
+  // paint dots well before the first 3s tick, and keep retrying while
+  // support.js is still mounting
+  var warm = setInterval(syncDots, 200);
+  setTimeout(function () { clearInterval(warm); }, 10000);
+  syncDots();
 })();
 </script>
 
