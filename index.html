@@ -115,13 +115,21 @@ a:hover{color:#FFE039}
 /* MRP tube — biggest, deepest blue, stays put */
 [data-td-cost] .td-v{color:#FF6B6B;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .td-mrp{height:64px;padding:0 20px}
-.td-mrp .td-v{position:relative;transition:color .45s ease .25s}
-.td-mrp.cut .td-v{color:rgba(255,255,255,.5)}
-.td-slash{position:absolute;left:-10%;top:52%;width:0;height:3.5px;border-radius:3px;transform:translateY(-50%) rotate(-15deg);transform-origin:left center;pointer-events:none;
-  background:linear-gradient(90deg,rgba(255,45,45,0) 0%,#FF2D2D 10%,#FF7A7A 48%,#FF2D2D 88%,rgba(255,45,45,0) 100%);
-  box-shadow:0 0 12px rgba(255,45,45,.95),0 0 26px rgba(255,45,45,.55);
-  transition:width .4s cubic-bezier(.16,.9,.2,1)}
-.td-mrp.cut .td-slash{width:122%}
+.td-mrp .td-v{position:relative;display:inline-block}
+.td-cut-a,.td-cut-b{display:block;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path .42s cubic-bezier(.2,.9,.25,1) .12s,transform .52s cubic-bezier(.2,.9,.25,1) .12s,color .5s ease .2s}
+.td-mrp.cut .td-cut-a,.td-mrp.cut .td-cut-b{color:rgba(255,255,255,.62)}
+.td-cut-b{position:absolute;left:0;top:0}
+/* halves fall apart along the blade path */
+.td-mrp.cut .td-cut-a{clip-path:polygon(0 0,100% 0,100% 34%,0 60%);transform:translate(-4px,-6px) rotate(-1.2deg)}
+.td-mrp.cut .td-cut-b{clip-path:polygon(0 60%,100% 34%,100% 100%,0 100%);transform:translate(5px,7px) rotate(1.2deg)}
+/* the blade: dead-centre diagonal, wiped in left to right */
+.td-slash{position:absolute;left:50%;top:50%;width:142%;height:4px;border-radius:4px;pointer-events:none;
+  transform:translate(-50%,-50%) rotate(-15.5deg);
+  background:linear-gradient(90deg,rgba(255,45,45,0) 0%,#FF2D2D 10%,#FFEDED 42%,#FFFFFF 50%,#FF6A6A 60%,#FF2D2D 90%,rgba(255,45,45,0) 100%);
+  box-shadow:0 0 10px rgba(255,60,60,.95),0 0 26px rgba(255,45,45,.6);
+  clip-path:inset(0 100% 0 0);
+  transition:clip-path .3s cubic-bezier(.25,.75,.2,1)}
+.td-mrp.cut .td-slash{clip-path:inset(0 0 0 0)}
 .td-mrp .td-k{font-size:12.5px;letter-spacing:.1em;color:#fff}
 .td-mrp .td-v{font-size:27px;font-weight:900;letter-spacing:-.03em}
 
@@ -230,7 +238,6 @@ a:hover{color:#FFE039}
             <span class="txt-wrapper"><span class="txt-1"><span class="btn-letter">D</span><span class="btn-letter">o</span><span class="btn-letter">w</span><span class="btn-letter">n</span><span class="btn-letter">l</span><span class="btn-letter">o</span><span class="btn-letter">a</span><span class="btn-letter">d</span><span style="display:inline-block;width:.45em"></span><span class="btn-letter">Z</span><span class="btn-letter">o</span><span class="btn-letter">o</span><span class="btn-letter">p</span></span></span>
           </a>
         </div>
-        <a ref="{{ setCtaSecondary }}" href="#access" style="align-self:center;font-family:'Switzer',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.01em;color:#C8D8EE;border-bottom:1px solid rgba(200,216,238,.3);padding-bottom:3px" style-hover="color:#FFE039;border-bottom-color:#FFE039">or join the WhatsApp drop list →</a>
       </div>
     </div>
   </div>
@@ -274,7 +281,7 @@ a:hover{color:#FFE039}
           </div>
           <div class="td-tube td-mrp" data-td-mrp style="--hi:#0A3A9E;--lo:#03205F;--edge:rgba(110,160,255,.55);--z:8px">
             <div class="td-water"></div>
-            <span class="td-k">mrp</span><span class="td-v">₹7,995<i class="td-slash"></i></span>
+            <span class="td-k">mrp</span><span class="td-v"><span class="td-cut-a">₹7,995</span><span class="td-cut-b" aria-hidden="true">₹7,995</span><i class="td-slash"></i></span>
           </div>
           <div class="td-tube" data-td-cost="1340" style="--hi:#3B3B44;--lo:#212128;--edge:rgba(255,255,255,.15)">
             <div class="td-water"></div>
@@ -580,7 +587,6 @@ a:hover{color:#FFE039}
   <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 10px;font-family:'Azeret Mono',monospace;font-size:10px;letter-spacing:.08em;color:#000;text-transform:uppercase;opacity:.72">
     <span>50,000+ downloads</span><span>·</span><span>hundreds of partner sellers</span>
   </div>
-  <a href="#access" style="display:inline-block;margin-top:14px;font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.06em;color:#1A1A1A;border-bottom:1px solid rgba(0,0,0,.4);padding-bottom:3px" style-hover="color:#006EE5;border-bottom-color:#006EE5">already have the app? join the WhatsApp group →</a>
 </section>
 
 <!-- seam -->
@@ -725,7 +731,6 @@ a:hover{color:#FFE039}
   <img src="assets/sm-zoop-logo.png" alt="Zoop" style="height:19px;width:auto;display:block">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:22px">
     <a href="#footer" style="font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8A8A8A" style-hover="color:#FFE039">Contact</a>
-    <a href="#footer" style="font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8A8A8A" style-hover="color:#FFE039">WhatsApp</a>
     <a href="#footer" style="font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8A8A8A" style-hover="color:#FFE039">Returns policy</a>
     <a href="#footer" style="font-family:'Azeret Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8A8A8A" style-hover="color:#FFE039">Vendor onboarding</a>
   </div>
@@ -1013,7 +1018,7 @@ a:hover{color:#FFE039}
   }
 })();
 </script>
-<script type="text/x-dc" data-dc-script data-props="{&quot;heroDepth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.75,&quot;min&quot;:0,&quot;max&quot;:1.5,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Hero&quot;,&quot;label&quot;:&quot;Scroll zoom amount&quot;},&quot;seamStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;perforated&quot;,&quot;hairline&quot;,&quot;none&quot;],&quot;default&quot;:&quot;perforated&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Structure&quot;},&quot;primaryCta&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Download the Zoop app&quot;,&quot;Join the WhatsApp community&quot;],&quot;default&quot;:&quot;Download the Zoop app&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Conversion&quot;},&quot;showSticky&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Conversion&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroDepth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.75,&quot;min&quot;:0,&quot;max&quot;:1.5,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Hero&quot;,&quot;label&quot;:&quot;Scroll zoom amount&quot;},&quot;seamStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;perforated&quot;,&quot;hairline&quot;,&quot;none&quot;],&quot;default&quot;:&quot;perforated&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Structure&quot;},&quot;primaryCta&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Download the Zoop app&quot;],&quot;default&quot;:&quot;Download the Zoop app&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Conversion&quot;},&quot;showSticky&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Conversion&quot;}}">
 class Component extends DCLogic {
   state = { sticky: false, dismissed: false };
 
@@ -1123,9 +1128,6 @@ class Component extends DCLogic {
         }
       });
     }
-    const wa = (this.props.primaryCta || 'Download the Zoop app').indexOf('WhatsApp') > -1;
-    if (this.ctaPrimary) this.ctaPrimary.childNodes[0].nodeValue = wa ? 'Join the WhatsApp community ' : 'Download the Zoop app ';
-    if (this.ctaSecondary) this.ctaSecondary.textContent = wa ? 'or download the Zoop app →' : 'or join the WhatsApp drop list →';
   }
 
   tick() {
